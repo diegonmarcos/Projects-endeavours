@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TerrariumSai — Terrarium Bonsai and Moss Art work</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Luxury Botanical Display) & Inter (Crisp UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Dark Jungle Design Token Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        jungle: {
+                            950: '#040906',   // Abyssal obsidian background
+                            900: '#07110B',   // Primary dark jungle base
+                            850: '#0B1810',   // Elevated surface / cards
+                            800: '#112419',   // Secondary hover / panels
+                            700: '#1B3727',   // Borders & dividers
+                            600: '#275038',   // Active rings
+                        },
+                        emeraldGlow: {
+                            300: '#6EE7B7',
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        lagoon: {
+                            300: '#67E8F9',
+                            400: '#22D3EE',   // Matches glowing cyan epoxy water
+                            500: '#06B6D4',
+                            600: '#0891B2',
+                        },
+                        gold: {
+                            300: '#FCD34D',
+                            400: '#EAB308',
+                            500: '#D4AF37',   // Luxury botanical brass accent
+                        }
+                    },
+                    boxShadow: {
+                        'glow-lagoon': '0 0 35px -8px rgba(34, 211, 238, 0.35)',
+                        'glow-emerald': '0 0 40px -10px rgba(16, 185, 129, 0.32)',
+                        'card-depth': '0 20px 50px -20px rgba(0, 0, 0, 0.75)',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.55' },
+                            '50%': { opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 3.5s ease-in-out infinite',
+                        'slide-in': 'slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'fade-up': 'fadeUp 0.55s ease-out both',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Minimal base refinements for custom scrollbar and typography smoothing -->
+    <style>
+        html, body {
+            background-color: #040906;
+            color: #F3F8F5;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040906;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B3727;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ==================== VIEW MODE ARCHITECTURE (MOBILE vs DESKTOP) ==================== */
+        /* Desktop Mode: Enforces full 1280px+ flagship storefront layout regardless of device width */
+        body.mode-desktop #mobile-header { display: none !important; }
+        body.mode-desktop #desktop-header { display: block !important; }
+        body.mode-desktop #desktop-sidebar { display: block !important; top: 11.5rem; }
+        body.mode-desktop #desktop-hero-thumbs { display: grid !important; }
+        body.mode-desktop .hero-grid {
+            display: grid !important;
+            grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+            gap: 3rem !important;
+            align-items: center !important;
+        }
+        body.mode-desktop .hero-col-left { grid-column: span 6 / span 6 !important; }
+        body.mode-desktop .hero-col-right { grid-column: span 6 / span 6 !important; }
+        body.mode-desktop .hero-title { font-size: 3.75rem !important; line-height: 1.05 !important; }
+        body.mode-desktop .hero-trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+        body.mode-desktop .collections-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 1.5rem !important;
+        }
+        body.mode-desktop .catalog-layout {
+            display: grid !important;
+            grid-template-columns: 270px minmax(0, 1fr) !important;
+            gap: 2rem !important;
+            align-items: start !important;
+        }
+        body.mode-desktop .catalog-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 1.5rem !important;
+        }
+        body.mode-desktop .pillars-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 1.25rem !important;
+        }
+        body.mode-desktop .footer-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 2.5rem !important;
+        }
+        body.mode-desktop .newsletter-row {
+            flex-direction: row !important;
+        }
+        body.mode-desktop .desktop-quick-overlay {
+            display: flex !important;
+        }
+
+        /* Mobile Mode: Enforces true mobile storefront (and frames nicely on large desktop screens) */
+        body.mode-mobile #desktop-header { display: none !important; }
+        body.mode-mobile #mobile-header { display: block !important; }
+        body.mode-mobile #desktop-sidebar { display: none !important; }
+        body.mode-mobile #desktop-hero-thumbs { display: none !important; }
+        body.mode-mobile .hero-grid {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 2rem !important;
+        }
+        body.mode-mobile .hero-col-left,
+        body.mode-mobile .hero-col-right { grid-column: span 1 / span 1 !important; }
+        body.mode-mobile .hero-title { font-size: 2.35rem !important; line-height: 1.08 !important; }
+        body.mode-mobile .hero-trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        body.mode-mobile .collections-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 1rem !important;
+        }
+        body.mode-mobile .catalog-layout {
+            display: block !important;
+        }
+        body.mode-mobile .catalog-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+        }
+        body.mode-mobile .pillars-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+        }
+        body.mode-mobile .footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        @media (min-width: 540px) {
+            body.mode-mobile #viewport-stage {
+                padding: 1.25rem 0 2.5rem;
+                background: radial-gradient(circle at top, rgba(16,185,129,0.08), #040906 60%);
+            }
+            body.mode-mobile #app-shell {
+                max-width: 430px;
+                margin-left: auto;
+                margin-right: auto;
+                border-radius: 1.75rem;
+                border: 1px solid rgba(27, 55, 39, 0.9);
+                box-shadow: 0 30px 90px -15px rgba(0, 0, 0, 0.9), 0 0 40px -15px rgba(34, 211, 238, 0.18);
+                overflow: clip;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-jungle-950 text-stone-100 selection:bg-lagoon-400/30 selection:text-lagoon-300 mode-mobile">
+
+    <!-- ==================== VIEW MODE SWITCHER BAR (ALWAYS FULL-SCALE & TAPPABLE) ==================== -->
+    <div id="view-switcher-bar" class="sticky top-0 z-50 w-full bg-jungle-950/95 backdrop-blur-xl border-b border-emeraldGlow-500/25 px-3 sm:px-5 py-2">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+            <!-- Left Indicator -->
+            <div class="flex items-center gap-2 text-[11px] sm:text-xs text-stone-300">
+                <span class="w-2 h-2 rounded-full bg-emeraldGlow-400 animate-pulse"></span>
+                <span class="font-medium hidden sm:inline">View Mode</span>
+                <span id="active-mode-badge" class="px-2 py-0.5 rounded-md bg-jungle-850 border border-jungle-700 text-lagoon-300 font-semibold text-[10px] uppercase tracking-wider">Mobile</span>
+            </div>
+
+            <!-- Right Controls: Segmented Mobile/Desktop Switcher + Optional Fit/1:1 Zoom on Small Screens -->
+            <div class="flex items-center gap-2 ml-auto">
+                <!-- Fit vs 1:1 Pan toggle (only shown when Desktop mode is viewed on a narrow screen) -->
+                <div id="desktop-zoom-controls" class="hidden items-center bg-jungle-900 border border-jungle-700 rounded-xl p-0.5 text-[11px]">
+                    <button type="button" data-zoom-mode="fit" class="zoom-btn px-2.5 py-1 rounded-lg font-semibold transition bg-lagoon-500/20 text-lagoon-300">Fit</button>
+                    <button type="button" data-zoom-mode="actual" class="zoom-btn px-2.5 py-1 rounded-lg font-semibold transition text-stone-400 hover:text-white">1:1 Pan</button>
+                </div>
+
+                <!-- Mobile / Desktop Segmented Switcher -->
+                <div class="inline-flex items-center bg-jungle-900 border border-jungle-700 rounded-xl p-0.5 shadow-inner" role="group" aria-label="Switch viewport layout">
+                    <button type="button" id="switch-mobile-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-emeraldGlow-500 text-jungle-950 shadow-glow-emerald">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="7" y="2.5" width="10" height="19" rx="2" />
+                            <line x1="11" y1="18.5" x2="13" y2="18.5" stroke-linecap="round" />
+                        </svg>
+                        <span>Mobile</span>
+                    </button>
+                    <button type="button" id="switch-desktop-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-stone-300 hover:text-white">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="2.5" y="4" width="19" height="12.5" rx="2" />
+                            <path stroke-linecap="round" d="M8 20h8M12 16.5V20" />
+                        </svg>
+                        <span>Desktop</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEWPORT STAGE & SCALABLE APP SHELL ==================== -->
+    <div id="viewport-stage" class="w-full relative">
+        <div id="app-shell" class="w-full bg-jungle-950 origin-top-left">
+
+    <!-- ==================== TOP ANNOUNCEMENT TICKER ==================== -->
+    <div class="w-full bg-gradient-to-r from-jungle-900 via-emeraldGlow-600/25 to-jungle-900 border-b border-jungle-700/70 text-[11px] sm:text-xs tracking-wide text-emeraldGlow-300 py-2 px-3 text-center">
+        <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+            <span class="w-1.5 h-1.5 rounded-full bg-lagoon-400 animate-pulse"></span>
+            <span><strong class="text-white font-semibold">TerrariumSai Launch Privilege:</strong> Use code <button type="button" data-copy-code="SAI10" class="underline decoration-lagoon-400/80 underline-offset-2 text-lagoon-300 font-semibold hover:text-white transition">SAI10</button> for 10% off • Free Insured US Delivery on orders $250+</span>
+        </span>
+    </div>
+
+    <!-- ==================== MOBILE STICKY HEADER ==================== -->
+    <header id="mobile-header" class="sticky top-0 z-40 w-full bg-jungle-950/90 backdrop-blur-xl border-b border-jungle-700/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+
+            <!-- Left: Mobile Hamburger + Brand Mark -->
+            <div class="flex items-center gap-2.5">
+                <button id="mobile-menu-btn" aria-label="Open menu" class="p-2.5 -ml-2 rounded-xl text-stone-300 hover:text-white hover:bg-jungle-800/80 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12" />
+                    </svg>
+                </button>
+
+                <a href="#top" class="flex items-center gap-2 group shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-jungle-800 to-jungle-950 border border-emeraldGlow-500/40 flex items-center justify-center shadow-glow-emerald">
+                        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 3L28 19.5L16 29L4 19.5L16 3Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round" fill="#10B981" fill-opacity="0.22" />
+                            <path d="M16 23V17.5M16 17.5C14 16.5 12 16 10.5 15.5M16 17.5C18.5 16.5 20.5 15 21.5 14" stroke="#A67C52" stroke-width="1.6" stroke-linecap="round" />
+                            <ellipse cx="16" cy="12" rx="5.5" ry="2.8" fill="#34D399" />
+                            <ellipse cx="10.8" cy="15.2" rx="3.2" ry="1.8" fill="#10B981" />
+                            <ellipse cx="21" cy="14.2" rx="3" ry="1.7" fill="#10B981" />
+                            <path d="M9.5 23.5H22.5L16 28.5L9.5 23.5Z" fill="#22D3EE" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none min-w-0">
+                        <span class="font-display text-base sm:text-lg font-bold tracking-wider text-white">TERRARIUMSAI</span>
+                        <span class="text-[8px] sm:text-[9px] tracking-[0.04em] text-gold-500/90 mt-0.5 leading-tight">Terrarium Bonsai and Moss Art work</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Right: Search, Wishlist, Cart -->
+            <div class="flex items-center gap-1">
+                <button id="search-toggle-btn" aria-label="Search products" class="p-2.5 rounded-xl text-stone-300 hover:text-white hover:bg-jungle-800/80 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                    </svg>
+                </button>
+
+                <button data-open-wishlist aria-label="Open wishlist" class="relative p-2.5 rounded-xl text-stone-300 hover:text-white hover:bg-jungle-800/80 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span class="wishlist-badge-count hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-500 text-jungle-950 text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <button data-open-cart aria-label="Open shopping bag" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emeraldGlow-600/90 to-lagoon-600/90 text-white text-sm font-semibold shadow-glow-emerald transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="cart-badge-count min-w-[20px] h-5 px-1.5 rounded-full bg-jungle-950/90 text-lagoon-300 text-xs font-bold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expandable Mobile Search Bar -->
+        <div id="search-panel" class="hidden border-t border-jungle-700/60 bg-jungle-900/95 backdrop-blur-xl">
+            <div class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
+                <svg class="w-5 h-5 text-emeraldGlow-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <input id="search-input" type="text" placeholder="Search terrariums, waterfall bonsai, pandas, sakura, moss wall art..." class="w-full bg-transparent text-sm text-white placeholder-stone-400 focus:outline-none py-1.5" />
+                <button id="search-clear-btn" class="text-xs text-stone-400 hover:text-white px-2 py-1 rounded-lg hover:bg-jungle-800 transition">Clear</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== DESKTOP WIDESCREEN FLAGSHIP HEADER ==================== -->
+    <header id="desktop-header" class="hidden sticky top-0 z-40 w-full bg-jungle-950/92 backdrop-blur-xl border-b border-jungle-700/60">
+        <!-- Upper Brand + Search + Account/Cart Row -->
+        <div class="max-w-[1360px] mx-auto px-8 h-20 flex items-center justify-between gap-8">
+            <!-- Brand Identity -->
+            <a href="#top" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-jungle-800 to-jungle-950 border border-emeraldGlow-500/45 flex items-center justify-center shadow-glow-emerald group-hover:border-lagoon-400 transition">
+                    <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 3L28 19.5L16 29L4 19.5L16 3Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round" fill="url(#logoGradDesktop)" fill-opacity="0.3" />
+                        <path d="M16 23V17.5M16 17.5C14 16.5 12 16 10.5 15.5M16 17.5C18.5 16.5 20.5 15 21.5 14" stroke="#A67C52" stroke-width="1.8" stroke-linecap="round" />
+                        <ellipse cx="16" cy="12" rx="5.8" ry="2.9" fill="#34D399" />
+                        <ellipse cx="10.8" cy="15.2" rx="3.4" ry="1.8" fill="#10B981" />
+                        <ellipse cx="21" cy="14.2" rx="3.1" ry="1.7" fill="#10B981" />
+                        <path d="M9.5 23.5H22.5L16 28.5L9.5 23.5Z" fill="#22D3EE" />
+                        <defs>
+                            <linearGradient id="logoGradDesktop" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#10B981" />
+                                <stop offset="1" stop-color="#22D3EE" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display text-2xl font-bold tracking-wider text-white group-hover:text-emeraldGlow-300 transition">TERRARIUMSAI</span>
+                    <span class="text-[10px] tracking-[0.08em] text-gold-500/90 mt-1">Terrarium Bonsai and Moss Art work</span>
+                </div>
+            </a>
+
+            <!-- Desktop Inline Search Bar -->
+            <div class="flex-1 max-w-xl">
+                <div class="relative flex items-center">
+                    <svg class="w-4 h-4 text-emeraldGlow-400 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                    </svg>
+                    <input id="desktop-search-input" type="text" placeholder="Search glass pyramids, waterfall bonsai, pandas forest, moss wall art..." class="w-full pl-11 pr-20 py-2.5 rounded-xl bg-jungle-900/90 border border-jungle-700/80 focus:border-emeraldGlow-400 text-sm text-white placeholder-stone-400 focus:outline-none transition" />
+                    <button type="button" id="desktop-search-clear" class="hidden absolute right-3 text-xs text-stone-400 hover:text-white px-2 py-1 rounded-lg bg-jungle-800">Clear</button>
+                </div>
+            </div>
+
+            <!-- Right Desktop Utilities -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="px-3 py-1.5 rounded-lg bg-jungle-900 border border-jungle-700/80 text-xs text-stone-300 font-medium">
+                    🇺🇸 USD $
+                </div>
+
+                <button data-open-wishlist aria-label="Open wishlist" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-jungle-900 hover:bg-jungle-800 border border-jungle-700 text-stone-200 hover:text-white text-xs font-semibold transition">
+                    <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span>Saved</span>
+                    <span class="wishlist-badge-count hidden min-w-[18px] h-[18px] px-1 rounded-full bg-gold-500 text-jungle-950 text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <button data-open-cart aria-label="Open shopping bag" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emeraldGlow-600 to-lagoon-600 hover:from-emeraldGlow-500 hover:to-lagoon-500 text-white text-xs font-bold shadow-glow-emerald transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span>Sanctuary Bag</span>
+                    <span id="desktop-bag-subtotal" class="text-lagoon-200 font-semibold">$0.00</span>
+                    <span class="cart-badge-count min-w-[20px] h-5 px-1.5 rounded-full bg-jungle-950/90 text-lagoon-300 text-xs font-bold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lower Desktop Mega-Navigation Bar -->
+        <div class="border-t border-jungle-800/90 bg-jungle-900/60">
+            <div class="max-w-[1360px] mx-auto px-8 h-11 flex items-center justify-between text-xs font-medium text-stone-300">
+                <nav class="flex items-center gap-8">
+                    <button type="button" data-nav-filter="all" class="hover:text-emeraldGlow-300 transition py-1 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow-400"></span>All Bestsellers
+                    </button>
+                    <button type="button" data-nav-filter="terrariums" class="hover:text-lagoon-300 transition py-1">Glass Terrariums</button>
+                    <button type="button" data-nav-filter="bonsai" class="hover:text-emeraldGlow-300 transition py-1">Bonsai as Art</button>
+                    <button type="button" data-nav-filter="wall-art" class="hover:text-gold-300 transition py-1">Moss Wall Art</button>
+                    <a href="#why-us" class="hover:text-white transition py-1">What Makes Us Unique</a>
+                    <a href="#comparison" class="hover:text-white transition py-1">Why Switch to Us</a>
+                </nav>
+                <div class="flex items-center gap-5 text-[11px] text-stone-400">
+                    <span class="text-emeraldGlow-300">✓ 10–14 Day Insured US Delivery</span>
+                    <span>•</span>
+                    <span>100% Real Preserved Flora</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="top" class="relative overflow-hidden">
+
+        <!-- Ambient Dark Jungle Radial Glows -->
+        <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute -top-40 -left-40 w-[34rem] h-[34rem] rounded-full bg-emeraldGlow-600/10 blur-[120px]"></div>
+            <div class="absolute top-1/3 -right-40 w-[32rem] h-[32rem] rounded-full bg-lagoon-500/8 blur-[130px]"></div>
+            <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] rounded-full bg-jungle-700/20 blur-[120px]"></div>
+        </div>
+
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 sm:pt-12 sm:pb-16">
+            <div class="hero-grid grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                <!-- Hero Copy -->
+                <div class="hero-col-left lg:col-span-6 space-y-5 sm:space-y-6 animate-fade-up">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-jungle-850/90 border border-emeraldGlow-500/35 text-xs font-medium text-emeraldGlow-300 shadow-glow-emerald">
+                        <span class="w-1.5 h-1.5 rounded-full bg-lagoon-400 animate-pulse"></span>
+                        <span>TerrariumSai • Terrarium Bonsai and Moss Art work</span>
+                    </div>
+
+                    <h1 class="hero-title font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight text-white">
+                        Ancient Jungle. <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldGlow-300 via-lagoon-300 to-emeraldGlow-400 italic">Suspended in Glass.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-stone-300/90 leading-relaxed max-w-xl">
+                        Step beyond ordinary pastel decor. Each <span class="text-white font-medium">TerrariumSai</span> sculpture fuses hand-soldered dark glass geometry, glowing cyan resin waterfalls, and real preserved Japanese moss—forever vibrant with <span class="text-emeraldGlow-300">zero watering and zero sunlight.</span>
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#bestsellers" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emeraldGlow-500 to-lagoon-500 hover:from-emeraldGlow-400 hover:to-lagoon-400 text-jungle-950 font-bold text-sm tracking-wide shadow-glow-lagoon transition transform hover:-translate-y-0.5">
+                            Shop Bestsellers
+                        </a>
+                        <a href="#collections" class="px-6 py-3.5 rounded-xl bg-jungle-850 hover:bg-jungle-800 border border-jungle-600/80 hover:border-emeraldGlow-500/50 text-stone-100 font-medium text-sm transition">
+                            Explore Collections
+                        </a>
+                    </div>
+
+                    <!-- Trust Strip -->
+                    <div class="hero-trust-strip grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-jungle-700/60">
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-white flex items-center gap-1">4.9 <span class="text-gold-400 text-sm">★</span></div>
+                            <div class="text-[11px] text-stone-400">159+ Reviews</div>
+                        </div>
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-lagoon-300">10–14 Days</div>
+                            <div class="text-[11px] text-stone-400">US Insured Dispatch</div>
+                        </div>
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-emeraldGlow-300">100% Real</div>
+                            <div class="text-[11px] text-stone-400">Preserved Flora</div>
+                        </div>
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-white">0% Care</div>
+                            <div class="text-[11px] text-stone-400">No Water or Light</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Showcase Visual -->
+                <div class="hero-col-right lg:col-span-6 relative space-y-3">
+                    <div class="relative rounded-3xl overflow-hidden border border-jungle-700/80 bg-gradient-to-b from-jungle-850 via-jungle-900 to-jungle-950 shadow-card-depth group">
+                        <!-- Custom SVG Art Target -->
+                        <div id="hero-art-slot" class="w-full aspect-[4/3] sm:aspect-[16/12]"></div>
+
+                        <!-- Bottom Floating Info Pill -->
+                        <div class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 bg-jungle-950/85 backdrop-blur-md border border-jungle-700/80 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span id="hero-spot-tag" class="px-2 py-0.5 rounded-full bg-emeraldGlow-500/20 border border-emeraldGlow-400/40 text-emeraldGlow-300 text-[10px] font-semibold uppercase tracking-wider">#1 Collector Icon</span>
+                                    <span id="hero-spot-rating" class="text-[11px] text-gold-400">★★★★★ (59)</span>
+                                </div>
+                                <p id="hero-spot-title" class="text-xs sm:text-sm font-semibold text-white truncate">Glass Pyramid Terrarium with Bonsai &amp; Waterfall</p>
+                            </div>
+                            <button type="button" id="hero-spot-inspect" data-quick-open="pyramid-bonsai" class="shrink-0 px-3.5 py-2 rounded-xl bg-lagoon-400/20 hover:bg-lagoon-400/30 border border-lagoon-400/50 text-lagoon-300 text-xs font-semibold transition">
+                                Inspect →
+                            </button>
+                        </div>
+
+                        <!-- Top Floating Sale Badge -->
+                        <div class="absolute top-3 left-3 sm:top-5 sm:left-5 flex items-center gap-2 animate-float-slow">
+                            <span id="hero-spot-sale" class="px-3 py-1 rounded-full bg-jungle-950/90 border border-gold-500/50 text-gold-300 text-[11px] font-bold tracking-wide shadow-lg">Sale −17%</span>
+                            <span id="hero-spot-stock" class="px-3 py-1 rounded-full bg-rose-950/90 border border-rose-500/50 text-rose-300 text-[11px] font-semibold tracking-wide">Last Stock!</span>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Interactive Gallery Selector (Visible in Desktop View Mode) -->
+                    <div id="desktop-hero-thumbs" class="hidden grid-cols-4 gap-2.5">
+                        <!-- Dynamically populated with the 4 signature pieces -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3 CATEGORY BANNERS (Mirroring Competitor Structure) ==================== -->
+        <section id="collections" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            <div class="flex items-end justify-between mb-5 sm:mb-7">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-emeraldGlow-400 font-semibold">Signature Collections</p>
+                    <h2 class="font-display text-2xl sm:text-4xl font-semibold text-white mt-1">Curated Sanctuary Forms</h2>
+                </div>
+                <span class="hidden sm:inline text-xs text-stone-400">Tap any collection to filter below</span>
+            </div>
+
+            <!-- 1-column mobile stacked (like screenshot), 3-column desktop -->
+            <div class="collections-grid grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Banner 1: TERRARIUMS -->
+                <button type="button" data-category-card="terrariums" class="group relative rounded-2xl overflow-hidden border border-jungle-700/80 hover:border-lagoon-400/70 bg-jungle-900 shadow-card-depth text-left transition duration-300">
+                    <div id="banner-terrariums" class="w-full aspect-[4/3] transition-transform duration-700 group-hover:scale-105"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/85 via-transparent to-jungle-950/60"></div>
+                    <div class="absolute top-4 inset-x-0 text-center px-4">
+                        <span class="font-display text-2xl sm:text-3xl tracking-[0.14em] uppercase font-bold text-white drop-shadow-lg group-hover:text-lagoon-300 transition">Terrariums</span>
+                    </div>
+                    <div class="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs">
+                        <span class="text-stone-200/90 font-medium">Glowing Resin Lagoons &amp; Glass</span>
+                        <span class="px-2.5 py-1 rounded-full bg-jungle-950/80 border border-lagoon-400/40 text-lagoon-300 font-semibold group-hover:bg-lagoon-400 group-hover:text-jungle-950 transition">Explore →</span>
+                    </div>
+                </button>
+
+                <!-- Banner 2: BONSAI AS ART -->
+                <button type="button" data-category-card="bonsai" class="group relative rounded-2xl overflow-hidden border border-jungle-700/80 hover:border-emeraldGlow-400/70 bg-jungle-900 shadow-card-depth text-left transition duration-300">
+                    <div id="banner-bonsai" class="w-full aspect-[4/3] transition-transform duration-700 group-hover:scale-105"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/85 via-transparent to-jungle-950/60"></div>
+                    <div class="absolute top-4 inset-x-0 text-center px-4">
+                        <span class="font-display text-2xl sm:text-3xl tracking-[0.14em] uppercase font-bold text-white drop-shadow-lg group-hover:text-emeraldGlow-300 transition">Bonsai as Art</span>
+                    </div>
+                    <div class="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs">
+                        <span class="text-stone-200/90 font-medium">Sakura &amp; Waterfall Sculptures</span>
+                        <span class="px-2.5 py-1 rounded-full bg-jungle-950/80 border border-emeraldGlow-400/40 text-emeraldGlow-300 font-semibold group-hover:bg-emeraldGlow-400 group-hover:text-jungle-950 transition">Explore →</span>
+                    </div>
+                </button>
+
+                <!-- Banner 3: MOSS WALL ART -->
+                <button type="button" data-category-card="wall-art" class="group relative rounded-2xl overflow-hidden border border-jungle-700/80 hover:border-gold-500/70 bg-jungle-900 shadow-card-depth text-left transition duration-300">
+                    <div id="banner-wall-art" class="w-full aspect-[4/3] transition-transform duration-700 group-hover:scale-105"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/85 via-transparent to-jungle-950/60"></div>
+                    <div class="absolute top-4 inset-x-0 text-center px-4">
+                        <span class="font-display text-2xl sm:text-3xl tracking-[0.14em] uppercase font-bold text-white drop-shadow-lg group-hover:text-gold-300 transition">Moss Wall Art</span>
+                    </div>
+                    <div class="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs">
+                        <span class="text-stone-200/90 font-medium">Framed Driftwood &amp; Reindeer Moss</span>
+                        <span class="px-2.5 py-1 rounded-full bg-jungle-950/80 border border-gold-500/40 text-gold-300 font-semibold group-hover:bg-gold-500 group-hover:text-jungle-950 transition">Explore →</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== BESTSELLERS / CATALOG GRID ==================== -->
+        <section id="bestsellers" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+            <!-- Section Header & Interactive Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-lagoon-400 font-semibold">Most Coveted Pieces</p>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-1">Bestsellers</h2>
+                </div>
+
+                <!-- Category Filter Pills + Sort Dropdown -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div id="filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                        <button type="button" data-filter="all" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-emeraldGlow-500 text-jungle-950 shadow-glow-emerald">All</button>
+                        <button type="button" data-filter="terrariums" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-jungle-850 text-stone-300 border border-jungle-700 hover:border-emeraldGlow-500/50">Terrariums</button>
+                        <button type="button" data-filter="bonsai" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-jungle-850 text-stone-300 border border-jungle-700 hover:border-emeraldGlow-500/50">Bonsai as Art</button>
+                        <button type="button" data-filter="wall-art" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-jungle-850 text-stone-300 border border-jungle-700 hover:border-emeraldGlow-500/50">Moss Wall Art</button>
+                    </div>
+
+                    <select id="sort-select" aria-label="Sort products" class="px-3 py-2 rounded-xl bg-jungle-850 border border-jungle-700 text-xs font-medium text-stone-200 focus:outline-none focus:border-emeraldGlow-500 cursor-pointer">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="reviews">Most Reviewed</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active Search Indicator -->
+            <div id="search-status" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-jungle-900 border border-jungle-700/80 flex items-center justify-between text-xs text-stone-300">
+                <span>Showing results for "<strong id="search-query-text" class="text-emeraldGlow-300"></strong>"</span>
+                <button type="button" id="reset-filters-btn" class="text-lagoon-300 hover:underline font-medium">Reset filters</button>
+            </div>
+
+            <!-- Catalog Layout Wrapper: Sticky Desktop Sidebar + Product Grid -->
+            <div class="catalog-layout">
+                <!-- DESKTOP FILTER SIDEBAR (Visible in Desktop Mode) -->
+                <aside id="desktop-sidebar" class="hidden sticky top-36 space-y-5">
+                    <div class="rounded-2xl bg-jungle-850/90 border border-jungle-700/80 p-5 space-y-5 shadow-card-depth">
+                        <div class="flex items-center justify-between pb-3 border-b border-jungle-700/60">
+                            <h3 class="font-display text-xl font-semibold text-white">Refine Sanctuary</h3>
+                            <button type="button" id="sidebar-reset-btn" class="text-[11px] text-lagoon-300 hover:underline font-medium">Reset</button>
+                        </div>
+
+                        <!-- Category List -->
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold mb-2.5">Collection</p>
+                            <div id="sidebar-categories" class="space-y-1.5 text-xs">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div class="pt-4 border-t border-jungle-700/60">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold mb-2.5">Price Tier (USD)</p>
+                            <div class="space-y-1.5 text-xs">
+                                <button type="button" data-price-tier="all" class="price-tier-btn w-full text-left px-3 py-2 rounded-xl transition bg-emeraldGlow-500/15 border border-emeraldGlow-500/50 text-emeraldGlow-300 font-semibold">All Price Tiers</button>
+                                <button type="button" data-price-tier="under-300" class="price-tier-btn w-full text-left px-3 py-2 rounded-xl transition bg-jungle-900/70 border border-jungle-800 text-stone-300 hover:border-jungle-600">Starting Under $300</button>
+                                <button type="button" data-price-tier="300-450" class="price-tier-btn w-full text-left px-3 py-2 rounded-xl transition bg-jungle-900/70 border border-jungle-800 text-stone-300 hover:border-jungle-600">$300 – $450 Editions</button>
+                                <button type="button" data-price-tier="450-plus" class="price-tier-btn w-full text-left px-3 py-2 rounded-xl transition bg-jungle-900/70 border border-jungle-800 text-stone-300 hover:border-jungle-600">Collector $450+ Pieces</button>
+                            </div>
+                        </div>
+
+                        <!-- Availability Checkboxes -->
+                        <div class="pt-4 border-t border-jungle-700/60 space-y-2.5">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold">Availability</p>
+                            <label class="flex items-center gap-2.5 text-xs text-stone-300 cursor-pointer hover:text-white">
+                                <input id="filter-last-stock" type="checkbox" class="w-4 h-4 accent-emerald-400 rounded" />
+                                <span>Last Stock! Pieces Only</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-xs text-stone-300 cursor-pointer hover:text-white">
+                                <input id="filter-bestsellers" type="checkbox" class="w-4 h-4 accent-cyan-400 rounded" />
+                                <span>Top 4 Bestsellers Only</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Collector Privilege Sidebar Promo Card -->
+                    <div class="rounded-2xl bg-gradient-to-br from-emeraldGlow-600/20 via-jungle-900 to-lagoon-600/15 border border-emeraldGlow-500/35 p-5 space-y-2.5">
+                        <span class="inline-block px-2 py-0.5 rounded bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[10px] font-bold uppercase tracking-wider">TerrariumSai Exclusive</span>
+                        <h4 class="font-display text-xl font-semibold text-white">Extra 10% Off First Piece</h4>
+                        <p class="text-xs text-stone-300 leading-relaxed">Stack code <strong class="text-lagoon-300">SAI10</strong> on top of existing −18% seasonal markdowns.</p>
+                        <button type="button" data-copy-code="SAI10" class="w-full py-2.5 rounded-xl bg-jungle-950/90 hover:bg-emeraldGlow-500 border border-emeraldGlow-500/50 text-emeraldGlow-300 hover:text-jungle-950 text-xs font-bold transition">
+                            Copy Code SAI10
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- MAIN PRODUCT GRID COLUMN -->
+                <div class="min-w-0">
+                    <!-- Product Grid: 2 Columns on Mobile (exact screenshot layout!), 3 on Desktop beside Sidebar -->
+                    <div id="product-grid" class="catalog-grid grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+                        <!-- Populated dynamically via JS with bespoke SVG art, exact titles, prices, badges & reviews -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="hidden py-16 text-center rounded-2xl bg-jungle-900/60 border border-jungle-700/60">
+                        <p class="font-display text-2xl text-white mb-2">No botanical pieces match your search.</p>
+                        <p class="text-sm text-stone-400 mb-5">Try exploring another category or clearing your active filters.</p>
+                        <button type="button" id="empty-reset-btn" class="px-5 py-2.5 rounded-xl bg-emeraldGlow-500 text-jungle-950 font-semibold text-xs hover:bg-emeraldGlow-400 transition">Show All Pieces</button>
+                    </div>
+
+                    <!-- "View all >" toggle mimicking screenshot footer link -->
+                    <div class="mt-8 sm:mt-10 flex items-center justify-between border-t border-jungle-700/50 pt-6">
+                        <button type="button" id="view-all-toggle" class="group inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-emeraldGlow-300 hover:text-lagoon-300 transition">
+                            <span id="view-all-label">View all 6 pieces</span>
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <span class="text-xs text-stone-400 hidden sm:inline">All pieces handcrafted to order • Double-boxed armored US shipping</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BRAND MANIFESTO & "WHAT MAKES US UNIQUE" ==================== -->
+        <section id="why-us" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div class="rounded-3xl bg-gradient-to-br from-jungle-850 via-jungle-900 to-jungle-950 border border-jungle-700/80 p-6 sm:p-10 lg:p-14 shadow-card-depth overflow-hidden relative">
+                <!-- Decorative subtle botanical arc glow -->
+                <!-- Header echoing screenshot: Prominent Company Name + Tagline + What Makes Us Unique -->
+                <div class="text-center max-w-2xl mx-auto relative z-10">
+                    <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-emeraldGlow-300 to-lagoon-300">
+                        TerrariumSai
+                    </h2>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/35 text-xs tracking-[0.08em] text-gold-300 font-medium mt-3 mb-2">
+                        Terrarium Bonsai and Moss Art work
+                    </div>
+                    <p class="mt-3 font-display text-2xl sm:text-3xl font-medium text-stone-100">What Makes Us Unique</p>
+                    <p class="mt-3 text-sm sm:text-base text-stone-300 leading-relaxed">
+                        Every glass facet, preserved moss cluster, and glowing epoxy cascade is engineered to bring wild deep-forest serenity into modern dark sanctuaries—forever effortlessly alive.
+                    </p>
+                </div>
+
+                <!-- 4 Unique Pillars (starting with "Exclusive Designs" matching screenshot) -->
+                <div class="pillars-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10 sm:mt-12 relative z-10">
+                    <!-- Pillar 1: Exclusive Designs -->
+                    <div class="p-6 rounded-2xl bg-jungle-950/70 border border-jungle-700/70 hover:border-emeraldGlow-500/50 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-emeraldGlow-500/15 border border-emeraldGlow-500/30 flex items-center justify-center mb-4 text-emeraldGlow-300 group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-2">Exclusive Designs</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">One-of-a-kind dark-soldered geometric vessels and hand-layered resin waterfalls crafted in strictly small numbered batches.</p>
+                    </div>
+
+                    <!-- Pillar 2: Zero Maintenance -->
+                    <div class="p-6 rounded-2xl bg-jungle-950/70 border border-jungle-700/70 hover:border-lagoon-400/50 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-lagoon-400/15 border border-lagoon-400/30 flex items-center justify-center mb-4 text-lagoon-300 group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M3 12h2m14 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 7a5 5 0 100 10 5 5 0 000-10z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-2">Zero Maintenance</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">Naturally preserved real moss retains its rich jungle pigment for 8–10+ years with zero watering, pruning, misting, or direct sun.</p>
+                    </div>
+
+                    <!-- Pillar 3: Insured Crating -->
+                    <div class="p-6 rounded-2xl bg-jungle-950/70 border border-jungle-700/70 hover:border-gold-500/50 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-4 text-gold-300 group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-2">Armored Protection</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">Suspended inside custom triple-density foam cradles. Estimated US delivery 10–14 business days with 100% breakage replacement.</p>
+                    </div>
+
+                    <!-- Pillar 4: Ambient Illumination -->
+                    <div class="p-6 rounded-2xl bg-jungle-950/70 border border-jungle-700/70 hover:border-emeraldGlow-500/50 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-emeraldGlow-500/15 border border-emeraldGlow-500/30 flex items-center justify-center mb-4 text-emeraldGlow-300 group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-semibold text-white mb-2">Biophilic Presence</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">Optional lagoon &amp; warm ember LED bases illuminate your translucent epoxy water at night, turning any room into an oasis.</p>
+                    </div>
+                </div>
+
+                <!-- Competitive Edge Table -->
+                <div id="comparison" class="mt-10 sm:mt-14 pt-8 border-t border-jungle-700/60 relative z-10">
+                    <h3 class="text-center font-display text-2xl sm:text-3xl text-white mb-6">The TerrariumSai Advantage</h3>
+                    <div class="overflow-x-auto rounded-2xl border border-jungle-700/70">
+                        <table class="w-full text-left text-xs sm:text-sm min-w-[520px]">
+                            <thead class="bg-jungle-950/90 text-stone-400 uppercase tracking-wider text-[10px] sm:text-xs">
+                                <tr>
+                                    <th class="py-3.5 px-4 sm:px-6 font-semibold">Feature</th>
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold text-emeraldGlow-300 bg-emeraldGlow-500/10">TerrariumSai</th>
+                                    <th class="py-3.5 px-4 sm:px-6 font-medium">Ordinary Decor Shops</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-jungle-700/50 bg-jungle-900/50">
+                                <tr>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-200 font-medium">Botanical Authenticity</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-white bg-emeraldGlow-500/5"><span class="text-emeraldGlow-400 mr-1.5">✓</span>100% Real Preserved Moss &amp; Wood</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-400">Often artificial plastic foliage</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-200 font-medium">Soldered Glass &amp; Resin Finish</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-white bg-emeraldGlow-500/5"><span class="text-emeraldGlow-400 mr-1.5">✓</span>Obsidian-patina seams &amp; multi-layer lagoon</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-400">Thin mass-molded glass &amp; flat tint</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-200 font-medium">Transit Protection</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-white bg-emeraldGlow-500/5"><span class="text-emeraldGlow-400 mr-1.5">✓</span>Free breakage replacement + insured US tracking</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-400">Extra insurance fee at checkout</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-200 font-medium">First-Order Collector Bonus</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-white bg-emeraldGlow-500/5"><span class="text-emeraldGlow-400 mr-1.5">✓</span>Up to −18% sale + extra 10% (SAI10)</td>
+                                    <td class="py-3.5 px-4 sm:px-6 text-stone-400">Full retail markup</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== NEWSLETTER / COLLECTOR'S VAULT ==================== -->
+        <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+            <div class="rounded-3xl bg-gradient-to-r from-jungle-900 via-jungle-850 to-jungle-900 border border-emeraldGlow-500/30 p-7 sm:p-10 text-center shadow-glow-emerald">
+                <p class="text-[11px] uppercase tracking-[0.26em] text-lagoon-400 font-semibold mb-2">Private Drops</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white">Join the TerrariumSai Vault</h2>
+                <p class="text-xs sm:text-sm text-stone-300 mt-2 max-w-md mx-auto">Receive early access to one-of-one waterfall editions and unlock your instant 10% collector code.</p>
+
+                <form id="newsletter-form" class="newsletter-row mt-6 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                    <input id="newsletter-email" type="email" required placeholder="you@example.com" class="flex-1 px-4 py-3.5 rounded-xl bg-jungle-950 border border-jungle-700 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-lagoon-400 transition" />
+                    <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emeraldGlow-500 to-lagoon-500 hover:from-emeraldGlow-400 hover:to-lagoon-400 text-jungle-950 font-bold text-sm transition whitespace-nowrap">
+                        Unlock 10% Off
+                    </button>
+                </form>
+                <p id="newsletter-feedback" class="hidden mt-3 text-xs text-emeraldGlow-300 font-medium"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 bg-jungle-950 border-t border-jungle-700/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="footer-grid grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                <div class="col-span-2 md:col-span-1 space-y-4">
+                    <div>
+                        <div class="font-display text-2xl font-bold tracking-wider text-white">TERRARIUMSAI</div>
+                        <p class="text-[11px] text-gold-400/90 tracking-[0.06em] mt-1">Terrarium Bonsai and Moss Art work</p>
+                    </div>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Atmospheric preserved moss terrariums, epoxy resin waterfalls, sakura bonsai sculptures, and circular botanical wall art built for modern dark interiors.
+                    </p>
+                    <p class="text-[11px] text-emeraldGlow-400 font-medium">✓ Estimated US delivery: 10–14 business days after dispatch</p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-stone-200 font-semibold mb-4">Collections</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-400">
+                        <li><button type="button" data-nav-filter="terrariums" class="hover:text-emeraldGlow-300 transition">Glass Terrariums</button></li>
+                        <li><button type="button" data-nav-filter="bonsai" class="hover:text-emeraldGlow-300 transition">Bonsai as Art</button></li>
+                        <li><a href="#comparison" class="hover:text-emeraldGlow-300 transition">Why TerrariumSai</a></li>
+                        <li><button type="button" data-copy-code="SAI10" class="hover:text-lagoon-300 transition">Promo: SAI10</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-stone-200 font-semibold mb-4">Client Care</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-400">
+                        <li><a href="#why-us" class="hover:text-emeraldGlow-300 transition">Zero-Care Guide</a></li>
+                        <li><a href="#why-us" class="hover:text-emeraldGlow-300 transition">Breakage Guarantee</a></li>
+                        <li><button type="button" data-nav-filter="wall-art" class="hover:text-emeraldGlow-300 transition">Moss Wall Art</button></li>
+                        <li><button type="button" data-nav-filter="all" class="hover:text-lagoon-300 transition">All Bestsellers</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-stone-200 font-semibold mb-4">Assurance</h4>
+                    <p class="text-xs text-stone-400 mb-3">Currency displayed in <strong class="text-white">USD ($)</strong>. Encrypted checkout &amp; tracked insured parcel service.</p>
+                    <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-stone-300">
+                        <span class="px-2 py-1 rounded bg-jungle-900 border border-jungle-700">VISA</span>
+                        <span class="px-2 py-1 rounded bg-jungle-900 border border-jungle-700">MASTERCARD</span>
+                        <span class="px-2 py-1 rounded bg-jungle-900 border border-jungle-700">AMEX</span>
+                        <span class="px-2 py-1 rounded bg-jungle-900 border border-jungle-700">APPLE PAY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-jungle-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-500">
+                <p>© 2026 TerrariumSai • Terrarium Bonsai and Moss Art work. All rights reserved.</p>
+                <p>Dark jungle living art storefront • Crafted in deep emerald &amp; obsidian</p>
+            </div>
+        </div>
+    </footer>
+
+        </div> <!-- /#app-shell -->
+    </div> <!-- /#viewport-stage -->
+
+    <!-- ==================== MOBILE NAVIGATION SLIDE DRAWER ==================== -->
+    <div id="mobile-menu-drawer" class="hidden fixed inset-0 z-50">
+        <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <div class="relative w-72 max-w-[82vw] h-full bg-jungle-900 border-r border-jungle-700/80 p-6 flex flex-col justify-between animate-slide-in">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-jungle-700/60">
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-xl font-bold tracking-wider text-white">TERRARIUMSAI</span>
+                        <span class="text-[9px] tracking-[0.05em] text-gold-500/90 mt-1 leading-tight">Terrarium Bonsai and Moss Art work</span>
+                    </div>
+                    <button id="mobile-menu-close" aria-label="Close menu" class="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-jungle-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <nav class="mt-6 flex flex-col gap-2 text-base font-medium">
+                    <button type="button" data-nav-filter="all" class="mobile-nav-link text-left px-4 py-3 rounded-xl text-stone-200 hover:bg-jungle-800 hover:text-emeraldGlow-300 transition">All Creations</button>
+                    <button type="button" data-nav-filter="terrariums" class="mobile-nav-link text-left px-4 py-3 rounded-xl text-stone-200 hover:bg-jungle-800 hover:text-emeraldGlow-300 transition">Terrariums</button>
+                    <button type="button" data-nav-filter="bonsai" class="mobile-nav-link text-left px-4 py-3 rounded-xl text-stone-200 hover:bg-jungle-800 hover:text-emeraldGlow-300 transition">Bonsai as Art</button>
+                    <button type="button" data-nav-filter="wall-art" class="mobile-nav-link text-left px-4 py-3 rounded-xl text-stone-200 hover:bg-jungle-800 hover:text-emeraldGlow-300 transition">Moss Wall Art</button>
+                    <a href="#why-us" class="mobile-nav-link px-4 py-3 rounded-xl text-stone-200 hover:bg-jungle-800 hover:text-emeraldGlow-300 transition">What Makes Us Unique</a>
+                    <a href="#comparison" class="mobile-nav-link px-4 py-3 rounded-xl text-stone-200 hover:bg-jungle-800 hover:text-emeraldGlow-300 transition">Why Switch to Us</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-jungle-700/60 text-xs text-stone-400 space-y-2">
+                <p class="flex items-center gap-2 text-emeraldGlow-300"><span class="w-2 h-2 rounded-full bg-emeraldGlow-400"></span> US Delivery: 10–14 business days</p>
+                <p>100% Real Preserved Flora • Zero Watering Required</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRODUCT QUICK-VIEW / DETAIL MODAL ==================== -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+        <div id="product-modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-jungle-900 border border-jungle-700/80 rounded-3xl shadow-card-depth animate-fade-up">
+            <!-- Close Button -->
+            <button id="modal-close-btn" aria-label="Close product view" class="absolute top-3.5 right-3.5 z-20 p-2.5 rounded-full bg-jungle-950/85 border border-jungle-700 text-stone-300 hover:text-white hover:border-emeraldGlow-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OUT SHOPPING BAG DRAWER ==================== -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-jungle-900 border-l border-jungle-700/80 flex flex-col shadow-card-depth animate-slide-in">
+            <!-- Header -->
+            <div class="p-5 border-b border-jungle-700/70 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-semibold text-white">Your Sanctuary Bag</h3>
+                    <p id="cart-count-text" class="text-xs text-stone-400">0 items selected</p>
+                </div>
+                <button id="cart-close-btn" aria-label="Close bag" class="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-jungle-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Free Shipping Meter -->
+            <div class="px-5 py-3 bg-jungle-950/70 border-b border-jungle-800">
+                <p id="shipping-meter-text" class="text-xs text-stone-300 mb-2">Add <span class="text-lagoon-300 font-semibold">$250.00</span> for free insured US shipping</p>
+                <div class="w-full h-1.5 rounded-full bg-jungle-800 overflow-hidden">
+                    <div id="shipping-meter-bar" class="h-full bg-gradient-to-r from-emeraldGlow-500 to-lagoon-400 transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Footer / Totals -->
+            <div class="p-5 border-t border-jungle-700/80 bg-jungle-950/90 space-y-4">
+                <!-- Promo code -->
+                <div class="flex gap-2">
+                    <input id="promo-input" type="text" placeholder="Promo code (try SAI10)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-jungle-900 border border-jungle-700 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-emeraldGlow-400 uppercase" />
+                    <button type="button" id="apply-promo-btn" class="px-4 py-2.5 rounded-xl bg-jungle-800 hover:bg-jungle-700 border border-jungle-600 text-xs font-semibold text-emeraldGlow-300 transition">Apply</button>
+                </div>
+
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-stone-400">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="text-stone-200 font-medium">$0.00 USD</span>
+                    </div>
+                    <div id="cart-discount-row" class="hidden flex justify-between text-emeraldGlow-400">
+                        <span>Discount (<span id="applied-promo-label"></span>)</span>
+                        <span id="cart-discount">-$0.00 USD</span>
+                    </div>
+                    <div class="flex justify-between text-stone-400">
+                        <span>Insured US Shipping</span>
+                        <span id="cart-shipping" class="text-stone-200 font-medium">$0.00 USD</span>
+                    </div>
+                    <div class="flex justify-between text-sm sm:text-base font-bold text-white pt-2 border-t border-jungle-800">
+                        <span>Estimated Total</span>
+                        <span id="cart-total" class="text-lagoon-300">$0.00 USD</span>
+                    </div>
+                </div>
+
+                <button type="button" id="checkout-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emeraldGlow-500 to-lagoon-500 hover:from-emeraldGlow-400 hover:to-lagoon-400 text-jungle-950 font-bold text-sm tracking-wide shadow-glow-lagoon transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    Proceed to Checkout
+                </button>
+                <p class="text-[10px] text-center text-stone-500">Estimated US delivery: 10–14 business days after dispatch • 100% insured</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OUT WISHLIST DRAWER ==================== -->
+    <div id="wishlist-drawer" class="hidden fixed inset-0 z-50">
+        <div id="wishlist-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-jungle-900 border-l border-jungle-700/80 flex flex-col shadow-card-depth animate-slide-in">
+            <div class="p-5 border-b border-jungle-700/70 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-semibold text-white">Saved Collection</h3>
+                    <p id="wishlist-count-text" class="text-xs text-stone-400">0 favorites saved</p>
+                </div>
+                <button id="wishlist-close-btn" aria-label="Close wishlist" class="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-jungle-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CHECKOUT CONFIRMATION MODAL (No alert()/confirm()) ==================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div id="checkout-modal-backdrop" class="absolute inset-0 bg-black/85 backdrop-blur-md"></div>
+        <div class="relative w-full max-w-md bg-jungle-900 border border-emeraldGlow-500/50 rounded-3xl p-7 text-center shadow-glow-emerald animate-fade-up">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldGlow-500/20 border border-emeraldGlow-400/50 flex items-center justify-center text-emeraldGlow-300 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-lagoon-400 font-semibold">Order Reserved (Demo)</p>
+            <h3 class="font-display text-3xl font-semibold text-white mt-1">Welcome to TerrariumSai</h3>
+            <p class="text-xs sm:text-sm text-stone-300 mt-3 leading-relaxed">
+                Your sculptural botanical pieces are queued for artisan crating. Reference ID: <strong id="order-ref" class="text-gold-300 font-mono">TS-84921</strong>.
+            </p>
+            <div class="mt-5 p-3.5 rounded-xl bg-jungle-950/80 border border-jungle-700 text-xs text-stone-400 space-y-1">
+                <div class="flex justify-between"><span>Total Confirmed</span><strong id="order-confirm-total" class="text-white">$0.00 USD</strong></div>
+                <div class="flex justify-between"><span>Est. US Delivery</span><strong class="text-emeraldGlow-300">10–14 business days</strong></div>
+            </div>
+            <button type="button" id="checkout-done-btn" class="mt-6 w-full py-3 rounded-xl bg-emeraldGlow-500 hover:bg-emeraldGlow-400 text-jungle-950 font-bold text-sm transition">
+                Continue Exploring
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 items-center pointer-events-none px-4 w-full max-w-sm"></div>
+
+    <!-- ==================== APPLICATION LOGIC & BESPOKE SVG ARTWORK ==================== -->
+    <script>
+        /**
+         * BESPOKE VECTOR ARTWORK GENERATOR
+         * Creates rich, zero-dependency, moody dark-jungle SVG illustrations faithfully
+         * mirroring every single product and category banner from the reference storefront.
+         */
+        const ARTWORK = {
+            // 1. Category Banner: TERRARIUMS (Three glass pyramids with glowing cyan resin pools)
+            terrariumsBanner: `
+                <svg viewBox="0 0 600 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgTer" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#07130d"/><stop offset="65%" stop-color="#0c1b12"/><stop offset="100%" stop-color="#2c1d11"/>
+                        </linearGradient>
+                        <linearGradient id="woodTable" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#23160c"/><stop offset="50%" stop-color="#4e321b"/><stop offset="100%" stop-color="#1e120a"/>
+                        </linearGradient>
+                        <linearGradient id="lagoonGlow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#67e8f9"/><stop offset="45%" stop-color="#0891b2"/><stop offset="100%" stop-color="#042f40"/>
+                        </linearGradient>
+                        <radialGradient id="waterLight" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="mossDeep" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#34d399"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#022c22"/>
+                        </linearGradient>
+                        <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="40%" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="100%" stop-color="#67e8f9" stop-opacity="0.16"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="450" fill="url(#bgTer)"/>
+                    <!-- Subtle ambient forest bokeh -->
+                    <circle cx="95" cy="80" r="85" fill="#10b981" opacity="0.08"/>
+                    <circle cx="510" cy="110" r="95" fill="#d4af37" opacity="0.07"/>
+                    <!-- Wooden shelf -->
+                    <rect x="0" y="348" width="600" height="102" fill="url(#woodTable)"/>
+                    <line x1="0" y1="348" x2="600" y2="348" stroke="#6c4526" stroke-width="2" opacity="0.5"/>
+
+                    <!-- LEFT PYRAMID -->
+                    <g transform="translate(22, 42)">
+                        <ellipse cx="110" cy="336" rx="88" ry="14" fill="#000" opacity="0.5"/>
+                        <polygon points="110,12 18,225 46,320 110,338 176,315 198,218" fill="#071912" fill-opacity="0.88" stroke="#856d3d" stroke-width="2.2"/>
+                        <polygon points="48,266 110,256 178,266 168,314 110,334 52,315" fill="url(#lagoonGlow)"/>
+                        <ellipse cx="112" cy="285" rx="52" ry="13" fill="url(#waterLight)"/>
+                        <path d="M56,282 Q110,268 168,284" stroke="#cffafe" stroke-width="1.4" fill="none" opacity="0.7"/>
+                        <!-- Soil base -->
+                        <path d="M22,226 Q75,244 102,256 L52,315 Z" fill="#17120e"/>
+                        <!-- Trunk & Moss Tree -->
+                        <path d="M98,255 Q92,220 108,195 Q116,178 96,158" stroke="#2c1c12" stroke-width="10" fill="none" stroke-linecap="round"/>
+                        <path d="M106,204 Q134,195 148,180" stroke="#2c1c12" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="74" cy="186" rx="34" ry="18" fill="#065f46"/>
+                        <ellipse cx="72" cy="181" rx="28" ry="13" fill="url(#mossDeep)"/>
+                        <ellipse cx="118" cy="148" rx="42" ry="22" fill="#047857"/>
+                        <ellipse cx="116" cy="141" rx="35" ry="15" fill="#34d399"/>
+                        <ellipse cx="148" cy="176" rx="28" ry="14" fill="url(#mossDeep)"/>
+                        <ellipse cx="64" cy="228" rx="32" ry="15" fill="#10b981" opacity="0.85"/>
+                        <!-- Facet lines -->
+                        <polygon points="110,12 18,225 46,320 110,338 176,315 198,218" fill="url(#glassShine)"/>
+                        <line x1="110" y1="12" x2="110" y2="338" stroke="#a68a4d" stroke-width="1.2" opacity="0.65"/>
+                        <line x1="18" y1="225" x2="110" y2="255" stroke="#a68a4d" stroke-width="1.2" opacity="0.6"/>
+                        <line x1="198" y1="218" x2="110" y2="255" stroke="#a68a4d" stroke-width="1.2" opacity="0.6"/>
+                    </g>
+
+                    <!-- RIGHT PYRAMID -->
+                    <g transform="translate(362, 34)">
+                        <ellipse cx="110" cy="340" rx="90" ry="14" fill="#000" opacity="0.5"/>
+                        <polygon points="110,10 18,224 44,322 110,342 178,318 202,220" fill="#071912" fill-opacity="0.88" stroke="#856d3d" stroke-width="2.2"/>
+                        <polygon points="44,264 110,256 180,264 170,318 110,338 50,316" fill="url(#lagoonGlow)"/>
+                        <path d="M52,282 Q112,265 170,283" stroke="#cffafe" stroke-width="1.4" fill="none" opacity="0.7"/>
+                        <path d="M110,254 Q118,216 98,192 Q86,174 108,148" stroke="#2c1c12" stroke-width="10" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="116" cy="140" rx="44" ry="22" fill="#065f46"/>
+                        <ellipse cx="114" cy="134" rx="34" ry="15" fill="#34d399"/>
+                        <ellipse cx="78" cy="182" rx="34" ry="18" fill="url(#mossDeep)"/>
+                        <ellipse cx="144" cy="176" rx="30" ry="14" fill="#10b981"/>
+                        <ellipse cx="146" cy="230" rx="34" ry="15" fill="#059669"/>
+                        <polygon points="110,10 18,224 44,322 110,342 178,318 202,220" fill="url(#glassShine)"/>
+                        <line x1="110" y1="10" x2="110" y2="342" stroke="#a68a4d" stroke-width="1.2" opacity="0.65"/>
+                        <line x1="18" y1="224" x2="110" y2="256" stroke="#a68a4d" stroke-width="1.2" opacity="0.6"/>
+                        <line x1="202" y1="220" x2="110" y2="256" stroke="#a68a4d" stroke-width="1.2" opacity="0.6"/>
+                    </g>
+
+                    <!-- CENTER HERO PYRAMID -->
+                    <g transform="translate(178, 56)">
+                        <ellipse cx="122" cy="348" rx="108" ry="18" fill="#000" opacity="0.65"/>
+                        <ellipse cx="122" cy="316" rx="85" ry="24" fill="#22d3ee" opacity="0.22"/>
+                        <polygon points="122,8 12,228 42,334 122,356 202,334 232,228" fill="#051610" fill-opacity="0.93" stroke="#d4af37" stroke-width="2.5"/>
+                        <!-- Glowing Resin Pool -->
+                        <polygon points="36,274 122,262 208,274 196,332 122,352 48,332" fill="url(#lagoonGlow)"/>
+                        <ellipse cx="122" cy="296" rx="68" ry="18" fill="url(#waterLight)"/>
+                        <path d="M46,294 Q122,272 198,296" stroke="#ecfeff" stroke-width="1.8" fill="none" opacity="0.8"/>
+                        <path d="M62,312 Q122,298 182,312" stroke="#cffafe" stroke-width="1" fill="none" opacity="0.5"/>
+                        <!-- Terrain Hills -->
+                        <path d="M16,228 Q75,204 122,248 Q165,212 226,228 L208,274 Q122,260 36,274 Z" fill="#064e3b"/>
+                        <ellipse cx="64" cy="240" rx="40" ry="18" fill="#10b981"/>
+                        <ellipse cx="176" cy="242" rx="40" ry="17" fill="#047857"/>
+                        <!-- Center Bonsai -->
+                        <path d="M126,258 Q112,220 132,190 Q140,170 112,146" stroke="#24150c" stroke-width="12" fill="none" stroke-linecap="round"/>
+                        <path d="M124,200 Q82,194 68,176" stroke="#24150c" stroke-width="7" fill="none" stroke-linecap="round"/>
+                        <path d="M132,192 Q168,186 184,168" stroke="#24150c" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="122" cy="136" rx="54" ry="25" fill="#047857"/>
+                        <ellipse cx="120" cy="129" rx="44" ry="17" fill="#34d399"/>
+                        <ellipse cx="68" cy="176" rx="38" ry="18" fill="#059669"/>
+                        <ellipse cx="66" cy="170" rx="28" ry="11" fill="#6ee7b7" opacity="0.75"/>
+                        <ellipse cx="178" cy="168" rx="38" ry="18" fill="#059669"/>
+                        <ellipse cx="176" cy="162" rx="28" ry="11" fill="#34d399"/>
+                        <!-- Glass facets & specular reflections -->
+                        <polygon points="122,8 12,228 42,334 122,356 202,334 232,228" fill="url(#glassShine)"/>
+                        <line x1="122" y1="8" x2="122" y2="356" stroke="#d4af37" stroke-width="1.4" opacity="0.7"/>
+                        <line x1="12" y1="228" x2="122" y2="262" stroke="#d4af37" stroke-width="1.4" opacity="0.65"/>
+                        <line x1="232" y1="228" x2="122" y2="262" stroke="#d4af37" stroke-width="1.4" opacity="0.65"/>
+                        <polygon points="122,12 110,12 40,220 75,220" fill="#fff" opacity="0.06"/>
+                    </g>
+                    <!-- Tiny floating lagoon fireflies -->
+                    <circle cx="145" cy="145" r="1.8" fill="#67e8f9" opacity="0.8"/>
+                    <circle cx="465" cy="170" r="2" fill="#6ee7b7" opacity="0.7"/>
+                    <circle cx="298" cy="96" r="1.6" fill="#fcd34d" opacity="0.75"/>
+                </svg>
+            `,
+
+            // 2. Category Banner: BONSAI AS ART (Preserved Sakura Cherry Blossom Bonsai)
+            bonsaiBanner: `
+                <svg viewBox="0 0 600 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgSakura" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#141819"/><stop offset="55%" stop-color="#1f2523"/><stop offset="100%" stop-color="#0d1310"/>
+                        </linearGradient>
+                        <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2b312f"/><stop offset="100%" stop-color="#111514"/>
+                        </linearGradient>
+                        <linearGradient id="potGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#6c5243"/><stop offset="100%" stop-color="#2e1f17"/>
+                        </linearGradient>
+                        <radialGradient id="blossomHalo" cx="50%" cy="40%" r="48%">
+                            <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.22"/><stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="600" height="450" fill="url(#bgSakura)"/>
+                    <rect x="0" y="340" width="600" height="110" fill="url(#tableTop)"/>
+                    <ellipse cx="305" cy="180" rx="220" ry="150" fill="url(#blossomHalo)"/>
+                    <!-- Shadow under ceramic pot -->
+                    <ellipse cx="295" cy="378" rx="145" ry="20" fill="#000" opacity="0.55"/>
+
+                    <!-- Organic ceramic bonsai tray -->
+                    <path d="M158,348 Q205,318 300,326 Q395,318 430,348 Q434,376 385,382 Q302,390 202,380 Q152,374 158,348 Z" fill="url(#potGrad)" stroke="#8b6b57" stroke-width="1.5"/>
+                    <!-- Lush green moss inside pot -->
+                    <path d="M172,346 Q228,318 298,325 Q372,318 416,346 Q360,362 296,356 Q226,364 172,346 Z" fill="#059669"/>
+                    <ellipse cx="242" cy="340" rx="44" ry="12" fill="#34d399" opacity="0.75"/>
+                    <ellipse cx="342" cy="342" rx="48" ry="12" fill="#10b981"/>
+                    <!-- Fallen pink petals on moss -->
+                    <g fill="#fbcfe8" opacity="0.9">
+                        <circle cx="220" cy="342" r="2.2"/><circle cx="248" cy="346" r="1.8"/><circle cx="275" cy="336" r="2"/>
+                        <circle cx="315" cy="344" r="2.1"/><circle cx="360" cy="338" r="1.9"/><circle cx="384" cy="346" r="1.6"/>
+                        <circle cx="195" cy="348" r="1.5"/><circle cx="332" cy="334" r="1.7"/>
+                    </g>
+
+                    <!-- Twisting dark sakura trunk -->
+                    <path d="M294,338 C288,304 345,278 332,244 C318,208 242,202 272,162" stroke="#2c1e16" stroke-width="24" fill="none" stroke-linecap="round"/>
+                    <path d="M296,338 C290,304 346,278 333,244" stroke="#4a3428" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M320,236 C362,216 408,205 438,190" stroke="#2c1e16" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <path d="M280,210 C235,198 182,190 156,178" stroke="#2c1e16" stroke-width="9" fill="none" stroke-linecap="round"/>
+                    <path d="M276,170 C295,142 332,124 374,118" stroke="#2c1e16" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+                    <!-- Lush layered cherry blossom clouds -->
+                    <g>
+                        <!-- Left lower branch cloud -->
+                        <ellipse cx="164" cy="182" rx="68" ry="30" fill="#be185d" opacity="0.45"/>
+                        <ellipse cx="158" cy="172" rx="62" ry="26" fill="#f472b6"/>
+                        <ellipse cx="152" cy="166" rx="48" ry="18" fill="#fbcfe8"/>
+                        <ellipse cx="195" cy="178" rx="34" ry="18" fill="#fff1f2" opacity="0.85"/>
+
+                        <!-- Center upper canopy cloud -->
+                        <ellipse cx="295" cy="128" rx="112" ry="48" fill="#9d174d" opacity="0.45"/>
+                        <ellipse cx="292" cy="116" rx="104" ry="42" fill="#f472b6"/>
+                        <ellipse cx="288" cy="108" rx="88" ry="33" fill="#fbcfe8"/>
+                        <ellipse cx="255" cy="104" rx="46" ry="20" fill="#fff1f2" opacity="0.9"/>
+                        <ellipse cx="332" cy="112" rx="42" ry="18" fill="#fce7f3" opacity="0.9"/>
+
+                        <!-- Right sweeping branch cloud -->
+                        <ellipse cx="426" cy="188" rx="74" ry="34" fill="#be185d" opacity="0.42"/>
+                        <ellipse cx="424" cy="178" rx="68" ry="29" fill="#f472b6"/>
+                        <ellipse cx="420" cy="170" rx="54" ry="20" fill="#fbcfe8"/>
+                        <ellipse cx="445" cy="176" rx="30" ry="14" fill="#fff1f2" opacity="0.85"/>
+
+                        <!-- Texture speckle clusters -->
+                        <g fill="#db2777" opacity="0.45">
+                            <circle cx="132" cy="170" r="3"/><circle cx="174" cy="160" r="2.8"/><circle cx="235" cy="118" r="3.5"/>
+                            <circle cx="282" cy="96" r="3"/><circle cx="318" cy="116" r="3.2"/><circle cx="352" cy="98" r="2.6"/>
+                            <circle cx="404" cy="172" r="3"/><circle cx="448" cy="182" r="2.5"/><circle cx="384" cy="186" r="2.8"/>
+                        </g>
+                        <g fill="#ffffff" opacity="0.8">
+                            <circle cx="148" cy="158" r="2"/><circle cx="268" cy="92" r="2.2"/><circle cx="310" cy="102" r="1.8"/>
+                            <circle cx="422" cy="162" r="2.2"/><circle cx="186" cy="166" r="1.8"/><circle cx="336" cy="116" r="2"/>
+                        </g>
+                    </g>
+                    <!-- Drifting falling petals -->
+                    <ellipse cx="118" cy="242" rx="4" ry="2" transform="rotate(28 118 242)" fill="#fbcfe8" opacity="0.7"/>
+                    <ellipse cx="478" cy="256" rx="3.5" ry="1.8" transform="rotate(-35 478 256)" fill="#f9a8d4" opacity="0.65"/>
+                    <ellipse cx="385" cy="296" rx="3.2" ry="1.6" transform="rotate(18 385 296)" fill="#fce7f3" opacity="0.6"/>
+                </svg>
+            `,
+
+            // 3. Category Banner: MOSS WALL ART (Circular copper-rimmed moss & driftwood medallion)
+            wallArtBanner: `
+                <svg viewBox="0 0 600 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="wallBg" cx="50%" cy="48%" r="70%">
+                            <stop offset="0%" stop-color="#1d2522"/><stop offset="65%" stop-color="#101513"/><stop offset="100%" stop-color="#050806"/>
+                        </radialGradient>
+                        <linearGradient id="copperRim" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#d97706"/><stop offset="45%" stop-color="#92400e"/><stop offset="100%" stop-color="#f59e0b"/>
+                        </linearGradient>
+                        <clipPath id="circleClip">
+                            <circle cx="300" cy="235" r="154"/>
+                        </clipPath>
+                        <radialGradient id="mossShadow" cx="50%" cy="50%" r="55%">
+                            <stop offset="65%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.6"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="600" height="450" fill="url(#wallBg)"/>
+                    <!-- Soft drop shadow behind disc -->
+                    <circle cx="305" cy="246" r="168" fill="#000" opacity="0.65"/>
+                    <!-- Outer copper frame -->
+                    <circle cx="300" cy="235" r="164" fill="url(#copperRim)" stroke="#451a03" stroke-width="2"/>
+                    <circle cx="300" cy="235" r="154" fill="#052e16"/>
+
+                    <!-- Moss interior clipped to circle -->
+                    <g clip-path="url(#circleClip)">
+                        <!-- Dark forest velvet moss base -->
+                        <rect x="130" y="70" width="340" height="340" fill="#052e16"/>
+                        <!-- Deep green pillow moss mounds -->
+                        <circle cx="240" cy="145" r="56" fill="#065f46"/>
+                        <circle cx="368" cy="160" r="64" fill="#047857"/>
+                        <circle cx="350" cy="300" r="70" fill="#065f46"/>
+                        <circle cx="220" cy="310" r="62" fill="#064e3b"/>
+                        <!-- Vibrant chartreuse reindeer moss pockets -->
+                        <circle cx="215" cy="205" r="46" fill="#65a30d"/>
+                        <circle cx="228" cy="196" r="32" fill="#84cc16"/>
+                        <circle cx="185" cy="240" r="30" fill="#4d7c0f"/>
+                        <circle cx="348" cy="222" r="42" fill="#84cc16" opacity="0.9"/>
+                        <circle cx="326" cy="252" r="28" fill="#a3e635" opacity="0.8"/>
+                        <circle cx="298" cy="128" r="28" fill="#10b981"/>
+                        <circle cx="268" cy="318" r="36" fill="#10b981"/>
+                        <circle cx="362" cy="312" r="30" fill="#34d399" opacity="0.7"/>
+                        <!-- Sculpted driftwood branches weaving across -->
+                        <path d="M168,268 Q232,226 276,204 Q326,184 378,128" stroke="#6c4d32" stroke-width="26" fill="none" stroke-linecap="round"/>
+                        <path d="M168,268 Q232,226 276,204 Q326,184 378,128" stroke="#a67c52" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.65"/>
+                        <path d="M274,206 Q315,246 392,278" stroke="#5c4028" stroke-width="20" fill="none" stroke-linecap="round"/>
+                        <path d="M274,206 Q315,246 392,278" stroke="#8f6745" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M294,195 Q286,158 265,120" stroke="#543820" stroke-width="14" fill="none" stroke-linecap="round"/>
+                        <!-- Cascading hanging moss strands on lower left -->
+                        <path d="M202,292 Q196,338 206,385" stroke="#4d7c0f" stroke-width="10" fill="none" stroke-linecap="round"/>
+                        <path d="M222,286 Q216,334 226,388" stroke="#65a30d" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <path d="M240,295 Q235,342 246,382" stroke="#84cc16" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <!-- Ball moss domes highlight -->
+                        <circle cx="290" cy="186" r="18" fill="#15803d"/>
+                        <circle cx="288" cy="182" r="12" fill="#22c55e" opacity="0.65"/>
+                        <circle cx="256" cy="242" r="14" fill="#10b981"/>
+                        <circle cx="318" cy="285" r="20" fill="#15803d"/>
+                        <!-- Soft vignette inner edge -->
+                        <circle cx="300" cy="235" r="154" fill="url(#mossShadow)"/>
+                    </g>
+                    <!-- Brass specular gleam on rim -->
+                    <path d="M180,120 A164,164 0 0,1 350,82" stroke="#fde68a" stroke-width="2.2" fill="none" opacity="0.5"/>
+                </svg>
+            `,
+
+            // 4. Product 1: TERRARIUM WITH PRESERVED MOSS WATERFALL AND PANDAS MAGIC FOREST
+            pandasWaterfall: `
+                <svg viewBox="0 0 420 500" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgP1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0b1711"/><stop offset="100%" stop-color="#050b08"/>
+                        </linearGradient>
+                        <linearGradient id="waterP1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.95"/>
+                            <stop offset="45%" stop-color="#67e8f9" stop-opacity="0.85"/>
+                            <stop offset="100%" stop-color="#0891b2" stop-opacity="0.9"/>
+                        </linearGradient>
+                        <linearGradient id="poolP1" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#0e7490"/><stop offset="50%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="420" height="500" fill="url(#bgP1)"/>
+                    <ellipse cx="210" cy="442" rx="108" ry="18" fill="#000" opacity="0.65"/>
+                    <ellipse cx="210" cy="408" rx="95" ry="26" fill="#22d3ee" opacity="0.16"/>
+
+                    <!-- Tall Asymmetric Glass Vessel -->
+                    <polygon points="150,54 272,82 292,350 245,436 160,432 118,342" fill="#041910" stroke="#9ca3af" stroke-width="2.5" stroke-opacity="0.6"/>
+                    <!-- Lush Vertical Moss Cliff Interior -->
+                    <path d="M150,62 L262,88 L272,340 L126,338 Z" fill="#064e3b"/>
+                    <ellipse cx="176" cy="142" rx="46" ry="38" fill="#10b981"/>
+                    <ellipse cx="222" cy="186" rx="44" ry="48" fill="#059669"/>
+                    <ellipse cx="164" cy="236" rx="42" ry="48" fill="#15803d"/>
+                    <ellipse cx="215" cy="130" rx="34" ry="24" fill="#34d399"/>
+                    <ellipse cx="172" cy="306" rx="50" ry="34" fill="#047857"/>
+                    <ellipse cx="242" cy="286" rx="34" ry="40" fill="#65a30d" opacity="0.7"/>
+                    <!-- Sculpted cliff driftwood -->
+                    <path d="M148,176 Q190,192 225,244" stroke="#452b1a" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+                    <!-- Glowing Lagoon Base Pool -->
+                    <polygon points="124,368 286,368 242,432 162,428" fill="url(#poolP1)"/>
+                    <path d="M138,386 Q205,372 272,388" stroke="#ecfeff" stroke-width="1.6" fill="none" opacity="0.8"/>
+
+                    <!-- Twin Cascading Resin Waterfalls -->
+                    <path d="M192,168 L206,366 L224,366 L208,168 Z" fill="url(#waterP1)"/>
+                    <path d="M222,226 L232,374 L244,374 L234,226 Z" fill="url(#waterP1)" opacity="0.85"/>
+                    <!-- Waterfall splash foam -->
+                    <ellipse cx="215" cy="370" rx="22" ry="6" fill="#ecfeff" opacity="0.9"/>
+                    <ellipse cx="238" cy="376" rx="14" ry="4.5" fill="#ecfeff" opacity="0.85"/>
+
+                    <!-- TINY PANDAS! (Distinctive detail from product title) -->
+                    <!-- Panda 1 seated on mossy ledge -->
+                    <g transform="translate(152, 314)">
+                        <ellipse cx="14" cy="18" rx="11" ry="9" fill="#f8fafc"/>
+                        <circle cx="14" cy="8" r="7.5" fill="#f8fafc"/>
+                        <circle cx="8.5" cy="2.5" r="2.8" fill="#111827"/>
+                        <circle cx="19.5" cy="2.5" r="2.8" fill="#111827"/>
+                        <ellipse cx="11" cy="7.5" rx="2.2" ry="1.8" fill="#111827"/>
+                        <ellipse cx="17" cy="7.5" rx="2.2" ry="1.8" fill="#111827"/>
+                        <ellipse cx="6" cy="18" rx="3.5" ry="5" fill="#111827"/>
+                        <ellipse cx="22" cy="18" rx="3.5" ry="5" fill="#111827"/>
+                        <circle cx="14" cy="10" r="1" fill="#111827"/>
+                    </g>
+                    <!-- Panda 2 perched beside upper shore -->
+                    <g transform="translate(242, 330) scale(0.8)">
+                        <ellipse cx="14" cy="18" rx="11" ry="9" fill="#f8fafc"/>
+                        <circle cx="14" cy="8" r="7.5" fill="#f8fafc"/>
+                        <circle cx="8.5" cy="2.5" r="2.8" fill="#111827"/>
+                        <circle cx="19.5" cy="2.5" r="2.8" fill="#111827"/>
+                        <ellipse cx="11" cy="7.5" rx="2.2" ry="1.8" fill="#111827"/>
+                        <ellipse cx="17" cy="7.5" rx="2.2" ry="1.8" fill="#111827"/>
+                        <ellipse cx="7" cy="19" rx="3.5" ry="4.5" fill="#111827"/>
+                        <ellipse cx="21" cy="19" rx="3.5" ry="4.5" fill="#111827"/>
+                    </g>
+
+                    <!-- Glass facets & diagonal specular shine -->
+                    <line x1="150" y1="54" x2="188" y2="368" stroke="#e2e8f0" stroke-width="1.3" opacity="0.45"/>
+                    <line x1="272" y1="82" x2="220" y2="368" stroke="#e2e8f0" stroke-width="1.3" opacity="0.45"/>
+                    <polygon points="150,54 176,60 152,340 124,338" fill="#fff" opacity="0.09"/>
+                    <polygon points="150,54 272,82 292,350 245,436 160,432 118,342" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-opacity="0.55"/>
+                </svg>
+            `,
+
+            // 5. Product 2: GEOMETRIC GLASS TERRARIUM WITH PRESERVED MOSS AND RESIN WATERFALL
+            geometricWaterfall: `
+                <svg viewBox="0 0 420 500" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgP2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0a1612"/><stop offset="100%" stop-color="#050a08"/>
+                        </linearGradient>
+                        <linearGradient id="poolP2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#0e4a5d"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="420" height="500" fill="url(#bgP2)"/>
+                    <ellipse cx="210" cy="436" rx="102" ry="16" fill="#000" opacity="0.65"/>
+
+                    <!-- Faceted Hexagonal Obelisk Lantern -->
+                    <polygon points="210,58 292,120 302,358 258,426 162,426 118,358 128,120" fill="#061d14" stroke="#64748b" stroke-width="2.6"/>
+                    <!-- Interior moss walls -->
+                    <path d="M132,140 Q210,96 288,140 L294,352 L126,352 Z" fill="#052e16"/>
+                    <ellipse cx="164" cy="196" rx="34" ry="52" fill="#065f46"/>
+                    <ellipse cx="256" cy="206" rx="36" ry="58" fill="#047857"/>
+                    <ellipse cx="168" cy="296" rx="38" ry="44" fill="#10b981"/>
+                    <ellipse cx="252" cy="298" rx="38" ry="42" fill="#15803d"/>
+                    <ellipse cx="212" cy="144" rx="46" ry="32" fill="#34d399" opacity="0.7"/>
+                    <!-- Sculpted dark driftwood center -->
+                    <path d="M168,176 C210,162 248,195 262,250" stroke="#523320" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M242,158 C208,198 184,230 165,270" stroke="#3b2314" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+                    <!-- Central Resin Waterfall -->
+                    <path d="M198,214 C205,270 198,318 200,364 L228,364 C224,316 218,268 220,214 Z" fill="#a5f3fc" opacity="0.9"/>
+                    <path d="M206,222 C210,275 206,320 208,364 L218,364 C216,320 214,275 214,222 Z" fill="#ffffff" opacity="0.8"/>
+
+                    <!-- Glowing Turquoise Base Pool -->
+                    <polygon points="124,362 296,362 256,422 164,422" fill="url(#poolP2)"/>
+                    <ellipse cx="212" cy="368" rx="28" ry="8" fill="#ecfeff" opacity="0.9"/>
+                    <path d="M148,392 Q210,378 272,392" stroke="#cffafe" stroke-width="1.5" fill="none" opacity="0.7"/>
+
+                    <!-- Crisp Black Wireframe Facets -->
+                    <line x1="210" y1="58" x2="178" y2="128" stroke="#1e293b" stroke-width="2.2"/>
+                    <line x1="210" y1="58" x2="242" y2="128" stroke="#1e293b" stroke-width="2.2"/>
+                    <line x1="178" y1="128" x2="162" y2="426" stroke="#334155" stroke-width="1.8" opacity="0.8"/>
+                    <line x1="242" y1="128" x2="258" y2="426" stroke="#334155" stroke-width="1.8" opacity="0.8"/>
+                    <polygon points="128,120 178,128 162,426 118,358" fill="#ffffff" opacity="0.06"/>
+                </svg>
+            `,
+
+            // 6. Product 3: UNIQUE WATERFALL PRESERVED MOSS JAPANESE BONSAI TREE
+            bonsaiWaterfall: `
+                <svg viewBox="0 0 420 500" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgP3" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0d1912"/><stop offset="100%" stop-color="#050b07"/>
+                        </linearGradient>
+                        <linearGradient id="woodBowl" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#5e3e1f"/><stop offset="50%" stop-color="#b68a51"/><stop offset="100%" stop-color="#4e3116"/>
+                        </linearGradient>
+                        <radialGradient id="haloP3" cx="50%" cy="35%" r="45%">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/><stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="420" height="500" fill="url(#bgP3)"/>
+                    <ellipse cx="210" cy="200" rx="180" ry="150" fill="url(#haloP3)"/>
+                    <ellipse cx="210" cy="442" rx="112" ry="18" fill="#000" opacity="0.65"/>
+
+                    <!-- Round Hand-Turned Teak Wooden Bowl -->
+                    <path d="M92,356 Q96,438 210,440 Q324,438 328,356 Z" fill="url(#woodBowl)" stroke="#d4af37" stroke-width="1" stroke-opacity="0.35"/>
+                    <ellipse cx="210" cy="356" rx="118" ry="20" fill="#052e16"/>
+
+                    <!-- Moss Mound Base inside Bowl -->
+                    <path d="M98,356 Q116,258 210,256 Q304,258 322,356 Z" fill="#064e3b"/>
+                    <ellipse cx="145" cy="316" rx="48" ry="30" fill="#059669"/>
+                    <ellipse cx="275" cy="318" rx="48" ry="28" fill="#047857"/>
+                    <ellipse cx="210" cy="284" rx="58" ry="28" fill="#10b981"/>
+                    <ellipse cx="152" cy="336" rx="34" ry="20" fill="#65a30d" opacity="0.6"/>
+
+                    <!-- Dramatic Triple Resin Waterfall Flowing into Bowl -->
+                    <path d="M180,308 L174,380 L190,382 L192,308 Z" fill="#ecfeff" opacity="0.88"/>
+                    <path d="M200,304 L196,385 L218,385 L214,304 Z" fill="#a5f3fc" opacity="0.92"/>
+                    <path d="M224,308 L226,380 L240,378 L234,308 Z" fill="#ecfeff" opacity="0.84"/>
+                    <!-- Lagoon rim splash -->
+                    <ellipse cx="208" cy="384" rx="48" ry="12" fill="#22d3ee" opacity="0.7"/>
+                    <ellipse cx="208" cy="382" rx="36" ry="6" fill="#ecfeff" opacity="0.85"/>
+
+                    <!-- Sculpted Japanese Bonsai Trunk -->
+                    <path d="M214,274 C216,232 162,216 172,182 C180,152 246,144 218,108" stroke="#362417" stroke-width="24" fill="none" stroke-linecap="round"/>
+                    <path d="M212,272 C214,234 166,216 176,184" stroke="#61422c" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M180,180 C138,166 116,154 102,140" stroke="#362417" stroke-width="9" fill="none" stroke-linecap="round"/>
+                    <path d="M216,142 C256,138 286,130 304,116" stroke="#362417" stroke-width="9" fill="none" stroke-linecap="round"/>
+
+                    <!-- Lush Cloud-Pruned Moss Foliage Pads -->
+                    <!-- Top Crown -->
+                    <ellipse cx="212" cy="96" rx="76" ry="34" fill="#065f46"/>
+                    <ellipse cx="210" cy="88" rx="64" ry="26" fill="#10b981"/>
+                    <ellipse cx="206" cy="82" rx="46" ry="16" fill="#6ee7b7" opacity="0.65"/>
+                    <!-- Left Cloud -->
+                    <ellipse cx="116" cy="144" rx="58" ry="25" fill="#065f46"/>
+                    <ellipse cx="114" cy="136" rx="48" ry="18" fill="#10b981"/>
+                    <ellipse cx="108" cy="132" rx="34" ry="11" fill="#34d399"/>
+                    <!-- Right Cloud -->
+                    <ellipse cx="298" cy="126" rx="54" ry="24" fill="#047857"/>
+                    <ellipse cx="296" cy="118" rx="44" ry="17" fill="#34d399"/>
+                    <!-- Mid Right Cluster -->
+                    <ellipse cx="268" cy="186" rx="42" ry="19" fill="#065f46"/>
+                    <ellipse cx="266" cy="180" rx="34" ry="13" fill="#10b981"/>
+                </svg>
+            `,
+
+            // 7. Product 4: GLASS PYRAMID TERRARIUM WITH PRESERVED MOSS BONSAI & WATERFALL
+            pyramidBonsai: `
+                <svg viewBox="0 0 420 500" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgP4" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#091610"/><stop offset="70%" stop-color="#0a120e"/><stop offset="100%" stop-color="#040805"/>
+                        </linearGradient>
+                        <linearGradient id="lagoonP4" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#0c4a6e"/>
+                        </linearGradient>
+                        <linearGradient id="woodSlice" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#3a2515"/><stop offset="50%" stop-color="#7c5432"/><stop offset="100%" stop-color="#2e1c0e"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="420" height="500" fill="url(#bgP4)"/>
+                    <!-- Raw dark wood slice pedestal -->
+                    <ellipse cx="210" cy="434" rx="146" ry="26" fill="url(#woodSlice)" stroke="#23160c" stroke-width="4"/>
+                    <ellipse cx="210" cy="424" rx="144" ry="22" fill="#5e3e24" opacity="0.6"/>
+                    <ellipse cx="210" cy="420" rx="112" ry="18" fill="#000" opacity="0.45"/>
+
+                    <!-- Diamond/Pyramid Black-Framed Vessel -->
+                    <polygon points="210,50 68,292 106,396 210,432 314,396 352,292" fill="#041912" stroke="#1f2937" stroke-width="3"/>
+
+                    <!-- Glowing Lagoon Cove Base -->
+                    <polygon points="94,328 210,308 326,328 304,392 210,424 116,392" fill="url(#lagoonP4)"/>
+                    <ellipse cx="210" cy="356" rx="88" ry="22" fill="#22d3ee" opacity="0.38"/>
+                    <path d="M112,356 Q210,330 308,356" stroke="#ecfeff" stroke-width="1.8" fill="none" opacity="0.8"/>
+
+                    <!-- Terraced Moss Hills -->
+                    <path d="M74,292 Q145,264 210,298 Q275,264 346,292 L324,332 Q210,310 96,332 Z" fill="#064e3b"/>
+                    <ellipse cx="136" cy="296" rx="46" ry="22" fill="#10b981"/>
+                    <ellipse cx="286" cy="296" rx="44" ry="20" fill="#059669"/>
+
+                    <!-- Silver-Cyan Cascading Waterfall -->
+                    <path d="M196,262 L188,332 L214,334 L212,262 Z" fill="#cffafe" opacity="0.9"/>
+                    <ellipse cx="201" cy="336" rx="22" ry="7" fill="#ecfeff" opacity="0.9"/>
+
+                    <!-- Arching Moss Bonsai Tree inside Pyramid -->
+                    <path d="M236,302 C232,262 198,242 208,210 C216,184 192,168 206,154" stroke="#2c1c12" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path d="M208,216 C174,210 150,198 136,186" stroke="#2c1c12" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path d="M212,208 C246,202 272,190 288,176" stroke="#2c1c12" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+                    <ellipse cx="208" cy="148" rx="58" ry="26" fill="#065f46"/>
+                    <ellipse cx="206" cy="141" rx="48" ry="18" fill="#34d399"/>
+                    <ellipse cx="142" cy="186" rx="40" ry="18" fill="#059669"/>
+                    <ellipse cx="140" cy="180" rx="30" ry="12" fill="#6ee7b7" opacity="0.7"/>
+                    <ellipse cx="280" cy="178" rx="40" ry="18" fill="#059669"/>
+                    <ellipse cx="278" cy="172" rx="30" ry="12" fill="#34d399"/>
+
+                    <!-- Wireframe Brass-Obsidian Seams & Glass Glare -->
+                    <line x1="210" y1="50" x2="210" y2="432" stroke="#d4af37" stroke-width="1.3" opacity="0.5"/>
+                    <line x1="68" y1="292" x2="210" y2="322" stroke="#d4af37" stroke-width="1.3" opacity="0.45"/>
+                    <line x1="352" y1="292" x2="210" y2="322" stroke="#d4af37" stroke-width="1.3" opacity="0.45"/>
+                    <polygon points="210,54 190,62 96,286 138,286" fill="#fff" opacity="0.08"/>
+                </svg>
+            `,
+        };
+
+        /**
+         * EXACT CATALOG DATA
+         * Mirrors all four flagship bestsellers from the reference screenshot with exact titles,
+         * discount percentages, "Last stock!" flags, review counts, delivery estimates, and
+         * USD price ranges, plus the two matching hero banner items (Sakura Bonsai & Moss Wall Art).
+         */
+        const PRODUCTS = [
+            {
+                id: 'pandas-waterfall',
+                title: 'TERRARIUM WITH PRESERVED MOSS WATERFALL AND PANDAS MAGIC FOREST',
+                shortTitle: 'Pandas Magic Forest Waterfall Terrarium',
+                category: 'terrariums',
+                categoryLabel: 'Terrariums',
+                bestseller: true,
+                saleBadge: 'Sale -18%',
+                stockBadge: null,
+                rating: 4.8,
+                reviewsCount: 8,
+                deliveryNote: 'Estimated US delivery: 10-14 business days after dispatch',
+                priceMin: 355,
+                priceMax: 399,
+                artworkKey: 'pandasWaterfall',
+                description: 'A dramatic asymmetric glass sanctuary rising over a luminous turquoise epoxy lagoon. Twin translucent waterfalls cascade past hand-sculpted moss cliffs where two miniature panda figurines rest beneath real preserved forest canopies.',
+                specs: {
+                    dimensions: 'Standard: 28×16 cm | Collector: 36×20 cm',
+                    materials: 'Hand-soldered glass, real preserved moss, crystal epoxy resin, driftwood',
+                    care: 'Zero watering, zero misting, keep out of direct harsh midday sun'
+                },
+                variants: [
+                    { name: 'Standard (28 cm)', price: 355.00, compareAt: 433.00 },
+                    { name: 'Collector (36 cm)', price: 399.00, compareAt: 487.00 }
+                ],
+                reviews: [
+                    { author: 'Elena R.', stars: 5, text: 'The cyan lagoon actually glows even in dim lighting. The little pandas tucked by the waterfall make guests stop every time.' },
+                    { author: 'Marcus T.', stars: 5, text: 'Arrived double-boxed in zero-damage foam crating. Worth every penny over cheap plastic decor.' }
+                ]
+            },
+            {
+                id: 'geometric-waterfall',
+                title: 'GEOMETRIC GLASS TERRARIUM WITH PRESERVED MOSS AND RESIN WATERFALL',
+                shortTitle: 'Geometric Obelisk Moss & Resin Terrarium',
+                category: 'terrariums',
+                categoryLabel: 'Terrariums',
+                bestseller: true,
+                saleBadge: 'Sale -17%',
+                stockBadge: 'Last stock!',
+                rating: 4.9,
+                reviewsCount: 36,
+                deliveryNote: 'Estimated US delivery: 10-14 business days after dispatch',
+                priceMin: 195,
+                priceMax: 565,
+                artworkKey: 'geometricWaterfall',
+                description: 'Architectural faceted glass obelisk soldered with moody obsidian-patina seams. Lush dark moss hugs sculpted driftwood arches while a glassy central epoxy waterfall pours endlessly into a vivid sapphire-cyan cove.',
+                specs: {
+                    dimensions: 'Petite: 18 cm | Studio: 28 cm | Grand Monolith: 44 cm',
+                    materials: 'Architectural faceted glass, preserved reindeer & pillow moss, resin',
+                    care: 'Maintenance-free; lightly dust exterior glass with microfiber cloth'
+                },
+                variants: [
+                    { name: 'Petite (18 cm)', price: 195.00, compareAt: 235.00 },
+                    { name: 'Studio (28 cm)', price: 345.00, compareAt: 416.00 },
+                    { name: 'Grand Monolith (44 cm)', price: 565.00, compareAt: 681.00 }
+                ],
+                reviews: [
+                    { author: 'Sophia K.', stars: 5, text: 'Bought the Studio size for my dark walnut study desk. Completely elevated the entire room atmosphere.' },
+                    { author: 'Devon H.', stars: 5, text: '3rd piece from TerrariumSai. The resin waterfall clarity looks like frozen mountain spring water.' }
+                ]
+            },
+            {
+                id: 'bonsai-waterfall',
+                title: 'UNIQUE WATERFALL PRESERVED MOSS JAPANESE BONSAI TREE',
+                shortTitle: 'Waterfall Preserved Moss Bonsai Tree',
+                category: 'bonsai',
+                categoryLabel: 'Bonsai as Art',
+                bestseller: true,
+                saleBadge: 'Sale -17%',
+                stockBadge: 'Last stock!',
+                rating: 4.7,
+                reviewsCount: 15,
+                deliveryNote: 'Estimated US delivery: 10-14 business days after dispatch',
+                priceMin: 265,
+                priceMax: 420,
+                artworkKey: 'bonsaiWaterfall',
+                description: 'Inspired by misty Kyoto cliffs, this sculpted preserved moss bonsai springs from a hand-turned solid wood bowl. Triple glassy waterfalls split the lush moss hillside down into a tranquil blue-tinted resin pool.',
+                specs: {
+                    dimensions: 'Classic Bowl: 30 cm | Masterpiece: 42 cm',
+                    materials: 'Solid turned teak bowl, sculpted natural wood trunk, real preserved moss',
+                    care: 'No water, soil, or pruning ever needed — stays vibrant 8–10+ years'
+                },
+                variants: [
+                    { name: 'Classic Bowl (30 cm)', price: 265.00, compareAt: 319.00 },
+                    { name: 'Masterpiece (42 cm)', price: 420.00, compareAt: 506.00 }
+                ],
+                reviews: [
+                    { author: 'Julian W.', stars: 5, text: 'I killed two real bonsais before discovering this. Looks breathtakingly alive with zero effort.' },
+                    { author: 'Nadia P.', stars: 4, text: 'Even heavier and more substantial in person. The wood bowl grain pairs beautifully with the moss.' }
+                ]
+            },
+            {
+                id: 'pyramid-bonsai',
+                title: 'GLASS PYRAMID TERRARIUM WITH PRESERVED MOSS BONSAI & WATERFALL',
+                shortTitle: 'Glass Pyramid Moss Bonsai & Waterfall',
+                category: 'terrariums',
+                categoryLabel: 'Terrariums',
+                bestseller: true,
+                saleBadge: 'Sale -17%',
+                stockBadge: 'Last stock!',
+                rating: 5.0,
+                reviewsCount: 59,
+                deliveryNote: 'Estimated US delivery: 10-14 business days after dispatch',
+                priceMin: 240,
+                priceMax: 395,
+                artworkKey: 'pyramidBonsai',
+                description: 'Our signature icon. Perched atop a raw-edged oak slice, this sleek glass pyramid frames a cloud-pruned bonsai arching over a shimmering waterfall feeding a bioluminescent cyan resin lagoon.',
+                specs: {
+                    dimensions: 'Medium: 26 cm | Sovereign: 38 cm (includes wood slice)',
+                    materials: 'Tempered glass pyramid, obsidian-brass frame, preserved bonsai moss, resin',
+                    care: '100% maintenance-free preserved interior'
+                },
+                variants: [
+                    { name: 'Medium (26 cm)', price: 240.00, compareAt: 289.00 },
+                    { name: 'Sovereign (38 cm)', price: 395.00, compareAt: 476.00 }
+                ],
+                reviews: [
+                    { author: 'Liam C.', stars: 5, text: '59 reviews for a reason. The proportions of the glass pyramid and glow of the water base are museum-grade.' },
+                    { author: 'Claire B.', stars: 5, text: 'Got it as an anniversary gift for my husband’s office. Everyone asks where it came from.' }
+                ]
+            },
+            {
+                id: 'sakura-bonsai-art',
+                title: 'PRESERVED CHERRY BLOSSOM SAKURA BONSAI ART SCULPTURE',
+                shortTitle: 'Sakura Cherry Blossom Bonsai Sculpture',
+                category: 'bonsai',
+                categoryLabel: 'Bonsai as Art',
+                bestseller: false,
+                saleBadge: 'Sale -15%',
+                stockBadge: null,
+                rating: 4.9,
+                reviewsCount: 24,
+                deliveryNote: 'Estimated US delivery: 10-14 business days after dispatch',
+                priceMin: 285,
+                priceMax: 440,
+                artworkKey: 'bonsaiBanner',
+                description: 'Directly from our Bonsai as Art collection. Delicate clusters of preserved rose and ivory cherry blossoms float above a dramatic twisting dark trunk anchored in an organic bronze-ceramic mossy basin.',
+                specs: {
+                    dimensions: 'Tabletop: 32 cm | Gallery Statement: 45 cm',
+                    materials: 'Organic glazed ceramic vessel, natural twisted branch, preserved sakura petals',
+                    care: 'Avoid direct moisture; blossoms stay soft and full indefinitely'
+                },
+                variants: [
+                    { name: 'Tabletop (32 cm)', price: 285.00, compareAt: 335.00 },
+                    { name: 'Gallery (45 cm)', price: 440.00, compareAt: 518.00 }
+                ],
+                reviews: [
+                    { author: 'Maya L.', stars: 5, text: 'The contrast of pale pink sakura against our charcoal living room wall is pure art.' }
+                ]
+            },
+            {
+                id: 'moss-wall-medallion',
+                title: 'CIRCULAR PRESERVED MOSS & DRIFTWOOD WALL ART MEDALLION',
+                shortTitle: 'Circular Moss & Driftwood Wall Art',
+                category: 'wall-art',
+                categoryLabel: 'Moss Wall Art',
+                bestseller: false,
+                saleBadge: 'Sale -16%',
+                stockBadge: 'Last stock!',
+                rating: 4.9,
+                reviewsCount: 41,
+                deliveryNote: 'Estimated US delivery: 10-14 business days after dispatch',
+                priceMin: 310,
+                priceMax: 620,
+                artworkKey: 'wallArtBanner',
+                description: 'A tactile living portal for dark gallery walls. Hand-formed antique copper frame filled with layered pillow moss, chartreuse reindeer moss, cascading green tendrils, and sculpted natural driftwood.',
+                specs: {
+                    dimensions: '40 cm | 60 cm | 80 cm Diameter',
+                    materials: 'Antique copper rim, preserved pillow/reindeer/hanging moss, real driftwood',
+                    care: 'Zero watering needed; natural sound-dampening acoustic texture'
+                },
+                variants: [
+                    { name: '40 cm Disc', price: 310.00, compareAt: 369.00 },
+                    { name: '60 cm Statement', price: 465.00, compareAt: 554.00 },
+                    { name: '80 cm Sanctuary', price: 620.00, compareAt: 738.00 }
+                ],
+                reviews: [
+                    { author: 'Owen S.', stars: 5, text: 'Installed the 60 cm disc above our black sofa. Instant biophilic focal point and softens room echo.' }
+                ]
+            }
+        ];
+
+        // Global Application State
+        const state = {
+            viewMode: window.innerWidth >= 1024 ? 'desktop' : 'mobile',
+            desktopZoom: 'fit', // 'fit' scales 1280px desktop cleanly on narrow screens; 'actual' allows 1:1 horizontal pan
+            heroSpotIndex: 3,   // Default to Glass Pyramid Terrarium (#1 collector icon)
+            filter: 'all',
+            priceTier: 'all',
+            onlyLastStock: false,
+            onlyBestsellers: false,
+            searchQuery: '',
+            sortBy: 'featured',
+            showAllProducts: false, // Defaults to exact 4 bestsellers on mobile; desktop shows all 6 by default
+            cart: [],
+            wishlist: [],
+            promoCode: null,
+            discountRate: 0,
+            activeModalProduct: null,
+            selectedVariantIndex: 0,
+            addLedBase: false,
+            modalQty: 1,
+        };
+
+        const LED_BASE_PRICE = 35.00;
+        const FREE_SHIPPING_THRESHOLD = 250.00;
+        const FLAT_SHIPPING_FEE = 24.00;
+        let svgUidCounter = 0;
+
+        /**
+         * Render inline SVG with unique per-instance <defs> IDs and full-bleed slicing
+         * so gradients and clipPaths never conflict across banners, cards, modals, or drawers.
+         */
+        function renderArtwork(key) {
+            const raw = ARTWORK[key];
+            if (!raw) return '';
+            const uid = `_ts${++svgUidCounter}`;
+            return raw
+                .replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;" ')
+                .replace(/\bid="([^"]+)"/g, (_, id) => `id="${id}${uid}"`)
+                .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${id}${uid})`);
+        }
+
+        /**
+         * Safely persist and hydrate Cart & Wishlist from localStorage
+         */
+        function loadStorage() {
+            try {
+                const savedCart = JSON.parse(localStorage.getItem('ts_cart') || localStorage.getItem('tb_cart') || '[]');
+                const savedWish = JSON.parse(localStorage.getItem('ts_wishlist') || localStorage.getItem('tb_wishlist') || '[]');
+                if (Array.isArray(savedCart)) state.cart = savedCart;
+                if (Array.isArray(savedWish)) state.wishlist = savedWish;
+            } catch (err) {
+                console.warn('Storage unavailable, using in-memory session.', err);
+            }
+        }
+
+        function saveStorage() {
+            try {
+                localStorage.setItem('ts_cart', JSON.stringify(state.cart));
+                localStorage.setItem('ts_wishlist', JSON.stringify(state.wishlist));
+            } catch (err) {
+                console.warn('Unable to save session state.', err);
+            }
+        }
+
+        /**
+         * Format currency helper (USD format matching screenshot "$355.00 USD")
+         */
+        function formatUSD(amount) {
+            return `$${Number(amount).toFixed(2)} USD`;
+        }
+
+        /**
+         * Build glowing emerald-gold star rating HTML
+         */
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                const filled = rating >= i - 0.25;
+                stars += `<svg class="w-3.5 h-3.5 ${filled ? 'text-lagoon-400' : 'text-jungle-700'}" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>`;
+            }
+            return `<div class="inline-flex items-center gap-0.5">${stars}</div>`;
+        }
+
+        /**
+         * Toast notification system (zero alert() usage)
+         */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const accent = type === 'error'
+                ? 'border-rose-500/50 text-rose-200'
+                : 'border-emeraldGlow-500/50 text-emeraldGlow-200';
+            toast.className = `pointer-events-auto w-full px-4 py-3 rounded-2xl bg-jungle-950/95 backdrop-blur-md border ${accent} shadow-card-depth text-xs sm:text-sm font-medium flex items-center justify-center gap-2 animate-fade-up transition-opacity duration-300`;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-lagoon-400'}"></span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        /**
+         * Safe copy-to-clipboard using execCommand('copy') for iFrame compatibility
+         */
+        function copyCode(code) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(`Code "${code}" copied! Apply it in your bag.`);
+            } catch (e) {
+                showToast(`Use code "${code}" at checkout.`);
+            }
+        }
+
+        /**
+         * Mount static SVG banners & hero centerpiece
+         */
+        function mountStaticArtwork() {
+            const banTer = document.getElementById('banner-terrariums');
+            if (banTer) banTer.innerHTML = renderArtwork('terrariumsBanner');
+
+            const banBon = document.getElementById('banner-bonsai');
+            if (banBon) banBon.innerHTML = renderArtwork('bonsaiBanner');
+
+            const banWall = document.getElementById('banner-wall-art');
+            if (banWall) banWall.innerHTML = renderArtwork('wallArtBanner');
+
+            renderHeroShowcase();
+        }
+
+        /**
+         * Render Interactive Hero Spotlight & Desktop 4-Piece Selector Bar
+         */
+        function renderHeroShowcase() {
+            const spotlightList = PRODUCTS.filter(p => p.bestseller);
+            const active = spotlightList[state.heroSpotIndex] || spotlightList[0];
+
+            const heroSlot = document.getElementById('hero-art-slot');
+            if (heroSlot) heroSlot.innerHTML = renderArtwork(active.artworkKey);
+
+            const tagEl = document.getElementById('hero-spot-tag');
+            const ratingEl = document.getElementById('hero-spot-rating');
+            const titleEl = document.getElementById('hero-spot-title');
+            const inspectBtn = document.getElementById('hero-spot-inspect');
+            const saleEl = document.getElementById('hero-spot-sale');
+            const stockEl = document.getElementById('hero-spot-stock');
+
+            if (tagEl) tagEl.textContent = active.id === 'pyramid-bonsai' ? '#1 Collector Icon' : active.categoryLabel;
+            if (ratingEl) ratingEl.textContent = `★★★★★ (${active.reviewsCount})`;
+            if (titleEl) titleEl.textContent = active.shortTitle;
+            if (inspectBtn) inspectBtn.dataset.quickOpen = active.id;
+            if (saleEl) saleEl.textContent = active.saleBadge;
+            if (stockEl) {
+                stockEl.textContent = active.stockBadge || 'Limited Batch';
+                stockEl.classList.toggle('hidden', !active.stockBadge);
+            }
+
+            const thumbsContainer = document.getElementById('desktop-hero-thumbs');
+            if (thumbsContainer) {
+                thumbsContainer.innerHTML = spotlightList.map((p, idx) => `
+                    <button type="button" data-hero-pick="${idx}" class="group flex items-center gap-2 p-2 rounded-xl border text-left transition ${idx === state.heroSpotIndex
+                        ? 'bg-jungle-800/95 border-lagoon-400/70 shadow-glow-lagoon'
+                        : 'bg-jungle-900/80 border-jungle-700/70 hover:border-emeraldGlow-500/50'}">
+                        <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-jungle-950 border border-jungle-700/60">
+                            ${renderArtwork(p.artworkKey)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-semibold text-white truncate">${p.shortTitle.split(' ').slice(0, 2).join(' ')}</div>
+                            <div class="text-[10px] text-lagoon-300 font-bold">$${p.priceMin}+</div>
+                        </div>
+                    </button>
+                `).join('');
+            }
+        }
+
+        /**
+         * View Mode Switcher (Mobile vs Desktop Page) & Automatic Viewport Scaling
+         */
+        function setViewMode(mode, announce = false) {
+            state.viewMode = mode === 'desktop' ? 'desktop' : 'mobile';
+            document.body.classList.toggle('mode-desktop', state.viewMode === 'desktop');
+            document.body.classList.toggle('mode-mobile', state.viewMode === 'mobile');
+
+            // On Desktop page, default to showing full 6-piece catalog for a rich flagship grid
+            if (state.viewMode === 'desktop') {
+                state.showAllProducts = true;
+            }
+
+            const mobileBtn = document.getElementById('switch-mobile-btn');
+            const desktopBtn = document.getElementById('switch-desktop-btn');
+            const badge = document.getElementById('active-mode-badge');
+
+            if (state.viewMode === 'desktop') {
+                desktopBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gradient-to-r from-emeraldGlow-500 to-lagoon-500 text-jungle-950 shadow-glow-lagoon';
+                mobileBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-stone-300 hover:text-white';
+                badge.textContent = 'Desktop';
+            } else {
+                mobileBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-emeraldGlow-500 text-jungle-950 shadow-glow-emerald';
+                desktopBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-stone-300 hover:text-white';
+                badge.textContent = 'Mobile';
+            }
+
+            renderDesktopSidebar();
+            renderProducts();
+            applyDesktopScaling();
+
+            if (announce) {
+                showToast(state.viewMode === 'desktop'
+                    ? 'Switched to Desktop Page View'
+                    : 'Switched to Mobile Page View');
+            }
+        }
+
+        function setDesktopZoom(zoomMode) {
+            state.desktopZoom = zoomMode === 'actual' ? 'actual' : 'fit';
+            document.querySelectorAll('.zoom-btn').forEach(btn => {
+                const active = btn.dataset.zoomMode === state.desktopZoom;
+                btn.className = active
+                    ? 'zoom-btn px-2.5 py-1 rounded-lg font-semibold transition bg-lagoon-500/20 text-lagoon-300'
+                    : 'zoom-btn px-2.5 py-1 rounded-lg font-semibold transition text-stone-400 hover:text-white';
+            });
+            applyDesktopScaling();
+        }
+
+        function applyDesktopScaling() {
+            const stage = document.getElementById('viewport-stage');
+            const shell = document.getElementById('app-shell');
+            const zoomControls = document.getElementById('desktop-zoom-controls');
+            const switcherBar = document.getElementById('view-switcher-bar');
+            const mobileHeader = document.getElementById('mobile-header');
+            const desktopHeader = document.getElementById('desktop-header');
+            if (!stage || !shell) return;
+
+            const vw = document.documentElement.clientWidth;
+            const switcherH = switcherBar ? switcherBar.offsetHeight : 0;
+            const TARGET_DESKTOP_WIDTH = 1280;
+
+            if (state.viewMode === 'desktop') {
+                if (vw < TARGET_DESKTOP_WIDTH) {
+                    zoomControls.classList.remove('hidden');
+                    zoomControls.classList.add('inline-flex');
+
+                    shell.style.width = `${TARGET_DESKTOP_WIDTH}px`;
+                    if (desktopHeader) {
+                        desktopHeader.style.position = 'relative';
+                        desktopHeader.style.top = '0px';
+                    }
+
+                    if (state.desktopZoom === 'fit') {
+                        const scale = vw / TARGET_DESKTOP_WIDTH;
+                        shell.style.transform = `scale(${scale})`;
+                        stage.style.overflowX = 'hidden';
+                        requestAnimationFrame(() => {
+                            void shell.offsetHeight;
+                            stage.style.height = `${Math.ceil(shell.offsetHeight * scale)}px`;
+                        });
+                    } else {
+                        shell.style.transform = 'none';
+                        stage.style.overflowX = 'auto';
+                        stage.style.height = 'auto';
+                    }
+                } else {
+                    zoomControls.classList.add('hidden');
+                    zoomControls.classList.remove('inline-flex');
+                    shell.style.width = '100%';
+                    shell.style.transform = 'none';
+                    stage.style.overflowX = 'hidden';
+                    stage.style.height = 'auto';
+                    if (desktopHeader) {
+                        desktopHeader.style.position = 'sticky';
+                        desktopHeader.style.top = `${switcherH}px`;
+                    }
+                }
+            } else {
+                zoomControls.classList.add('hidden');
+                zoomControls.classList.remove('inline-flex');
+                shell.style.width = '';
+                shell.style.transform = 'none';
+                stage.style.overflowX = 'hidden';
+                stage.style.height = 'auto';
+                if (mobileHeader) {
+                    mobileHeader.style.top = `${switcherH}px`;
+                }
+            }
+        }
+
+        /**
+         * Render Desktop Left Filter Sidebar Counts & Active States
+         */
+        function renderDesktopSidebar() {
+            const catBox = document.getElementById('sidebar-categories');
+            if (!catBox) return;
+
+            const categories = [
+                { key: 'all', label: 'All Creations', count: PRODUCTS.length },
+                { key: 'terrariums', label: 'Glass Terrariums', count: PRODUCTS.filter(p => p.category === 'terrariums').length },
+                { key: 'bonsai', label: 'Bonsai as Art', count: PRODUCTS.filter(p => p.category === 'bonsai').length },
+                { key: 'wall-art', label: 'Moss Wall Art', count: PRODUCTS.filter(p => p.category === 'wall-art').length },
+            ];
+
+            catBox.innerHTML = categories.map(c => {
+                const active = state.filter === c.key;
+                return `
+                    <button type="button" data-sidebar-cat="${c.key}" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border transition ${active
+                        ? 'bg-emeraldGlow-500/15 border-emeraldGlow-500/50 text-emeraldGlow-300 font-semibold'
+                        : 'bg-jungle-900/70 border-jungle-800 text-stone-300 hover:border-jungle-600 hover:text-white'}">
+                        <span>${c.label}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-emeraldGlow-500/20 text-emeraldGlow-200' : 'bg-jungle-950 text-stone-400'}">${c.count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.price-tier-btn').forEach(btn => {
+                const active = btn.dataset.priceTier === state.priceTier;
+                btn.className = active
+                    ? 'price-tier-btn w-full text-left px-3 py-2 rounded-xl transition bg-emeraldGlow-500/15 border border-emeraldGlow-500/50 text-emeraldGlow-300 font-semibold'
+                    : 'price-tier-btn w-full text-left px-3 py-2 rounded-xl transition bg-jungle-900/70 border border-jungle-800 text-stone-300 hover:border-jungle-600';
+            });
+        }
+
+        /**
+         * Render Product Catalog Grid based on filter, sidebar filters, search query, sort & view-all toggle
+         */
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchStatus = document.getElementById('search-status');
+            const searchQueryText = document.getElementById('search-query-text');
+            const viewAllToggle = document.getElementById('view-all-toggle');
+            const viewAllLabel = document.getElementById('view-all-label');
+
+            let list = [...PRODUCTS];
+
+            // Category filter
+            if (state.filter !== 'all') {
+                list = list.filter(p => p.category === state.filter);
+            } else if (!state.showAllProducts && !state.searchQuery.trim() && state.sortBy === 'featured' && state.priceTier === 'all' && !state.onlyLastStock && !state.onlyBestsellers) {
+                // Initially show exact 4 bestsellers mirroring competitor screenshot on mobile
+                list = list.filter(p => p.bestseller);
+            }
+
+            // Desktop Sidebar Price Tier Filter
+            if (state.priceTier === 'under-300') list = list.filter(p => p.priceMin < 300);
+            if (state.priceTier === '300-450') list = list.filter(p => p.priceMax >= 300 && p.priceMin <= 450);
+            if (state.priceTier === '450-plus') list = list.filter(p => p.priceMax >= 450);
+
+            // Desktop Sidebar Availability Toggles
+            if (state.onlyLastStock) list = list.filter(p => Boolean(p.stockBadge));
+            if (state.onlyBestsellers) list = list.filter(p => p.bestseller);
+
+            // Live keyword search
+            if (state.searchQuery.trim()) {
+                const q = state.searchQuery.toLowerCase();
+                list = list.filter(p =>
+                    p.title.toLowerCase().includes(q) ||
+                    p.description.toLowerCase().includes(q) ||
+                    p.categoryLabel.toLowerCase().includes(q)
+                );
+                searchStatus.classList.remove('hidden');
+                searchQueryText.textContent = state.searchQuery;
+            } else {
+                searchStatus.classList.add('hidden');
+            }
+
+            // Sorting
+            if (state.sortBy === 'price-asc') list.sort((a, b) => a.priceMin - b.priceMin);
+            if (state.sortBy === 'price-desc') list.sort((a, b) => b.priceMax - a.priceMax);
+            if (state.sortBy === 'reviews') list.sort((a, b) => b.reviewsCount - a.reviewsCount);
+
+            // Toggle "View all" label
+            if (state.filter === 'all' && !state.searchQuery.trim() && state.priceTier === 'all' && !state.onlyLastStock && !state.onlyBestsellers) {
+                viewAllToggle.classList.remove('hidden');
+                viewAllLabel.textContent = state.showAllProducts ? 'Show Top 4 Bestsellers' : 'View all 6 pieces';
+            } else {
+                viewAllToggle.classList.add('hidden');
+            }
+
+            // Highlight active filter pill
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const isActive = btn.dataset.filter === state.filter;
+                btn.className = isActive
+                    ? 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-emeraldGlow-500 text-jungle-950 shadow-glow-emerald'
+                    : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-jungle-850 text-stone-300 border border-jungle-700 hover:border-emeraldGlow-500/50';
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                requestAnimationFrame(applyDesktopScaling);
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = list.map(product => {
+                const isWished = state.wishlist.includes(product.id);
+                return `
+                    <article class="group flex flex-col rounded-2xl bg-jungle-850/90 border border-jungle-700/75 hover:border-emeraldGlow-500/60 shadow-card-depth overflow-hidden transition duration-300 hover:-translate-y-1">
+                        <!-- Visual Artwork Frame -->
+                        <div class="relative aspect-[4/5] w-full bg-jungle-950 overflow-hidden cursor-pointer" data-open-product="${product.id}">
+                            <div class="w-full h-full transition-transform duration-700 group-hover:scale-105">
+                                ${renderArtwork(product.artworkKey)}
+                            </div>
+
+                            <!-- Top-Left Badges (exact match to screenshot) -->
+                            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 z-10 max-w-[80%]">
+                                <span class="px-2 py-0.5 rounded-md bg-jungle-950/90 border border-gold-500/50 text-gold-300 text-[10px] sm:text-[11px] font-bold tracking-wide shadow">${product.saleBadge}</span>
+                                ${product.stockBadge ? `<span class="px-2 py-0.5 rounded-md bg-rose-950/90 border border-rose-500/50 text-rose-200 text-[10px] sm:text-[11px] font-semibold tracking-wide">${product.stockBadge}</span>` : ''}
+                            </div>
+
+                            <!-- Top-Right Wishlist Button -->
+                            <button type="button" aria-label="Toggle wishlist" data-toggle-wish="${product.id}" class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-jungle-950/80 backdrop-blur border border-jungle-700/80 flex items-center justify-center hover:border-gold-400 transition">
+                                <svg class="w-4 h-4 ${isWished ? 'text-gold-400 fill-gold-400' : 'text-stone-300'}" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+
+                            <!-- Desktop Hover Quick-View Pill -->
+                            <div class="desktop-quick-overlay hidden sm:flex absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300 justify-center">
+                                <span class="w-full text-center py-2.5 rounded-xl bg-jungle-950/90 backdrop-blur-md border border-emeraldGlow-500/50 text-emeraldGlow-300 text-xs font-semibold">Select Size &amp; Inspect</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Metadata -->
+                        <div class="flex flex-col flex-1 p-3 sm:p-4">
+                            <h3 data-open-product="${product.id}" class="cursor-pointer text-[11px] sm:text-xs font-bold uppercase tracking-wide text-stone-100 leading-snug line-clamp-3 group-hover:text-emeraldGlow-300 transition min-h-[2.9rem] sm:min-h-[3.1rem]">
+                                ${product.title}
+                            </h3>
+
+                            <!-- Ratings & Reviews -->
+                            <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                                ${renderStars(product.rating)}
+                                <span class="text-[11px] text-stone-400">${product.reviewsCount} reviews</span>
+                            </div>
+
+                            <!-- US Delivery Estimate -->
+                            <p class="mt-2 text-[10px] sm:text-[11px] text-stone-400 leading-tight flex items-start gap-1">
+                                <span class="text-emeraldGlow-400 shrink-0 font-bold">✓</span>
+                                <span>${product.deliveryNote}</span>
+                            </p>
+
+                            <!-- Price Range & Quick Select Button -->
+                            <div class="mt-auto pt-3 flex flex-col gap-2">
+                                <div class="text-xs sm:text-sm font-bold text-lagoon-300">
+                                    ${formatUSD(product.priceMin)} <span class="text-stone-500 font-normal">–</span> ${formatUSD(product.priceMax)}
+                                </div>
+                                <button type="button" data-open-product="${product.id}" class="w-full py-2.5 rounded-xl bg-jungle-900 hover:bg-emeraldGlow-500 border border-jungle-700 hover:border-emeraldGlow-400 text-emeraldGlow-300 hover:text-jungle-950 text-[11px] sm:text-xs font-semibold transition">
+                                    Choose Options
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            requestAnimationFrame(applyDesktopScaling);
+        }
+
+        /**
+         * Open Product Detail / Quick-View Modal
+         */
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.activeModalProduct = product;
+            state.selectedVariantIndex = 0;
+            state.addLedBase = false;
+            state.modalQty = 1;
+
+            renderModalContents();
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderModalContents() {
+            const p = state.activeModalProduct;
+            if (!p) return;
+            const variant = p.variants[state.selectedVariantIndex];
+            const unitPrice = variant.price + (state.addLedBase ? LED_BASE_PRICE : 0);
+            const totalLine = unitPrice * state.modalQty;
+            const isWished = state.wishlist.includes(p.id);
+
+            const body = document.getElementById('product-modal-body');
+            body.innerHTML = `
+                <!-- Artwork Panel -->
+                <div class="relative bg-jungle-950 aspect-[4/5] md:aspect-auto md:min-h-[540px] flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-jungle-700/70">
+                    <div class="w-full h-full">${renderArtwork(p.artworkKey)}</div>
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-jungle-950/90 border border-gold-500/50 text-gold-300 text-xs font-bold">${p.saleBadge}</span>
+                        ${p.stockBadge ? `<span class="px-2.5 py-1 rounded-lg bg-rose-950/90 border border-rose-500/50 text-rose-200 text-xs font-semibold">${p.stockBadge}</span>` : ''}
+                    </div>
+                </div>
+
+                <!-- Product Configurator Panel -->
+                <div class="p-5 sm:p-7 flex flex-col gap-4 max-h-[65vh] md:max-h-[90vh] overflow-y-auto">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-emeraldGlow-400 font-semibold mb-1.5">${p.categoryLabel}</p>
+                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">${p.shortTitle}</h3>
+                        <p class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">${p.title}</p>
+
+                        <div class="mt-3 flex items-center gap-2">
+                            ${renderStars(p.rating)}
+                            <span class="text-xs text-stone-300 font-medium">${p.rating.toFixed(1)} • ${p.reviewsCount} verified reviews</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Price Display -->
+                    <div class="flex items-baseline gap-3 py-3 border-y border-jungle-800">
+                        <span class="text-2xl font-bold text-lagoon-300">${formatUSD(unitPrice)}</span>
+                        <span class="text-sm text-stone-500 line-through">${formatUSD(variant.compareAt + (state.addLedBase ? LED_BASE_PRICE : 0))}</span>
+                        <span class="ml-auto px-2.5 py-1 rounded-full bg-emeraldGlow-500/15 text-emeraldGlow-300 text-[11px] font-semibold">Save ${formatUSD(variant.compareAt - variant.price)}</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">${p.description}</p>
+
+                    <!-- Size / Variant Selection -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Select Edition / Size</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${p.variants.map((v, idx) => `
+                                <button type="button" data-select-variant="${idx}" class="px-3.5 py-2.5 rounded-xl text-left border transition ${idx === state.selectedVariantIndex
+                                    ? 'bg-emeraldGlow-500/15 border-emeraldGlow-400 text-white'
+                                    : 'bg-jungle-950 border-jungle-700 text-stone-300 hover:border-jungle-500'}">
+                                    <div class="text-xs font-semibold">${v.name}</div>
+                                    <div class="text-[11px] text-lagoon-300">${formatUSD(v.price)}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Optional Ambient LED Base Upsell -->
+                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-jungle-950 border ${state.addLedBase ? 'border-lagoon-400/70 bg-lagoon-500/10' : 'border-jungle-700'} cursor-pointer transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="led-base-checkbox" ${state.addLedBase ? 'checked' : ''} class="w-4 h-4 accent-cyan-400 rounded" />
+                            <div>
+                                <div class="text-xs font-semibold text-white">Add Ambient Lagoon LED Underglow Base</div>
+                                <div class="text-[11px] text-stone-400">USB-C warm/cyan dimmer for dramatic night presence</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-lagoon-300 shrink-0">+$${LED_BASE_PRICE.toFixed(0)}</span>
+                    </label>
+
+                    <!-- Qty + CTA -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <div class="flex items-center rounded-xl bg-jungle-950 border border-jungle-700">
+                            <button type="button" id="modal-qty-minus" class="w-10 h-11 text-stone-300 hover:text-white font-bold">−</button>
+                            <span class="w-8 text-center text-sm font-semibold text-white">${state.modalQty}</span>
+                            <button type="button" id="modal-qty-plus" class="w-10 h-11 text-stone-300 hover:text-white font-bold">+</button>
+                        </div>
+
+                        <button type="button" id="modal-add-cart" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emeraldGlow-500 to-lagoon-500 hover:from-emeraldGlow-400 hover:to-lagoon-400 text-jungle-950 font-bold text-sm shadow-glow-lagoon transition">
+                            Add to Bag • ${formatUSD(totalLine)}
+                        </button>
+
+                        <button type="button" data-toggle-wish="${p.id}" aria-label="Save to wishlist" class="w-11 h-11 rounded-xl bg-jungle-950 border border-jungle-700 hover:border-gold-400 flex items-center justify-center shrink-0 transition">
+                            <svg class="w-5 h-5 ${isWished ? 'text-gold-400 fill-gold-400' : 'text-stone-300'}" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Delivery Note & Specs Accordion -->
+                    <div class="text-xs text-emeraldGlow-300 bg-emeraldGlow-500/10 border border-emeraldGlow-500/30 rounded-xl px-3.5 py-2.5">
+                        ✓ ${p.deliveryNote} • Free insured shipping over $250
+                    </div>
+
+                    <div class="space-y-2 text-xs text-stone-300 pt-1">
+                        <div class="p-3 rounded-xl bg-jungle-950/70 border border-jungle-800">
+                            <strong class="text-white block mb-0.5">Dimensions &amp; Craft</strong>
+                            <p class="text-stone-400">${p.specs.dimensions} — ${p.specs.materials}</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-jungle-950/70 border border-jungle-800">
+                            <strong class="text-white block mb-0.5">Care Protocol</strong>
+                            <p class="text-stone-400">${p.specs.care}</p>
+                        </div>
+                    </div>
+
+                    <!-- Verified Reviews -->
+                    <div class="pt-2 space-y-2.5">
+                        <h4 class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Recent Collector Reviews</h4>
+                        ${p.reviews.map(r => `
+                            <div class="p-3 rounded-xl bg-jungle-950/60 border border-jungle-800/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-semibold text-white">${r.author} <span class="text-emeraldGlow-400 text-[10px] font-normal ml-1">✓ Verified</span></span>
+                                    <span class="text-gold-400 text-[11px]">${'★'.repeat(r.stars)}</span>
+                                </div>
+                                <p class="text-xs text-stone-400 italic">"${r.text}"</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Bind modal controls
+            body.querySelectorAll('[data-select-variant]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedVariantIndex = Number(btn.dataset.selectVariant);
+                    renderModalContents();
+                });
+            });
+
+            const ledBox = document.getElementById('led-base-checkbox');
+            if (ledBox) {
+                ledBox.addEventListener('change', (e) => {
+                    state.addLedBase = e.target.checked;
+                    renderModalContents();
+                });
+            }
+
+            document.getElementById('modal-qty-minus').addEventListener('click', () => {
+                if (state.modalQty > 1) { state.modalQty--; renderModalContents(); }
+            });
+            document.getElementById('modal-qty-plus').addEventListener('click', () => {
+                state.modalQty++; renderModalContents();
+            });
+            document.getElementById('modal-add-cart').addEventListener('click', () => {
+                addToCart(p, variant, state.addLedBase, state.modalQty);
+                closeProductModal();
+                openCartDrawer();
+            });
+        }
+
+        /**
+         * Cart Operations & UI Rendering
+         */
+        function addToCart(product, variant, withLed, qty = 1) {
+            const key = `${product.id}__${variant.name}__${withLed ? 'led' : 'std'}`;
+            const existing = state.cart.find(item => item.key === key);
+            const unitPrice = variant.price + (withLed ? LED_BASE_PRICE : 0);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({
+                    key,
+                    productId: product.id,
+                    title: product.shortTitle,
+                    variantName: variant.name,
+                    withLed,
+                    artworkKey: product.artworkKey,
+                    unitPrice,
+                    qty
+                });
+            }
+            saveStorage();
+            updateHeaderBadges();
+            renderCart();
+            showToast(`Added "${product.shortTitle}" to your bag.`);
+        }
+
+        function updateCartQty(key, delta) {
+            const item = state.cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart = state.cart.filter(i => i.key !== key);
+            }
+            saveStorage();
+            updateHeaderBadges();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const countText = document.getElementById('cart-count-text');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const discountRow = document.getElementById('cart-discount-row');
+            const discountEl = document.getElementById('cart-discount');
+            const promoLabel = document.getElementById('applied-promo-label');
+            const shippingEl = document.getElementById('cart-shipping');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const meterText = document.getElementById('shipping-meter-text');
+            const meterBar = document.getElementById('shipping-meter-bar');
+
+            const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+            const subtotal = state.cart.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
+            const discount = subtotal * state.discountRate;
+            const afterDiscount = Math.max(0, subtotal - discount);
+            const qualifiesFree = afterDiscount >= FREE_SHIPPING_THRESHOLD;
+            const shipping = state.cart.length === 0 ? 0 : (qualifiesFree ? 0 : FLAT_SHIPPING_FEE);
+            const total = afterDiscount + shipping;
+
+            countText.textContent = `${totalItems} ${totalItems === 1 ? 'piece' : 'pieces'} selected`;
+
+            // Update free shipping progress bar
+            const pct = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+            meterBar.style.width = `${pct}%`;
+            if (qualifiesFree && state.cart.length > 0) {
+                meterText.innerHTML = `<span class="text-emeraldGlow-300 font-semibold">✓ Free Insured US Shipping unlocked!</span>`;
+            } else {
+                const remain = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
+                meterText.innerHTML = `Add <span class="text-lagoon-300 font-semibold">${formatUSD(remain)}</span> for free insured US shipping`;
+            }
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-jungle-950 border border-jungle-700 flex items-center justify-center text-stone-500 mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        </div>
+                        <p class="font-display text-xl text-white">Your bag is serene and empty</p>
+                        <p class="text-xs text-stone-400 mt-1 max-w-xs">Explore our handcrafted waterfalls, sakura bonsai, and preserved moss medallions.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = state.cart.map(item => `
+                    <div class="flex gap-3 p-3 rounded-2xl bg-jungle-950/70 border border-jungle-800">
+                        <div class="w-20 h-24 rounded-xl overflow-hidden bg-jungle-900 shrink-0 border border-jungle-700/60">
+                            ${renderArtwork(item.artworkKey)}
+                        </div>
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="text-xs font-semibold text-white leading-snug line-clamp-2">${item.title}</h4>
+                                    <button type="button" data-remove-key="${item.key}" aria-label="Remove item" class="text-stone-500 hover:text-rose-400 p-0.5 transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-stone-400 mt-0.5">${item.variantName}${item.withLed ? ' + LED Base' : ''}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="inline-flex items-center rounded-lg bg-jungle-900 border border-jungle-700">
+                                    <button type="button" data-qty-minus="${item.key}" class="w-7 h-7 text-xs text-stone-300 hover:text-white">−</button>
+                                    <span class="w-6 text-center text-xs font-semibold text-white">${item.qty}</span>
+                                    <button type="button" data-qty-plus="${item.key}" class="w-7 h-7 text-xs text-stone-300 hover:text-white">+</button>
+                                </div>
+                                <span class="text-xs font-bold text-lagoon-300">${formatUSD(item.unitPrice * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            subtotalEl.textContent = formatUSD(subtotal);
+            if (discount > 0 && state.promoCode) {
+                discountRow.classList.remove('hidden');
+                promoLabel.textContent = state.promoCode;
+                discountEl.textContent = `-${formatUSD(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            shippingEl.textContent = state.cart.length === 0 ? '$0.00 USD' : (shipping === 0 ? 'FREE' : formatUSD(shipping));
+            totalEl.textContent = formatUSD(total);
+        }
+
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * Wishlist Operations & Rendering
+         */
+        function toggleWishlist(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p) return;
+            const exists = state.wishlist.includes(productId);
+            if (exists) {
+                state.wishlist = state.wishlist.filter(id => id !== productId);
+                showToast(`Removed from saved collection.`);
+            } else {
+                state.wishlist.push(productId);
+                showToast(`Saved "${p.shortTitle}" to wishlist.`);
+            }
+            saveStorage();
+            updateHeaderBadges();
+            renderProducts();
+            if (!document.getElementById('wishlist-drawer').classList.contains('hidden')) {
+                renderWishlist();
+            }
+            if (!document.getElementById('product-modal').classList.contains('hidden')) {
+                renderModalContents();
+            }
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-items-container');
+            const countText = document.getElementById('wishlist-count-text');
+            countText.textContent = `${state.wishlist.length} ${state.wishlist.length === 1 ? 'favorite' : 'favorites'} saved`;
+
+            if (state.wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <p class="font-display text-xl text-white">No saved favorites yet</p>
+                        <p class="text-xs text-stone-400 mt-1 max-w-xs">Tap the heart icon on any terrarium or bonsai to curate your sanctuary wishlist.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = state.wishlist.map(id => {
+                const p = PRODUCTS.find(item => item.id === id);
+                if (!p) return '';
+                return `
+                    <div class="flex gap-3 p-3 rounded-2xl bg-jungle-950/70 border border-jungle-800">
+                        <div class="w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-jungle-700/60">
+                            ${renderArtwork(p.artworkKey)}
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between min-w-0">
+                            <div>
+                                <h4 class="text-xs font-semibold text-white line-clamp-2">${p.shortTitle}</h4>
+                                <p class="text-xs text-lagoon-300 font-semibold mt-1">${formatUSD(p.priceMin)} – ${formatUSD(p.priceMax)}</p>
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button type="button" data-wish-inspect="${p.id}" class="flex-1 py-1.5 rounded-lg bg-emeraldGlow-500 text-jungle-950 text-[11px] font-bold hover:bg-emeraldGlow-400 transition">Select Size</button>
+                                <button type="button" data-toggle-wish="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-jungle-900 border border-jungle-700 text-stone-400 hover:text-rose-400 text-[11px]">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openWishlistDrawer() {
+            renderWishlist();
+            document.getElementById('wishlist-drawer').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeWishlistDrawer() {
+            document.getElementById('wishlist-drawer').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateHeaderBadges() {
+            const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+            const subtotal = state.cart.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
+
+            document.querySelectorAll('.cart-badge-count').forEach(el => {
+                el.textContent = cartCount;
+            });
+
+            const desktopSubtotal = document.getElementById('desktop-bag-subtotal');
+            if (desktopSubtotal) desktopSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+
+            document.querySelectorAll('.wishlist-badge-count').forEach(el => {
+                el.textContent = state.wishlist.length;
+                el.classList.toggle('hidden', state.wishlist.length === 0);
+            });
+        }
+
+        /**
+         * Global Delegated Event Listeners & Initialization
+         */
+        function attachListeners() {
+            // View Mode Switcher Buttons
+            document.getElementById('switch-mobile-btn').addEventListener('click', () => setViewMode('mobile', true));
+            document.getElementById('switch-desktop-btn').addEventListener('click', () => setViewMode('desktop', true));
+
+            // Desktop Zoom Controls (Fit vs 1:1 Pan on smaller screens)
+            document.querySelectorAll('.zoom-btn').forEach(btn => {
+                btn.addEventListener('click', () => setDesktopZoom(btn.dataset.zoomMode));
+            });
+
+            // Sync desktop scaling on browser window resize
+            window.addEventListener('resize', () => {
+                applyDesktopScaling();
+            });
+
+            // Product grid & modal open delegation
+            document.addEventListener('click', (e) => {
+                const openCartBtn = e.target.closest('[data-open-cart]');
+                if (openCartBtn) {
+                    openCartDrawer();
+                    return;
+                }
+
+                const openWishBtn = e.target.closest('[data-open-wishlist]');
+                if (openWishBtn) {
+                    openWishlistDrawer();
+                    return;
+                }
+
+                const heroPick = e.target.closest('[data-hero-pick]');
+                if (heroPick) {
+                    state.heroSpotIndex = Number(heroPick.dataset.heroPick);
+                    renderHeroShowcase();
+                    return;
+                }
+
+                const sidebarCat = e.target.closest('[data-sidebar-cat]');
+                if (sidebarCat) {
+                    state.filter = sidebarCat.dataset.sidebarCat;
+                    renderDesktopSidebar();
+                    renderProducts();
+                    return;
+                }
+
+                const priceBtn = e.target.closest('[data-price-tier]');
+                if (priceBtn) {
+                    state.priceTier = priceBtn.dataset.priceTier;
+                    renderDesktopSidebar();
+                    renderProducts();
+                    return;
+                }
+
+                const openTarget = e.target.closest('[data-open-product]');
+                if (openTarget) {
+                    openProductModal(openTarget.dataset.openProduct);
+                    return;
+                }
+
+                const quickHero = e.target.closest('[data-quick-open]');
+                if (quickHero) {
+                    openProductModal(quickHero.dataset.quickOpen);
+                    return;
+                }
+
+                const wishTarget = e.target.closest('[data-toggle-wish]');
+                if (wishTarget) {
+                    e.stopPropagation();
+                    toggleWishlist(wishTarget.dataset.toggleWish);
+                    return;
+                }
+
+                const wishInspect = e.target.closest('[data-wish-inspect]');
+                if (wishInspect) {
+                    closeWishlistDrawer();
+                    openProductModal(wishInspect.dataset.wishInspect);
+                    return;
+                }
+
+                const copyTarget = e.target.closest('[data-copy-code]');
+                if (copyTarget) {
+                    copyCode(copyTarget.dataset.copyCode);
+                    return;
+                }
+
+                const navFilter = e.target.closest('[data-nav-filter]');
+                if (navFilter) {
+                    state.filter = navFilter.dataset.navFilter;
+                    state.searchQuery = '';
+                    document.getElementById('search-input').value = '';
+                    const dSearch = document.getElementById('desktop-search-input');
+                    if (dSearch) dSearch.value = '';
+                    if (state.filter === 'all') state.showAllProducts = true;
+                    renderDesktopSidebar();
+                    renderProducts();
+                    document.getElementById('mobile-menu-drawer').classList.add('hidden');
+                    document.body.style.overflow = '';
+                    document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+
+                const catCard = e.target.closest('[data-category-card]');
+                if (catCard) {
+                    state.filter = catCard.dataset.categoryCard;
+                    state.searchQuery = '';
+                    renderDesktopSidebar();
+                    renderProducts();
+                    document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+
+                // Cart qty controls
+                const qMinus = e.target.closest('[data-qty-minus]');
+                if (qMinus) { updateCartQty(qMinus.dataset.qtyMinus, -1); return; }
+
+                const qPlus = e.target.closest('[data-qty-plus]');
+                if (qPlus) { updateCartQty(qPlus.dataset.qtyPlus, 1); return; }
+
+                const remKey = e.target.closest('[data-remove-key]');
+                if (remKey) {
+                    state.cart = state.cart.filter(i => i.key !== remKey.dataset.removeKey);
+                    saveStorage();
+                    updateHeaderBadges();
+                    renderCart();
+                    return;
+                }
+            });
+
+            // Filter Pills
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filter = btn.dataset.filter;
+                    renderDesktopSidebar();
+                    renderProducts();
+                });
+            });
+
+            // Desktop Sidebar Checkboxes
+            const lastStockCb = document.getElementById('filter-last-stock');
+            if (lastStockCb) {
+                lastStockCb.addEventListener('change', (e) => {
+                    state.onlyLastStock = e.target.checked;
+                    renderProducts();
+                });
+            }
+            const bestsellersCb = document.getElementById('filter-bestsellers');
+            if (bestsellersCb) {
+                bestsellersCb.addEventListener('change', (e) => {
+                    state.onlyBestsellers = e.target.checked;
+                    renderProducts();
+                });
+            }
+
+            // Sort dropdown
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                renderProducts();
+            });
+
+            // View All toggle
+            document.getElementById('view-all-toggle').addEventListener('click', () => {
+                state.showAllProducts = !state.showAllProducts;
+                renderProducts();
+            });
+
+            // Mobile & Desktop Synchronized Search Inputs
+            const searchPanel = document.getElementById('search-panel');
+            const searchInput = document.getElementById('search-input');
+            const desktopSearchInput = document.getElementById('desktop-search-input');
+            const desktopSearchClear = document.getElementById('desktop-search-clear');
+
+            document.getElementById('search-toggle-btn').addEventListener('click', () => {
+                searchPanel.classList.toggle('hidden');
+                if (!searchPanel.classList.contains('hidden')) searchInput.focus();
+            });
+
+            const handleSearch = (val) => {
+                state.searchQuery = val;
+                if (searchInput.value !== val) searchInput.value = val;
+                if (desktopSearchInput && desktopSearchInput.value !== val) desktopSearchInput.value = val;
+                if (desktopSearchClear) desktopSearchClear.classList.toggle('hidden', !val.trim());
+                renderProducts();
+                if (val.trim().length === 1) {
+                    document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+            if (desktopSearchInput) {
+                desktopSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+            }
+
+            const clearAllFilters = () => {
+                state.filter = 'all';
+                state.priceTier = 'all';
+                state.onlyLastStock = false;
+                state.onlyBestsellers = false;
+                state.searchQuery = '';
+                state.sortBy = 'featured';
+                searchInput.value = '';
+                if (desktopSearchInput) desktopSearchInput.value = '';
+                if (desktopSearchClear) desktopSearchClear.classList.add('hidden');
+                if (lastStockCb) lastStockCb.checked = false;
+                if (bestsellersCb) bestsellersCb.checked = false;
+                document.getElementById('sort-select').value = 'featured';
+                renderDesktopSidebar();
+                renderProducts();
+            };
+            document.getElementById('search-clear-btn').addEventListener('click', clearAllFilters);
+            if (desktopSearchClear) desktopSearchClear.addEventListener('click', clearAllFilters);
+            const sidebarResetBtn = document.getElementById('sidebar-reset-btn');
+            if (sidebarResetBtn) sidebarResetBtn.addEventListener('click', clearAllFilters);
+            document.getElementById('reset-filters-btn').addEventListener('click', clearAllFilters);
+            document.getElementById('empty-reset-btn').addEventListener('click', clearAllFilters);
+
+            // Drawers & Modals close handlers
+            document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+            document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+            document.getElementById('wishlist-close-btn').addEventListener('click', closeWishlistDrawer);
+            document.getElementById('wishlist-backdrop').addEventListener('click', closeWishlistDrawer);
+
+            document.getElementById('modal-close-btn').addEventListener('click', closeProductModal);
+            document.getElementById('product-modal-backdrop').addEventListener('click', closeProductModal);
+
+            // Mobile menu
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu-drawer').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+            const closeMobileMenu = () => {
+                document.getElementById('mobile-menu-drawer').classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+            document.getElementById('mobile-menu-close').addEventListener('click', closeMobileMenu);
+            document.getElementById('mobile-menu-backdrop').addEventListener('click', closeMobileMenu);
+
+            // Promo Code Application
+            document.getElementById('apply-promo-btn').addEventListener('click', () => {
+                const raw = document.getElementById('promo-input').value.trim().toUpperCase();
+                if (raw === 'SAI10' || raw === 'TERRARIUMSAI10' || raw === 'TERRA10' || raw === 'BONSAI10' || raw === 'JUNGLE10') {
+                    state.promoCode = raw;
+                    state.discountRate = 0.10;
+                    renderCart();
+                    showToast(`Promo ${raw} applied — 10% off!`);
+                } else {
+                    showToast('Try code SAI10 for 10% off.', 'error');
+                }
+            });
+
+            // Demo Checkout Confirmation
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                if (state.cart.length === 0) return;
+                const totalTxt = document.getElementById('cart-total').textContent;
+                document.getElementById('order-ref').textContent = `TS-${Math.floor(10000 + Math.random() * 90000)}`;
+                document.getElementById('order-confirm-total').textContent = totalTxt;
+                closeCartDrawer();
+                document.getElementById('checkout-modal').classList.remove('hidden');
+                state.cart = [];
+                state.promoCode = null;
+                state.discountRate = 0;
+                saveStorage();
+                updateHeaderBadges();
+            });
+            const closeCheckout = () => document.getElementById('checkout-modal').classList.add('hidden');
+            document.getElementById('checkout-done-btn').addEventListener('click', closeCheckout);
+            document.getElementById('checkout-modal-backdrop').addEventListener('click', closeCheckout);
+
+            // Newsletter Form
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('newsletter-email').value.trim();
+                if (!email) return;
+                const fb = document.getElementById('newsletter-feedback');
+                fb.textContent = `Welcome to the TerrariumSai Vault! Your 10% code is SAI10 — apply it in your bag anytime.`;
+                fb.classList.remove('hidden');
+                document.getElementById('newsletter-email').value = '';
+                showToast('TerrariumSai code SAI10 unlocked!');
+            });
+
+            // Close overlays on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProductModal();
+                    closeCartDrawer();
+                    closeWishlistDrawer();
+                    closeCheckout();
+                    closeMobileMenu();
+                }
+            });
+        }
+
+        // Boot application (handles both loading and already-ready preview states)
+        function bootApp() {
+            try {
+                loadStorage();
+                mountStaticArtwork();
+                updateHeaderBadges();
+                attachListeners();
+                setViewMode(state.viewMode, false);
+            } catch (err) {
+                console.error('TerrariumSai initialization error:', err);
+            }
+        }
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
+        window.addEventListener('load', () => {
+            applyDesktopScaling();
+        });
+    </script>
+</body>
+</html>
