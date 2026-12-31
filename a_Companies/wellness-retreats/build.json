@@ -1,0 +1,20 @@
+{
+  "name": "WellnessRetreats",
+  "framework": "vanilla",
+  "port": 8036,
+  "src": "src",
+  "dist": "dist",
+  "build": [
+    {
+      "_doc": "Copy index.html to dist root",
+      "mod": "copy",
+      "files": "*.html",
+      "from": "src"
+    }
+  ],
+  "serve": {
+    "mode": "auto",
+    "dir": "src"
+  },
+  "deploy": {}
+}

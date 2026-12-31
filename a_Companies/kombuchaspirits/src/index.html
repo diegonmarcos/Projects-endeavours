@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Required Responsive Viewport Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOMbucha&amp;Spirits — Organic Kombucha &amp; Botanical Spirit Infusions</title>
+
+  <!-- Editorial Serif (Fraunces) + Clean Sans (Inter) + Spec Mono (Space Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pure Tailwind Theme Configuration Matching Screenshots -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            cream: '#F3EFE6',
+            caramel: '#B78456',
+            ink: '#1E1E1C',
+            charcoal: '#262422',
+            periwinkle: '#7E86BD',
+            skybtn: '#CDEAF9',
+            skybg: '#D4EFFC',
+            mintcard: '#BBD9B0',
+            coralpill: '#F27D7C',
+            navycan: '#174A7A',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          },
+          animation: {
+            marquee: 'marquee 22s linear infinite',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-skybtn selection:text-ink overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP CARAMEL SUBSCRIBER BAR (EXACT MATCH TO SCREENSHOTS)               -->
+  <!-- ===================================================================== -->
+  <div
+    onclick="copyPromoCode('CLUB15')"
+    class="bg-caramel text-ink text-xs sm:text-sm font-semibold py-2 px-4 text-center cursor-pointer hover:brightness-95 transition select-none"
+    title="Tap to copy subscriber discount code CLUB15"
+  >
+    Special Discounts For Subscribers
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY EDITORIAL HEADER: LEFT SERIF WORDMARK + RIGHT THIN HAMBURGER   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b border-ink/90">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      <!-- Left Editorial Serif Brand Logo -->
+      <button
+        onclick="navigateTo('home')"
+        class="font-serif text-[26px] sm:text-[32px] font-bold tracking-[-0.03em] text-ink leading-none text-left focus:outline-none"
+        aria-label="KOMbucha&Spirits Home"
+      >
+        KOMbucha<span class="font-normal">&amp;</span>Spirits
+      </button>
+
+      <!-- Desktop Inline Quick Links (Hidden on Mobile to Preserve Exact Clean Screenshot Bar) -->
+      <nav class="hidden md:flex items-center gap-5 text-xs font-bold tracking-tight" aria-label="Primary navigation">
+        <button onclick="navigateTo('shop', { category: 'all' })" class="hover:underline underline-offset-4">Shop All</button>
+        <button onclick="navigateTo('shop', { category: 'kombucha' })" class="hover:underline underline-offset-4">Kombucha</button>
+        <button onclick="navigateTo('shop', { category: 'spirits' })" class="hover:underline underline-offset-4 inline-flex items-center gap-1">
+          <span>&amp;Spirits</span>
+          <span class="bg-skybtn border border-ink px-1.5 py-0.2 rounded-full text-[10px]">6%</span>
+        </button>
+        <button onclick="navigateTo('journal')" class="hover:underline underline-offset-4">Journal</button>
+        <button onclick="navigateTo('our-kombucha')" class="hover:underline underline-offset-4">Learn</button>
+        <button onclick="navigateTo('find-us')" class="hover:underline underline-offset-4">Find Us</button>
+      </nav>
+
+      <!-- Right Minimalist 3-Line Hamburger Icon (Exact Screenshot Match) -->
+      <button
+        onclick="toggleMobileMenu(true)"
+        aria-label="Open menu"
+        class="p-1.5 -mr-1 text-ink hover:opacity-70 transition focus:outline-none"
+      >
+        <svg class="w-7 h-7" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <line x1="3" y1="5" x2="25" y2="5" />
+          <line x1="3" y1="12" x2="25" y2="12" />
+          <line x1="3" y1="19" x2="25" y2="19" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DYNAMIC SPA MAIN VIEWPORT                                             -->
+  <!-- ===================================================================== -->
+  <main id="app-viewport" class="flex-1 pb-20"></main>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING BOTTOM-RIGHT "SHOP NOW" CORAL PILL + TUMBLER CART WIDGET     -->
+  <!-- (VISIBLE IN BOTTOM-RIGHT OF ALL FOUR SCREENSHOTS)                     -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 right-3.5 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5">
+    <!-- Coral-Pink Bordered Pill Button -->
+    <button
+      onclick="navigateTo('shop', { category: 'all' })"
+      class="bg-coralpill hover:brightness-95 active:scale-95 text-ink border border-ink rounded-full px-6 py-3 text-xs font-bold tracking-wider uppercase shadow-md transition"
+    >
+      SHOP NOW
+    </button>
+
+    <!-- Hand-Drawn Kombucha Glass Tumbler Cart Icon with Live Count Circle -->
+    <button
+      onclick="toggleCartDrawer(true)"
+      aria-label="Open shopping glass cart"
+      class="relative group active:scale-95 transition focus:outline-none drop-shadow-md"
+      title="View Cold-Pack Cart"
+    >
+      <svg class="w-10 h-12" viewBox="0 0 44 52" fill="none">
+        <!-- Outer Glass Rim & Tapered Walls -->
+        <path d="M6 8 C6 5.2, 38 5.2, 38 8 L34.5 43 C34.2 46.5, 9.8 46.5, 9.5 43 Z" fill="#F3EFE6" stroke="#1E1E1C" stroke-width="1.8"/>
+        <!-- Top Rim Oval -->
+        <ellipse cx="22" cy="8" rx="16" ry="3.2" fill="#F3EFE6" stroke="#1E1E1C" stroke-width="1.6"/>
+        <!-- Dark Kombucha Liquid Fill -->
+        <path d="M7.6 16.5 C12 18.5, 32 18.5, 36.4 16.5 L34.3 42.5 C34 45.8, 10 45.8, 9.7 42.5 Z" fill="#262422"/>
+        <!-- Liquid Meniscus Line -->
+        <ellipse cx="22" cy="16.5" rx="14.4" ry="2.5" fill="#3A3633" stroke="#1E1E1C" stroke-width="1.3"/>
+        <!-- White Circle Badge Inside Liquid -->
+        <circle cx="22" cy="31.5" r="7.2" fill="#F3EFE6"/>
+      </svg>
+      <span
+        id="floating-cart-count"
+        class="absolute inset-0 flex items-center justify-center pt-3 text-[11px] font-extrabold text-ink pointer-events-none"
+      >
+        1
+      </span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL FOOTER (MATCHING BETTER BOOCH 2-LEVEL HIERARCHY)            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-cream border-t border-ink px-4 sm:px-6 pt-12 pb-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ink/30">
+        <!-- Newsletter & Serif Wordmark -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="font-serif text-3xl font-bold tracking-[-0.03em]">
+            KOMbucha<span class="font-normal">&amp;</span>Spirits
+          </div>
+          <p class="text-xs sm:text-sm text-ink/80 leading-relaxed max-w-sm">
+            A culture of imagination for you and yours. Small-batch raw organic kombucha &amp; real botanical spirit washes shipped cold to your door.
+          </p>
+          <form onsubmit="handleNewsletterSignup(event)" class="flex gap-2 max-w-sm">
+            <input
+              type="email"
+              id="footer-email-input"
+              required
+              placeholder="Email"
+              class="flex-1 bg-cream border border-ink rounded-full px-4 py-2.5 text-xs placeholder-ink/50 focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="bg-skybtn hover:brightness-95 border border-ink rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition"
+            >
+              Join
+            </button>
+          </form>
+        </div>
+
+        <!-- Shop Column -->
+        <div class="md:col-span-2 space-y-2.5 text-xs font-semibold">
+          <p class="font-mono uppercase text-[11px] text-ink/60">Shop</p>
+          <ul class="space-y-2">
+            <li><button onclick="navigateTo('shop', { category: 'all' })" class="hover:underline">Shop All</button></li>
+            <li><button onclick="navigateTo('shop', { category: 'kombucha' })" class="hover:underline">Kombucha (0.0%)</button></li>
+            <li><button onclick="navigateTo('shop', { category: 'spirits' })" class="hover:underline">&amp;Spirits (6% ABV)</button></li>
+            <li><button onclick="navigateTo('shop', { category: 'merch' })" class="hover:underline">Merch &amp; Coupes</button></li>
+            <li><button onclick="navigateTo('find-us')" class="hover:underline">Find Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Learn Column -->
+        <div class="md:col-span-2 space-y-2.5 text-xs font-semibold">
+          <p class="font-mono uppercase text-[11px] text-ink/60">Learn</p>
+          <ul class="space-y-2">
+            <li><button onclick="navigateTo('our-kombucha')" class="hover:underline">Our Kombucha</button></li>
+            <li><button onclick="navigateTo('who-we-are')" class="hover:underline">Who We Are</button></li>
+            <li><button onclick="navigateTo('journal')" class="hover:underline">Journal</button></li>
+            <li><button onclick="navigateTo('faq')" class="hover:underline">FAQ</button></li>
+            <li><button onclick="toggleAccountModal(true)" class="hover:underline">My Account</button></li>
+          </ul>
+        </div>
+
+        <!-- Partnerships Column -->
+        <div class="md:col-span-3 space-y-2.5 text-xs font-semibold">
+          <p class="font-mono uppercase text-[11px] text-ink/60">Partnerships</p>
+          <ul class="space-y-2">
+            <li><button onclick="navigateTo('contact')" class="hover:underline">Contact</button></li>
+            <li><button onclick="navigateTo('wholesale')" class="hover:underline">Wholesale &amp; Kegs</button></li>
+            <li><button onclick="navigateTo('press')" class="hover:underline">Press</button></li>
+            <li><button onclick="navigateTo('ambassador')" class="hover:underline">Become An Ambassador</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Legal Row -->
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-ink/70">
+        <p>© 2026 KOMbucha&amp;Spirits. Must be 21+ for &amp;Spirits botanical infusions.</p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="openPolicyModal('terms')" class="hover:underline">Terms &amp; Conditions</button>
+          <button onclick="openPolicyModal('privacy')" class="hover:underline">Privacy Policy</button>
+          <button onclick="openPolicyModal('ccpa')" class="hover:underline">Do Not Sell My Info</button>
+          <button onclick="openPolicyModal('accessibility')" class="hover:underline">Accessibility</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-HEIGHT NAVIGATION DRAWER (MATCHES 2-LEVEL SHOPIFY HIERARCHY)     -->
+  <!-- ===================================================================== -->
+  <div id="mobile-menu-overlay" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex justify-end">
+    <div class="bg-cream w-80 max-w-[88vw] h-full border-l border-ink p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-ink">
+          <span class="font-serif text-2xl font-bold tracking-tight">KOMbucha&amp;Spirits</span>
+          <button onclick="toggleMobileMenu(false)" aria-label="Close menu" class="p-1.5 border border-ink rounded-lg hover:bg-skybtn transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Primary Hierarchy Links -->
+        <nav class="mt-6 space-y-1">
+          <button onclick="navigateTo('shop', { category: 'all' }); toggleMobileMenu(false);" class="w-full text-left py-2.5 font-serif text-2xl font-bold hover:translate-x-1 transition">
+            Shop all
+          </button>
+          <button onclick="navigateTo('shop', { category: 'kombucha' }); toggleMobileMenu(false);" class="w-full text-left py-2.5 font-serif text-2xl font-bold hover:translate-x-1 transition">
+            Kombucha
+          </button>
+          <button onclick="navigateTo('shop', { category: 'spirits' }); toggleMobileMenu(false);" class="w-full text-left py-2.5 font-serif text-2xl font-bold hover:translate-x-1 transition flex items-center justify-between">
+            <span>&amp;Spirits</span>
+            <span class="font-sans text-[11px] font-bold bg-skybtn border border-ink px-2.5 py-0.5 rounded-full">6% ABV</span>
+          </button>
+          <button onclick="navigateTo('journal'); toggleMobileMenu(false);" class="w-full text-left py-2.5 font-serif text-2xl font-bold hover:translate-x-1 transition">
+            Journal
+          </button>
+
+          <!-- Grouped Learn Submenu -->
+          <div class="pt-3 mt-3 border-t border-ink/20 space-y-2">
+            <p class="font-mono text-[11px] uppercase text-ink/60">Learn</p>
+            <button onclick="navigateTo('our-kombucha'); toggleMobileMenu(false);" class="block w-full text-left py-1.5 text-sm font-bold hover:underline">Our Kombucha &amp; Spirits</button>
+            <button onclick="navigateTo('who-we-are'); toggleMobileMenu(false);" class="block w-full text-left py-1.5 text-sm font-bold hover:underline">Who We Are</button>
+            <button onclick="navigateTo('faq'); toggleMobileMenu(false);" class="block w-full text-left py-1.5 text-sm font-bold hover:underline">FAQ</button>
+            <button onclick="navigateTo('find-us'); toggleMobileMenu(false);" class="block w-full text-left py-1.5 text-sm font-bold hover:underline">Find Us (Store Locator)</button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-ink space-y-2.5">
+        <button
+          onclick="toggleMobileMenu(false); toggleAccountModal(true);"
+          class="w-full bg-skybtn border border-ink rounded-xl py-3 text-xs font-bold uppercase tracking-wider"
+        >
+          My Account &amp; Subscriptions
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT CART DRAWER                                                 -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex justify-end">
+    <div class="bg-cream w-full max-w-md h-full border-l border-ink flex flex-col justify-between overflow-hidden">
+      <div class="p-5 border-b border-ink">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold">Your Cold-Pack</h2>
+          <button onclick="toggleCartDrawer(false)" aria-label="Close cart" class="p-1.5 border border-ink rounded-lg hover:bg-skybtn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <!-- Free Cold-Pack Shipping Progress -->
+        <div class="mt-3.5 bg-white border border-ink rounded-xl p-3">
+          <p id="shipping-progress-text" class="text-xs font-bold mb-1.5">Add $42 more for FREE Cold-Pack Shipping</p>
+          <div class="w-full h-2 bg-cream border border-ink/40 rounded-full overflow-hidden">
+            <div id="shipping-progress-bar" class="h-full bg-mintcard transition-all duration-300" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+      <div id="cart-footer-container" class="p-5 bg-cream border-t border-ink space-y-3.5"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SUBSCRIPTION ACCOUNT MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="account-modal-overlay" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream w-full max-w-md rounded-[22px] border border-ink p-6 space-y-5 shadow-xl">
+      <div class="flex items-center justify-between border-b border-ink pb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase text-ink/60">Subscriber Portal</p>
+          <h2 class="font-serif text-2xl font-bold">My Subscriptions</h2>
+        </div>
+        <button onclick="toggleAccountModal(false)" class="p-1.5 border border-ink rounded-lg hover:bg-skybtn">✕</button>
+      </div>
+
+      <div class="bg-white border border-ink rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-mintcard border border-ink text-[10px] font-bold uppercase px-2 py-0.5 rounded-md">Active · Save 15%</span>
+          <h3 class="font-bold text-sm mt-1.5">Best Sellers Variety Pack (12 Pack)</h3>
+          <p class="text-xs text-ink/70 mt-0.5">Frequency: <strong id="demo-sub-freq">Every 2 Weeks</strong></p>
+        </div>
+        <span class="font-bold text-base">$40.80</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="cycleDemoSubCadence()" class="bg-skybtn border border-ink rounded-xl py-2.5 text-xs font-bold">
+          Change Frequency
+        </button>
+        <button onclick="showToast('Next cold-pack box skipped!')" class="bg-white border border-ink rounded-xl py-2.5 text-xs font-bold">
+          Skip Next Box
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UNIVERSAL MODAL (TASTE CHALLENGE QUIZ / ARTICLES / POLICIES)          -->
+  <!-- ===================================================================== -->
+  <div id="info-modal-overlay" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream w-full max-w-lg max-h-[88vh] rounded-[22px] border border-ink flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-4 border-b border-ink flex items-center justify-between bg-white">
+        <span id="info-modal-badge" class="font-mono text-[11px] uppercase font-bold">Challenge</span>
+        <button onclick="closeInfoModal()" class="p-1 border border-ink rounded-lg hover:bg-skybtn text-xs font-bold px-2">✕</button>
+      </div>
+      <div id="info-modal-body" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST CONTAINER                                                       -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-14 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA, VERTICAL-SERIF CAN SVG & SPA CONTROLLER             -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * CATALOG DATA
+     * Styled with Better Booch's exact two-tone & deep-monochrome vertical-serif cans,
+     * rebranded into KOMbucha (0.0% raw tea) and &Spirits (6% ABV botanical spirit infusions).
+     */
+    const PRODUCTS = [
+      {
+        id: 'yuzu-ginger',
+        name: 'Yuzu Ginger',
+        lineLabel: 'Kombucha',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'kombucha',
+        price: 48,
+        abv: 'Non-Alc (<0.5%)',
+        isAlcoholic: false,
+        soldOut: false,
+        statusBadge: 'fan favorite',
+        heroBg: '#174A7A',
+        canStyle: 'solid',
+        canTop: '#1A5286',
+        canBottom: '#10355B',
+        canText: '#F3EFE6',
+        artStroke: '#CBEAF9',
+        motif: 'lily-citrus',
+        calories: 30,
+        sugar: '4g',
+        cultures: '3B Live CFU',
+        serifBreakdown: 'Organic Sencha Green Tea + Japanese Yuzu Juice + Cold-Pressed Ginger',
+        description: 'Bright aromatic Japanese yuzu citrus meets cold-pressed Peruvian ginger root over crisp, unpasteurized organic green tea kombucha.',
+        caseList: ['12x Yuzu Ginger Raw Kombucha (12oz Sleek Cans)'],
+        ingredients: 'Filtered Water, Organic Raw Kombucha Culture (Organic Green Tea, Organic Cane Sugar, Live Cultures), Organic Yuzu Juice, Organic Cold-Pressed Ginger Juice.'
+      },
+      {
+        id: 'best-sellers-variety',
+        name: 'Best Sellers Variety Pack',
+        lineLabel: 'Kombucha',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'kombucha',
+        price: 48,
+        abv: 'Non-Alc (<0.5%)',
+        isAlcoholic: false,
+        soldOut: false,
+        statusBadge: 'best seller',
+        heroBg: '#7E86BD',
+        canStyle: 'split',
+        canTop: '#F4F0E6',
+        canBottom: '#7E86BD',
+        canText: '#1E1E1C',
+        artStroke: '#1E1E1C',
+        motif: 'moon-peach',
+        calories: 35,
+        sugar: '5g',
+        cultures: '2.5B Live CFU',
+        serifBreakdown: '3 Morning Glory + 3 Ginger Boost + 3 Golden Pear + 3 Hibiscus Rose',
+        description: 'It’s time to put on your booch suit and enjoy our most popular raw kombucha brews! Fervently fermented for casual hangs and fancy fun times alike, our Best Sellers Variety Pack makes the perfect gift or intro to our cellar.',
+        caseList: ['3x Morning Glory Peach Black Tea', '3x Ginger Boost Lemongrass', '3x Golden Pear Tulsi', '3x Hibiscus Rose Lemonade'],
+        ingredients: 'Certified Organic Raw Kombucha (Filtered Water, Organic Black & Green Teas, Organic Cane Sugar, Active Probiotic Cultures), Organic Cold-Pressed Fruit Juices & Whole Botanicals.'
+      },
+      {
+        id: 'golden-hour-spirits-pack',
+        name: 'Golden Hour &Spirits Pack',
+        lineLabel: '&Spirits · 6% ABV',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'spirits',
+        price: 56,
+        abv: '6.0% ABV',
+        isAlcoholic: true,
+        soldOut: false,
+        statusBadge: '6% abv · 21+',
+        heroBg: '#275D4C',
+        canStyle: 'solid',
+        canTop: '#275D4C',
+        canBottom: '#193F33',
+        canText: '#F3EFE6',
+        artStroke: '#BBD9B0',
+        motif: 'juniper-agave',
+        calories: 110,
+        sugar: '3g',
+        cultures: '1.8B Live CFU',
+        serifBreakdown: '3 Juniper Gin + 3 Espadín Mezcal + 3 Charred Bourbon + 3 Yuzu Vodka',
+        description: 'Skip sugary canned cocktails and malt alcohol. We fold real vapor-distilled gin, wood-roasted Espadín mezcal, straight bourbon, and yuzu vodka directly into unpasteurized living kombucha.',
+        caseList: ['3x Juniper Gin & Ruby Pomelo (6.0%)', '3x Espadín Mezcal & Prickly Pear (6.5%)', '3x Charred Bourbon & Ginger Oak (7.0%)', '3x Yuzu Vodka & White Peach (5.5%)'],
+        ingredients: 'Organic Raw Kombucha Culture, Small-Batch Distilled Spirits (Botanical Gin, Artisanal Mezcal, Straight Bourbon, Rice Vodka), Organic Pressed Citrus & Herbs.'
+      },
+      {
+        id: 'juniper-gin-pomelo',
+        name: 'Juniper Gin Pomelo',
+        lineLabel: '&Spirits · 6% ABV',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'spirits',
+        price: 56,
+        abv: '6.0% ABV',
+        isAlcoholic: true,
+        soldOut: false,
+        statusBadge: 'gin infused',
+        heroBg: '#3D6B82',
+        canStyle: 'split',
+        canTop: '#F4F0E6',
+        canBottom: '#6BA7BE',
+        canText: '#1E1E1C',
+        artStroke: '#1E1E1C',
+        motif: 'juniper-agave',
+        calories: 110,
+        sugar: '3g',
+        cultures: '1.8B Live CFU',
+        serifBreakdown: 'Pacific Northwest Botanical Gin + Raw Oolong Kombucha + Ruby Pomelo',
+        description: 'Wild juniper berry, crushed coriander seed, and fresh ruby pomelo zest washed into living high-mountain oolong kombucha.',
+        caseList: ['12x Juniper Gin & Ruby Pomelo (12oz Cans · 6.0% ABV)'],
+        ingredients: 'Organic Raw Oolong Kombucha, Botanical Gin (Distilled with Juniper & Citrus Peel), Organic Ruby Pomelo Juice, Green Cardamom.'
+      },
+      {
+        id: 'mezcal-strawberry-agave',
+        name: 'Mezcal Hibiscus Lime',
+        lineLabel: '&Spirits · 6.5% ABV',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'spirits',
+        price: 56,
+        abv: '6.5% ABV',
+        isAlcoholic: true,
+        soldOut: false,
+        statusBadge: 'mezcal infused',
+        heroBg: '#B84A58',
+        canStyle: 'split',
+        canTop: '#F4F0E6',
+        canBottom: '#EC9D7A',
+        canText: '#1E1E1C',
+        artStroke: '#1E1E1C',
+        motif: 'berry-citrus',
+        calories: 115,
+        sugar: '4g',
+        cultures: '1.6B Live CFU',
+        serifBreakdown: 'Artisanal Espadín Mezcal + Ruby Hibiscus Kombucha + Key Lime Salt',
+        description: 'A gentle kiss of roasted Oaxacan agave smoke balanced by tart raw hibiscus kombucha, key lime zest, and a pinch of sea salt.',
+        caseList: ['12x Mezcal Hibiscus Lime (12oz Cans · 6.5% ABV)'],
+        ingredients: 'Organic Raw Hibiscus Tea Kombucha, Artisanal Espadín Mezcal, Organic Key Lime Juice, Organic Prickly Pear, Sea Salt.'
+      },
+      {
+        id: 'bourbon-golden-pear',
+        name: 'Bourbon Golden Pear',
+        lineLabel: '&Spirits · 7% ABV',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'spirits',
+        price: 56,
+        abv: '7.0% ABV',
+        isAlcoholic: true,
+        soldOut: false,
+        statusBadge: 'bourbon infused',
+        heroBg: '#B37A32',
+        canStyle: 'split',
+        canTop: '#F4F0E6',
+        canBottom: '#F1B347',
+        canText: '#1E1E1C',
+        artStroke: '#1E1E1C',
+        motif: 'pear-leaf',
+        calories: 120,
+        sugar: '4g',
+        cultures: '1.5B Live CFU',
+        serifBreakdown: 'Charred Oak Kentucky Bourbon + Bartlett Pear Kombucha + Tulsi',
+        description: 'Warm vanilla oak from small-batch straight bourbon meets crisp orchard pear kombucha and aromatic ginger bitters.',
+        caseList: ['12x Bourbon Golden Pear (12oz Cans · 7.0% ABV)'],
+        ingredients: 'Organic Raw Assam & Green Tea Kombucha, Straight Bourbon Whiskey, Organic Pear Juice, Cold-Pressed Ginger, Gentian Bitters.'
+      },
+      {
+        id: 'cellar-reserve-drop',
+        name: 'Cellar Reserve Botanical Pack',
+        lineLabel: 'Limited Archive',
+        packSpec: '(12oz Can - 12 Pack)',
+        category: 'spirits',
+        price: 58,
+        abv: '6.2% ABV',
+        isAlcoholic: true,
+        soldOut: true,
+        statusBadge: 'sold out',
+        heroBg: '#7E86BD',
+        canStyle: 'split',
+        canTop: '#F4F0E6',
+        canBottom: '#7CA35B',
+        canText: '#1E1E1C',
+        artStroke: '#1E1E1C',
+        motif: 'ginger-root',
+        calories: 105,
+        sugar: '3g',
+        cultures: '2.0B Live CFU',
+        serifBreakdown: '3 Barrel Gin Hops + 3 Blood Orange Mezcal + 3 Elderflower Vodka + 3 Spiced Rum Pear',
+        description: 'Our quarterly micro-batch collaboration with independent botanical distillers. Currently sold out — join the waitlist below for first dibs on next Friday’s cold-pack release.',
+        caseList: ['3x Barrel-Rested Gin & Citra Hops', '3x Blood Orange Espadín Mezcal', '3x Elderflower Yuzu Vodka', '3x Spiced Cane Rum & Orchard Pear'],
+        ingredients: 'Organic Raw Loose-Leaf Tea Kombucha, Small-Batch Barrel Spirits, Whole Organic Fruits & Botanicals.'
+      },
+      {
+        id: 'tasting-tumbler-duo',
+        name: 'Signature Booch & Spirits Tumblers',
+        lineLabel: 'Barware (Set of 2)',
+        packSpec: '(10oz Ribbed Glass - Set of 2)',
+        category: 'merch',
+        price: 34,
+        abv: 'Glassware',
+        isAlcoholic: false,
+        soldOut: false,
+        statusBadge: 'studio merch',
+        heroBg: '#5C6458',
+        canStyle: 'glass',
+        canTop: '#F4F0E6',
+        canBottom: '#BBD9B0',
+        canText: '#1E1E1C',
+        artStroke: '#1E1E1C',
+        motif: 'glass',
+        calories: 0,
+        sugar: '0g',
+        cultures: 'Reusable',
+        serifBreakdown: '2 Hand-Blown Borosilicate Tasting Glasses Etched With Our Culture Seal',
+        description: 'Modeled after our signature tasting room tumbler so every morning kombucha or evening &Spirits highball looks effortless.',
+        caseList: ['2x 10oz Tempered Tasting Tumblers in Recyclable Gift Box'],
+        ingredients: '100% Lead-Free Borosilicate Glass. Dishwasher Safe.'
+      }
+    ];
+
+    const PRESS_QUOTES = [
+      { quote: '"Irresistible"', outlet: 'Bon Appetit' },
+      { quote: '"The rare hard booch that tastes like a real craft cocktail."', outlet: 'Punch Drink' },
+      { quote: '"Bright, gut-friendly magic from 9am to midnight."', outlet: 'Vogue Living' }
+    ];
+
+    const JOURNAL_POSTS = [
+      {
+        id: 'why-real-spirits',
+        category: 'Learn',
+        title: 'Why We Wash Real Gin & Mezcal Into Raw Kombucha (Zero Malt Alcohol)',
+        excerpt: 'Most hard kombuchas re-ferment white cane sugar with aggressive yeast. Here is why blending small-batch botanical distillates preserves living tea complexity.',
+        body: 'Traditional hard kombucha pushes secondary yeast fermentation to 6% ABV, stripping delicate tea polyphenols. At KOMbucha&Spirits, we keep our raw tea culture untouched and fold real vapor-distilled gin, Oaxacan Espadín mezcal, and straight bourbon into chilled batches just before canning.'
+      },
+      {
+        id: 'golden-hour-rituals',
+        category: 'Recipes',
+        title: '3 Effortless Pour Rituals: Citrus Salt Rims & Bruised Herbs',
+        excerpt: 'Turn a chilled 12oz can of Yuzu Ginger or Mezcal Hibiscus Lime into a dinner-party stunner in twenty seconds.',
+        body: 'Try rimming a low tumbler with flaky sea salt and crushed hibiscus before pouring Mezcal Hibiscus Lime over a single clear ice cube, or garnish non-alcoholic Yuzu Ginger with a torched rosemary sprig.'
+      },
+      {
+        id: 'cold-chain-living-tea',
+        category: 'Wellness',
+        title: 'Why Real Probiotic Tea Belongs in the Fridge, Never Warm Shelves',
+        excerpt: 'Pre, pro, and postbiotics thrive in unpasteurized cold-chain cans—never heat-treated shelf-stable sodas.',
+        body: 'Every case leaves our brewery in eco-friendly recyclable cold packaging so living organic acids and billions of native cultures arrive fresh and active.'
+      },
+      {
+        id: 'botanical-can-illustrations',
+        category: 'Features',
+        title: 'A Culture of Imagination: Meet Our Botanical Line-Art Illustrators',
+        excerpt: 'How cyanotype printmaking and vintage apothecary herbariums inspired our vertical-serif cans.',
+        body: 'Each flavor pairs our signature vertical editorial serif typography with hand-inked botanical studies of yuzu blossoms, wild juniper, and prickly pear.'
+      }
+    ];
+
+    const STOCKISTS = [
+      { name: 'Erewhon — Silver Lake & Venice', city: 'Los Angeles, CA', lines: 'Kombucha + &Spirits 6%' },
+      { name: 'Pop Up Grocer — Bleecker St', city: 'New York, NY', lines: 'Kombucha Variety + Singles' },
+      { name: 'Spirited Botanist Bottle Shop', city: 'Brooklyn, NY', lines: 'All &Spirits 12-Packs' },
+      { name: 'Central Market — North Lamar', city: 'Austin, TX', lines: 'Kombucha + &Spirits 6%' },
+      { name: 'Bi-Rite Market — 18th Street', city: 'San Francisco, CA', lines: 'Kombucha + &Spirits 6%' },
+      { name: 'Foxtrot Cold Pantry', city: 'Chicago, IL', lines: 'Yuzu Ginger + Golden Hour Pack' }
+    ];
+
+    /**
+     * APP STATE
+     */
+    const state = {
+      route: 'home',
+      carouselIndex: 0, // Starts on Yuzu Ginger (exact match to screenshot 194104.jpg!)
+      featuredShowcaseId: 'best-sellers-variety', // Can switch between Best Sellers ($48), &Spirits ($56), or Sold-Out Reserve!
+      homeBuyQty: 1,
+      homeSubMode: 'once', // 'once' ($48 exact match) | 'sub' (15% off)
+      quoteIndex: 0,
+      arcFlavorIndex: 0,
+      shopCategory: 'all',
+      selectedProductId: 'best-sellers-variety',
+      pdpQty: 1,
+      pdpMode: 'once',
+      pdpFreq: 'Every 2 Weeks',
+      journalCategory: 'All',
+      storeQuery: '',
+      ageConfirmed: false,
+      demoSubIdx: 1,
+      cart: [
+        {
+          key: 'best-sellers-variety__once',
+          productId: 'best-sellers-variety',
+          mode: 'once',
+          freq: 'One-Time',
+          qty: 1
+        }
+      ]
+    };
+
+    function getUnitPrice(product, mode) {
+      if (product.category === 'merch' || mode === 'once') return product.price;
+      return +(product.price * 0.85).toFixed(2);
+    }
+
+    function fmtPrice(num) {
+      return '$' + num.toFixed(2).replace(/\.00$/, '');
+    }
+
+    /**
+     * AUTHENTIC VERTICAL-SERIF CAN SVG GENERATOR
+     * Replicates Better Booch's iconic vertical -90deg serif logo on the left of the can,
+     * botanical line-art illustration on the right, top italic tagline, and [Naturally Fermented] pill!
+     */
+    function renderAuthenticCanSVG(product, sizeClass = 'w-44 h-64', uid = 'c1') {
+      if (product.canStyle === 'glass') {
+        return `
+          <svg viewBox="0 0 160 220" class="${sizeClass} mx-auto select-none" aria-label="${product.name}">
+            <ellipse cx="80" cy="202" rx="46" ry="7" fill="#1E1E1C" opacity="0.12"/>
+            <path d="M36 46 C36 40, 124 40, 124 46 L114 186 C113 196, 47 196, 46 186 Z" fill="#FFFFFF" fill-opacity="0.82" stroke="#1E1E1C" stroke-width="2.4"/>
+            <ellipse cx="80" cy="46" rx="44" ry="7" fill="#F3EFE6" stroke="#1E1E1C" stroke-width="2"/>
+            <path d="M40 88 C55 94, 105 94, 120 88 L113.5 184 C112.5 193, 47.5 193, 46.5 184 Z" fill="#D98A3C" fill-opacity="0.72"/>
+            <circle cx="80" cy="136" r="17" fill="#F3EFE6" stroke="#1E1E1C" stroke-width="1.6"/>
+            <text x="80" y="139" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="9.5" font-weight="700" fill="#1E1E1C">K&amp;S</text>
+          </svg>
+        `;
+      }
+
+      const gradId = `canGrad_${product.id}_${uid}`;
+      const sheenId = `canSheen_${product.id}_${uid}`;
+
+      // Botanical Right-Side Line Art matching each can's flavor
+      let botanicalArt = '';
+      const st = product.artStroke;
+
+      if (product.motif === 'lily-citrus') {
+        botanicalArt = `
+          <!-- Cyanotype Ginger Lily & Sliced Yuzu (Matches Screenshot 194104.jpg!) -->
+          <path d="M122 192 Q126 135 112 90" stroke="${st}" stroke-width="1.8" fill="none"/>
+          <path d="M112 92 C96 76, 94 64, 104 58 C110 68, 114 78, 112 92 Z" fill="${st}" fill-opacity="0.82"/>
+          <path d="M112 92 C122 72, 132 66, 136 74 C128 84, 120 90, 112 92 Z" fill="${st}" fill-opacity="0.65"/>
+          <path d="M112 94 C94 96, 86 90, 90 82 C99 84, 106 88, 112 94 Z" fill="${st}" fill-opacity="0.75"/>
+          <path d="M118 140 C102 124, 96 112, 104 106 C113 114, 117 126, 118 140 Z" fill="${st}" fill-opacity="0.8"/>
+          <path d="M116 146 C96 144, 88 136, 93 129 C104 132, 111 139, 116 146 Z" fill="${st}" fill-opacity="0.65"/>
+          <path d="M104 176 A14 14 0 0 1 128 184 Z" fill="none" stroke="${st}" stroke-width="1.6"/>
+          <line x1="115" y1="180" x2="110" y2="171" stroke="${st}" stroke-width="1.1"/>
+          <line x1="116" y1="180" x2="122" y2="173" stroke="${st}" stroke-width="1.1"/>
+        `;
+      } else if (product.motif === 'moon-peach') {
+        botanicalArt = `
+          <circle cx="114" cy="84" r="15" fill="none" stroke="${st}" stroke-width="1.6"/>
+          <path d="M112 69 A15 15 0 0 0 112 99 A11 15 0 0 1 112 69 Z" fill="${st}"/>
+          <path d="M96 108 Q116 102 132 114 Q114 122 96 108 Z" fill="${st}" fill-opacity="0.75"/>
+          <path d="M104 122 Q122 120 134 132 Q116 136 104 122 Z" fill="none" stroke="${st}" stroke-width="1.4"/>
+        `;
+      } else if (product.motif === 'berry-citrus') {
+        botanicalArt = `
+          <path d="M114 70 C104 70, 100 84, 114 98 C128 84, 124 70, 114 70 Z" fill="${st}" fill-opacity="0.82"/>
+          <circle cx="111" cy="80" r="1" fill="#F4F0E6"/>
+          <circle cx="117" cy="82" r="1" fill="#F4F0E6"/>
+          <circle cx="114" cy="88" r="1" fill="#F4F0E6"/>
+          <circle cx="112" cy="112" r="14" fill="none" stroke="${st}" stroke-width="1.6"/>
+          <path d="M98 106 Q114 126 130 124" stroke="${st}" stroke-width="1.6" fill="none"/>
+        `;
+      } else if (product.motif === 'pear-leaf') {
+        botanicalArt = `
+          <path d="M114 68 C107 68, 105 79, 101 88 C97 98, 103 110, 114 110 C125 110, 131 98, 127 88 C123 79, 121 68, 114 68 Z" fill="none" stroke="${st}" stroke-width="1.7"/>
+          <path d="M114 68 Q120 59 127 63 Q121 70 114 68 Z" fill="${st}"/>
+          <path d="M100 122 Q116 114 130 126 Q114 134 100 122 Z" fill="${st}" fill-opacity="0.7"/>
+        `;
+      } else {
+        botanicalArt = `
+          <path d="M104 132 Q116 96 128 68" stroke="${st}" stroke-width="1.8" fill="none"/>
+          <circle cx="112" cy="96" r="5" fill="${st}"/>
+          <circle cx="122" cy="84" r="4.5" fill="${st}" fill-opacity="0.8"/>
+          <circle cx="118" cy="110" r="4.5" fill="none" stroke="${st}" stroke-width="1.5"/>
+          <path d="M98 106 Q108 98 113 105 Q104 112 98 106 Z" fill="${st}" fill-opacity="0.7"/>
+          <path d="M116 122 Q128 116 133 124 Q123 130 116 122 Z" fill="${st}" fill-opacity="0.7"/>
+        `;
+      }
+
+      const topSubtitle = product.isAlcoholic
+        ? 'Raw Kombucha &amp; Real Spirits'
+        : 'A Delicious Gut-Healthy Beverage';
+
+      const pillBg = product.canStyle === 'solid' ? '#F3EFE6' : '#F4F0E6';
+      const bottomTextColor = product.canStyle === 'solid' ? '#F3EFE6' : '#1E1E1C';
+
+      return `
+        <svg viewBox="0 0 164 248" class="${sizeClass} mx-auto select-none" aria-label="${product.name}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              ${product.canStyle === 'split' ? `
+                <stop offset="0%" stop-color="${product.canTop}" />
+                <stop offset="40%" stop-color="${product.canTop}" />
+                <stop offset="56%" stop-color="${product.canBottom}" />
+                <stop offset="100%" stop-color="${product.canBottom}" />
+              ` : `
+                <stop offset="0%" stop-color="${product.canTop}" />
+                <stop offset="100%" stop-color="${product.canBottom}" />
+              `}
+            </linearGradient>
+            <linearGradient id="${sheenId}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.14"/>
+              <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+              <stop offset="86%" stop-color="#000000" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Soft Contact Shadow -->
+          <ellipse cx="82" cy="238" rx="50" ry="6" fill="#1E1E1C" opacity="0.16"/>
+
+          <!-- Brushed Silver Aluminum Top Rim & Tapered Shoulder -->
+          <rect x="36" y="12" width="92" height="5.5" rx="2.7" fill="#D5D4CE" stroke="#8C8B85" stroke-width="0.8"/>
+          <path d="M38 17.5 L126 17.5 L136 33 L28 33 Z" fill="url(#${gradId})"/>
+          <path d="M38 17.5 L126 17.5 L136 33 L28 33 Z" fill="url(#${sheenId})"/>
+
+          <!-- Main 12oz Cylindrical Can Body -->
+          <rect x="28" y="32" width="108" height="194" rx="10" fill="url(#${gradId})"/>
+
+          <!-- Top Micro Italic Tagline -->
+          <text x="82" y="36" text-anchor="middle" fill="${product.canText}" opacity="0.88" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="6.3">
+            ${topSubtitle}
+          </text>
+
+          <!-- ICONIC VERTICAL ROTATED (-90deg) SERIF BRAND WORDMARK ON LEFT -->
+          <g transform="translate(53, 148) rotate(-90)">
+            <text x="0" y="0" fill="${product.canText}" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="21" letter-spacing="-0.6">
+              KOMbucha
+            </text>
+            <text x="2" y="18" fill="${product.canText}" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="18.5" letter-spacing="-0.4">
+              &amp;Spirits
+            </text>
+          </g>
+
+          <!-- Right-Side Botanical Line-Art Illustration -->
+          ${botanicalArt}
+
+          <!-- Bottom-Left Flavor Title + Category + [Naturally Fermented] Pill -->
+          <text x="37" y="174" fill="${bottomTextColor}" font-family="Inter, sans-serif" font-weight="700" font-size="11.2" letter-spacing="-0.3">
+            ${product.name.slice(0, 17)}
+          </text>
+          <text x="37" y="186" fill="${bottomTextColor}" font-family="Inter, sans-serif" font-weight="700" font-size="10.2" letter-spacing="-0.2">
+            ${product.lineLabel}
+          </text>
+
+          <rect x="37" y="193" width="68" height="12.5" rx="3" fill="${pillBg}" stroke="#1E1E1C" stroke-width="0.6"/>
+          <text x="71" y="201.5" text-anchor="middle" fill="#1E1E1C" font-family="Inter, sans-serif" font-weight="700" font-size="6.2">
+            Naturally Fermented
+          </text>
+
+          <text x="37" y="214" fill="${bottomTextColor}" opacity="0.9" font-family="Inter, sans-serif" font-weight="600" font-size="5.3" letter-spacing="0.3">
+            RAW &amp; UNPASTEURIZED
+          </text>
+          <text x="37" y="221" fill="${bottomTextColor}" opacity="0.85" font-family="Inter, sans-serif" font-weight="600" font-size="5.2" letter-spacing="0.3">
+            12 FL OZ / 355 ML
+          </text>
+
+          <!-- Tiny Circular USDA Organic Stamp Bottom Right -->
+          <circle cx="122" cy="213" r="6.5" fill="#F4F0E6" stroke="#1E1E1C" stroke-width="0.7"/>
+          <text x="122" y="212" text-anchor="middle" fill="#1E1E1C" font-size="3.5" font-weight="800">USDA</text>
+          <text x="122" y="216" text-anchor="middle" fill="#275D4C" font-size="3.1" font-weight="800">ORG</text>
+
+          <!-- Cylindrical Specular Lighting Overlay -->
+          <rect x="28" y="32" width="108" height="194" rx="10" fill="url(#${sheenId})" pointer-events="none"/>
+
+          <!-- Silver Aluminum Base Rim -->
+          <path d="M31 225 L133 225 L125 234 L39 234 Z" fill="#CFCENCE" stroke="#9D9C96" stroke-width="0.8"/>
+          <rect x="38" y="232" width="88" height="3.5" rx="1.7" fill="#BDBCB6"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * EDITORIAL GINGHAM PICNIC HERO ILLUSTRATION (MATCHES SCREENSHOT 194104.jpg TOP CARD!)
+     * Sage-and-cream woven gingham cloth, wooden board, citrus halves, blueberries, pears,
+     * crimson peonies, and KOMbucha&Spirits cans resting in warm afternoon light.
+     */
+    function renderPicnicLifestyleSVG() {
+      return `
+        <svg viewBox="0 0 680 490" class="w-full h-auto block select-none" role="img" aria-label="KOMbucha and Spirits picnic spread on green gingham tablecloth">
+          <defs>
+            <!-- Woven Sage & Cream Gingham Pattern -->
+            <pattern id="ginghamPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+              <rect width="36" height="36" fill="#F4F1E6"/>
+              <rect width="18" height="36" fill="#8EAD7C" fill-opacity="0.38"/>
+              <rect width="36" height="18" fill="#8EAD7C" fill-opacity="0.38"/>
+              <rect width="18" height="18" fill="#6E905D" fill-opacity="0.35"/>
+            </pattern>
+            <!-- Two-Tone Maple & Cherry Wood Cutting Board Gradient -->
+            <linearGradient id="woodBoard" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DDA77B"/>
+              <stop offset="56%" stop-color="#C9885B"/>
+              <stop offset="57%" stop-color="#E8C39E"/>
+              <stop offset="100%" stop-color="#DFB48C"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Gingham Tablecloth Base -->
+          <rect width="680" height="490" fill="url(#ginghamPattern)"/>
+
+          <!-- Soft Dappled Morning Sunlight Shadow -->
+          <path d="M0 0 L290 0 L150 490 L0 490 Z" fill="#1E1E1C" opacity="0.06"/>
+
+          <!-- Top-Left Lush Crimson Peony Blossoms -->
+          <g>
+            <circle cx="54" cy="36" r="42" fill="#8B1538"/>
+            <circle cx="48" cy="32" r="30" fill="#B51F4B"/>
+            <circle cx="62" cy="40" r="22" fill="#D63B68"/>
+            <circle cx="128" cy="24" r="36" fill="#9E1B42"/>
+            <circle cx="124" cy="22" r="24" fill="#C92D5B"/>
+            <path d="M22 72 Q46 92 78 76 Q52 62 22 72 Z" fill="#3F6234"/>
+          </g>
+
+          <!-- Top-Right Fruit Bowl with Oranges & Bronze Bosc Pears -->
+          <g>
+            <!-- Two Ripe Bosc Pears -->
+            <ellipse cx="378" cy="46" rx="34" ry="44" transform="rotate(18 378 46)" fill="#9E6B3B"/>
+            <ellipse cx="452" cy="48" rx="34" ry="38" fill="#8D5B30"/>
+            <!-- Ceramic Cream Fruit Bowl -->
+            <ellipse cx="566" cy="96" rx="88" ry="52" fill="#E8E3D5" stroke="#1E1E1C" stroke-width="1.5"/>
+            <ellipse cx="566" cy="78" rx="82" ry="38" fill="#D8D2C3"/>
+            <circle cx="524" cy="66" r="32" fill="#E66C1F"/>
+            <circle cx="572" cy="44" r="34" fill="#DF5B14"/>
+            <circle cx="614" cy="72" r="30" fill="#F07B26"/>
+            <circle cx="568" cy="86" r="28" fill="#EA6B19"/>
+          </g>
+
+          <!-- Stoneware Bowl of Plump Blueberries (Middle-Left) -->
+          <g>
+            <ellipse cx="186" cy="212" rx="66" ry="50" fill="#3F4D43" stroke="#1E1E1C" stroke-width="1.6"/>
+            <ellipse cx="186" cy="204" rx="60" ry="42" fill="#2A332D"/>
+            <circle cx="158" cy="196" r="9.5" fill="#3B4F73"/><circle cx="176" cy="186" r="10" fill="#4B628B"/>
+            <circle cx="198" cy="188" r="9.5" fill="#324466"/><circle cx="216" cy="198" r="10" fill="#496089"/>
+            <circle cx="168" cy="210" r="10" fill="#4E6791"/><circle cx="188" cy="206" r="10.5" fill="#394C70"/>
+            <circle cx="206" cy="214" r="9.5" fill="#526B96"/><circle cx="182" cy="222" r="9.5" fill="#41577D"/>
+          </g>
+
+          <!-- Large Round Wooden Cutting Board (Center-Right) -->
+          <g>
+            <ellipse cx="476" cy="306" rx="172" ry="110" fill="#8A5432" opacity="0.35"/>
+            <ellipse cx="474" cy="294" rx="170" ry="106" fill="url(#woodBoard)" stroke="#7A492A" stroke-width="2"/>
+
+            <!-- Upright Can 1 on Board: Ginger Oak (Botanical Green) -->
+            <g transform="translate(324, 92) scale(0.74)">
+              ${renderAuthenticCanSVG(PRODUCTS[6], 'w-40 h-60', 'pic1').replace(/<svg[^>]*>|<\/svg>/g, '')}
+            </g>
+
+            <!-- Sliced Ruby Grapefruit Half -->
+            <ellipse cx="472" cy="226" rx="44" ry="34" fill="#F6E2C8" stroke="#E59866" stroke-width="4"/>
+            <ellipse cx="472" cy="226" rx="37" ry="27" fill="#E35D52"/>
+            <line x1="436" y1="226" x2="508" y2="226" stroke="#F6E2C8" stroke-width="2"/>
+            <line x1="472" y1="199" x2="472" y2="253" stroke="#F6E2C8" stroke-width="2"/>
+
+            <!-- Upright Can 2 on Board: Bourbon Golden Pear (Warm Mustard Gold) -->
+            <g transform="translate(494, 128) scale(0.78)">
+              ${renderAuthenticCanSVG(PRODUCTS[5], 'w-40 h-60', 'pic2').replace(/<svg[^>]*>|<\/svg>/g, '')}
+            </g>
+
+            <!-- Bright Halved Navel Orange Front-Center on Board -->
+            <circle cx="458" cy="284" r="42" fill="#F47920"/>
+            <circle cx="458" cy="284" r="37" fill="#FFF3D6"/>
+            <circle cx="458" cy="284" r="33" fill="#FF9E1B"/>
+            <line x1="458" y1="251" x2="458" y2="317" stroke="#FFF3D6" stroke-width="2"/>
+            <line x1="425" y1="284" x2="491" y2="284" stroke="#FFF3D6" stroke-width="2"/>
+            <line x1="435" y1="261" x2="481" y2="307" stroke="#FFF3D6" stroke-width="1.8"/>
+            <line x1="481" y1="261" x2="435" y2="307" stroke="#FFF3D6" stroke-width="1.8"/>
+
+            <!-- Scattered Blueberries & Walnuts on Board -->
+            <circle cx="364" cy="286" r="8" fill="#3B4F73"/>
+            <circle cx="380" cy="294" r="8.5" fill="#4E6791"/>
+            <circle cx="370" cy="272" r="7.5" fill="#2E3F5E"/>
+            <ellipse cx="344" cy="284" rx="12" ry="8" fill="#A66E44"/>
+            <ellipse cx="398" cy="280" rx="11" ry="7" fill="#B57B4E"/>
+          </g>
+
+          <!-- Tilted Can Bottom-Left on Gingham: Juniper Gin Pomelo (Sky Blue) -->
+          <g transform="translate(16, 294) rotate(-32) scale(0.72)">
+            ${renderAuthenticCanSVG(PRODUCTS[3], 'w-40 h-60', 'pic3').replace(/<svg[^>]*>|<\/svg>/g, '')}
+          </g>
+
+          <!-- Tilted Can Bottom-Center on Gingham: Mezcal Hibiscus (Coral Peach) -->
+          <g transform="translate(242, 304) rotate(36) scale(0.72)">
+            ${renderAuthenticCanSVG(PRODUCTS[4], 'w-40 h-60', 'pic4').replace(/<svg[^>]*>|<\/svg>/g, '')}
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * 7 CIRCULAR DIETARY STAMP ICONS (EXACT MATCH TO SCREENSHOT 194108.jpg!)
+     */
+    function renderDietaryIconsRow(isAlcoholic) {
+      const badges = [
+        { label: 'VEGAN', inner: '<text x="20" y="25" text-anchor="middle" font-size="15" font-weight="800">V</text>' },
+        { label: 'PRE, PRO &amp; POSTBIOTICS', inner: '<path d="M13 15 Q20 11 25 16 Q28 20 20 22 Q12 24 16 28 Q21 31 27 27" fill="none" stroke="#1E1E1C" stroke-width="1.8" stroke-linecap="round"/>' },
+        { label: 'ORGANIC', inner: '<text x="20" y="23" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9.5" font-weight="700">Organic</text>' },
+        { label: 'KOSHER', inner: '<text x="20" y="25" text-anchor="middle" font-size="14" font-weight="800">U</text>' },
+        { label: 'NON-GMO', inner: '<text x="20" y="23" text-anchor="middle" font-size="8.5" font-weight="800">GMO</text><line x1="10" y1="29" x2="30" y2="11" stroke="#1E1E1C" stroke-width="1.6"/>' },
+        {
+          label: isAlcoholic ? 'REAL SPIRITS' : 'NON-ALC',
+          inner: isAlcoholic
+            ? '<text x="20" y="23" text-anchor="middle" font-size="9.5" font-weight="800">6%</text>'
+            : '<text x="20" y="23" text-anchor="middle" font-size="9" font-weight="800">NA</text><line x1="10" y1="29" x2="30" y2="11" stroke="#1E1E1C" stroke-width="1.4"/>'
+        },
+        { label: 'GLUTEN FREE', inner: '<text x="20" y="24" text-anchor="middle" font-size="12" font-weight="800">GF</text><line x1="10" y1="29" x2="30" y2="11" stroke="#1E1E1C" stroke-width="1.5"/>' }
+      ];
+
+      return `
+        <div class="grid grid-cols-7 gap-1.5 sm:gap-3 pt-4 pb-2 max-w-lg">
+          ${badges.map((b) => `
+            <div class="flex flex-col items-center text-center">
+              <svg viewBox="0 0 40 40" class="w-9 h-9 sm:w-11 sm:h-11" fill="#1E1E1C">
+                <circle cx="20" cy="20" r="18" fill="none" stroke="#1E1E1C" stroke-width="1.5"/>
+                ${b.inner}
+              </svg>
+              <span class="text-[7px] sm:text-[8px] font-bold uppercase tracking-tight leading-tight mt-1 text-ink/85">${b.label}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * SPA ROUTER
+     */
+    function navigateTo(route, params = {}) {
+      state.route = route;
+      if (params.category) state.shopCategory = params.category;
+      if (params.productId) {
+        state.selectedProductId = params.productId;
+        state.pdpQty = 1;
+        state.pdpMode = 'once';
+      }
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderApp() {
+      const vp = document.getElementById('app-viewport');
+      if (!vp) return;
+
+      if (state.route === 'home') vp.innerHTML = renderHomePage();
+      else if (state.route === 'shop') vp.innerHTML = renderShopPage();
+      else if (state.route === 'pdp') vp.innerHTML = renderPDPPage();
+      else if (state.route === 'journal') vp.innerHTML = renderJournalPage();
+      else if (state.route === 'our-kombucha') vp.innerHTML = renderOurKombuchaPage();
+      else if (state.route === 'who-we-are') vp.innerHTML = renderWhoWeArePage();
+      else if (state.route === 'faq') vp.innerHTML = renderFAQPage();
+      else if (state.route === 'find-us') vp.innerHTML = renderFindUsPage();
+      else vp.innerHTML = renderPartnerPage(state.route);
+
+      updateFloatingCartCount();
+    }
+
+    /**
+     * =======================================================================
+     * HOMEPAGE — EXACT SHAPE, FLOW & VISUAL RHYTHM OF ALL 4 SCREENSHOTS
+     * =======================================================================
+     */
+    function renderHomePage() {
+      const carouselProducts = [PRODUCTS[0], PRODUCTS[3], PRODUCTS[4], PRODUCTS[5], PRODUCTS[1]];
+      const activeSlide = carouselProducts[state.carouselIndex % carouselProducts.length];
+      const featuredPack = PRODUCTS.find((p) => p.id === state.featuredShowcaseId) || PRODUCTS[1];
+      const activeQuote = PRESS_QUOTES[state.quoteIndex % PRESS_QUOTES.length];
+      const arcFlavors = [
+        { name: 'Yuzu Ginger Kombucha', note: '0.0% · Crisp Japanese Yuzu & Peruvian Ginger' },
+        { name: 'Juniper Gin & Ruby Pomelo', note: '6.0% ABV · Vapor-Distilled Botanical Gin + Oolong Booch' },
+        { name: 'Mezcal Hibiscus Lime', note: '6.5% ABV · Roasted Espadín Agave + Tart Hibiscus' },
+        { name: 'Bourbon Golden Pear', note: '7.0% ABV · Charred Kentucky Oak + Bartlett Pear' }
+      ];
+      const currentArc = arcFlavors[state.arcFlavorIndex % arcFlavors.length];
+      const buyUnitPrice = getUnitPrice(featuredPack, state.homeSubMode);
+
+      return `
+        <!-- 1. TOP FRAMED CARDS: GINGHAM PICNIC + GIANT SPLIT-COLOR CAN CAROUSEL (194104.jpg) -->
+        <section class="max-w-xl mx-auto px-2.5 sm:px-4 pt-2.5 space-y-2.5">
+
+          <!-- Card A: Gingham Picnic Flat-Lay Card with 1px Black Border -->
+          <div class="rounded-[22px] border border-ink overflow-hidden bg-cream shadow-xs">
+            ${renderPicnicLifestyleSVG()}
+          </div>
+
+          <!-- Card B: Split-Color Giant Can Carousel Card (Yuzu Ginger / &Spirits) -->
+          <div
+            id="flavor-carousel-card"
+            ontouchstart="handleCarouselTouchStart(event)"
+            ontouchend="handleCarouselTouchEnd(event)"
+            class="relative rounded-[22px] border border-ink overflow-hidden bg-cream select-none"
+          >
+            <!-- Top Solid Color Block (~56% height) -->
+            <div class="h-64 sm:h-72 pt-6 px-6 text-center transition-colors duration-300" style="background-color: ${activeSlide.heroBg}">
+              <button
+                onclick="navigateTo('pdp', { productId: '${activeSlide.id}' })"
+                class="text-cream text-xl sm:text-2xl font-medium tracking-tight hover:underline"
+              >
+                ${activeSlide.name}
+              </button>
+              <p class="text-cream/80 text-[11px] font-mono mt-0.5">${activeSlide.lineLabel} · ${activeSlide.abv}</p>
+            </div>
+
+            <!-- Bottom Cream Block (~44% height) with Left & Right Chevrons at Horizon -->
+            <div class="h-48 sm:h-52 bg-cream relative">
+              <!-- Left Chevron -->
+              <button
+                onclick="stepCarousel(-1)"
+                aria-label="Previous flavor"
+                class="absolute left-3 top-3 z-20 p-2 text-ink hover:scale-110 transition"
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <!-- Right Chevron -->
+              <button
+                onclick="stepCarousel(1)"
+                aria-label="Next flavor"
+                class="absolute right-3 top-3 z-20 p-2 text-ink hover:scale-110 transition"
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Giant Rising Can Bridging the Horizon & Cropping Cleanly at Bottom Edge -->
+            <div
+              onclick="navigateTo('pdp', { productId: '${activeSlide.id}' })"
+              class="absolute inset-x-0 -bottom-8 flex justify-center cursor-pointer group"
+            >
+              <div class="transition-transform duration-300 group-hover:-translate-y-1.5">
+                ${renderAuthenticCanSVG(activeSlide, 'w-56 h-80 sm:w-64 sm:h-96', 'heroSlide')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SCROLLING MARQUEE WITH CIRCULAR CULTURE EMBLEM (194106.jpg) -->
+        <section class="mt-4 border-y border-ink bg-cream py-3.5 overflow-hidden">
+          <div class="flex w-max animate-marquee items-center">
+            ${[1, 2, 3, 4].map(() => `
+              <div class="flex items-center gap-5 px-3">
+                <span class="text-lg sm:text-xl font-bold tracking-tight text-ink whitespace-nowrap">for you and yours</span>
+                <!-- Hand-Drawn Circular Dual-Moon Culture Seal -->
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" stroke="#1E1E1C" stroke-width="1.4">
+                  <circle cx="18" cy="18" r="15.5"/>
+                  <path d="M18 2.5 C13 11, 23 25, 18 33.5"/>
+                  <path d="M11 8 L25 28 M25 8 L11 28" stroke-width="0.9" opacity="0.5"/>
+                  <ellipse cx="11.5" cy="16" rx="2.5" ry="1.5"/>
+                  <ellipse cx="24.5" cy="19" rx="2.5" ry="1.5"/>
+                  <circle cx="11.5" cy="16" r="0.7" fill="#1E1E1C"/>
+                  <circle cx="24.5" cy="19" r="0.7" fill="#1E1E1C"/>
+                </svg>
+                <span class="text-lg sm:text-xl font-bold tracking-tight text-ink whitespace-nowrap">A culture of imagination</span>
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" stroke="#1E1E1C" stroke-width="1.4">
+                  <circle cx="18" cy="18" r="15.5"/>
+                  <path d="M18 2.5 C13 11, 23 25, 18 33.5"/>
+                  <ellipse cx="11.5" cy="16" rx="2.5" ry="1.5"/>
+                  <ellipse cx="24.5" cy="19" rx="2.5" ry="1.5"/>
+                </svg>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 3. WAVY POP-ART BANNER: "Better Taste. Better for You" (194106.jpg) -->
+        <section class="relative overflow-hidden border-b border-ink py-10 px-4">
+          <!-- Multi-Color Wavy Outlined Background SVG -->
+          <svg viewBox="0 0 600 260" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+            <rect width="600" height="260" fill="#B7D6AC"/>
+            <path d="M0 0 L210 0 Q100 42 0 72 Z" fill="#F5A631" stroke="#1E1E1C" stroke-width="2"/>
+            <path d="M0 155 Q190 215 390 160 Q510 125 600 135 L600 260 L0 260 Z" fill="#D84D5B" stroke="#1E1E1C" stroke-width="2"/>
+            <path d="M430 260 Q515 210 600 228 L600 260 Z" fill="#CBEAF9" stroke="#1E1E1C" stroke-width="2"/>
+          </svg>
+
+          <!-- Centered Cream Floating Box -->
+          <div class="relative z-10 max-w-md mx-auto bg-cream border border-ink rounded-[18px] px-6 py-7 text-center shadow-xs">
+            <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight text-ink">
+              Better Taste. Better for You
+            </h2>
+            <button
+              onclick="navigateTo('shop', { category: 'all' })"
+              class="mt-4 bg-skybtn hover:brightness-95 text-ink border border-ink rounded-[10px] px-12 py-3 text-base font-bold transition"
+            >
+              Shop Now
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. PERIWINKLE GIANT CAPSULE 4-CAN SHOWCASE (194106.jpg & 194108.jpg) -->
+        <section class="bg-periwinkle border-b border-ink py-10 px-4">
+          <div class="max-w-lg mx-auto">
+            <!-- Quick Pack Toggle Pills (Switch Kombucha Pack vs &Spirits Pack vs Sold-Out Reserve) -->
+            <div class="flex flex-wrap justify-center gap-1.5 mb-5">
+              ${[
+                { id: 'best-sellers-variety', label: 'Kombucha 12-Pack ($48)' },
+                { id: 'golden-hour-spirits-pack', label: '&Spirits 6% Pack ($56)' },
+                { id: 'cellar-reserve-drop', label: 'Reserve Drop (Sold Out)' }
+              ].map((tab) => `
+                <button
+                  onclick="selectShowcasePack('${tab.id}')"
+                  class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-ink transition ${
+                    featuredPack.id === tab.id ? 'bg-cream text-ink shadow-xs' : 'bg-periwinkle text-cream hover:bg-white/20'
+                  }"
+                >
+                  ${tab.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Giant Cream Rounded-Capsule Frame -->
+            <div class="bg-cream border border-ink rounded-[76px] sm:rounded-[96px] px-5 pt-7 pb-14 relative overflow-hidden">
+              <!-- Top Outlined Status Pill ("best seller" / "6% abv · 21+" / "sold out") -->
+              <div class="flex justify-center mb-8">
+                <span class="border border-ink rounded-[10px] px-12 py-2.5 text-sm font-bold tracking-tight bg-cream">
+                  ${featuredPack.statusBadge}
+                </span>
+              </div>
+
+              <!-- Soft Pastel Radial Aura Behind the 4-Can Cluster -->
+              <div class="relative py-6 flex items-center justify-center">
+                <div class="absolute w-64 h-64 rounded-full bg-amber-300/45 blur-2xl -top-2 right-6 pointer-events-none"></div>
+                <div class="absolute w-56 h-56 rounded-full bg-indigo-300/40 blur-2xl top-6 left-6 pointer-events-none"></div>
+                <div class="absolute w-52 h-40 rounded-full bg-emerald-300/35 blur-2xl bottom-0 inset-x-16 pointer-events-none"></div>
+
+                <!-- Staggered 4-Can Group (2 Back, 2 Front — Exact Composition of 194106.jpg!) -->
+                <div class="relative w-full max-w-[330px] h-[250px] sm:h-[270px] mx-auto">
+                  <!-- Back-Left Can (Mustard Gold) -->
+                  <div class="absolute left-1 top-2 w-28 sm:w-32 z-10">
+                    ${renderAuthenticCanSVG(PRODUCTS[5], 'w-full h-auto', 'cl1')}
+                  </div>
+                  <!-- Back-Right Can (Botanical Green) -->
+                  <div class="absolute right-1 top-0 w-28 sm:w-32 z-10">
+                    ${renderAuthenticCanSVG(PRODUCTS[6], 'w-full h-auto', 'cl2')}
+                  </div>
+                  <!-- Front-Left Can (Periwinkle) -->
+                  <div class="absolute left-11 top-9 w-28 sm:w-32 z-20">
+                    ${renderAuthenticCanSVG(PRODUCTS[1], 'w-full h-auto', 'cl3')}
+                  </div>
+                  <!-- Front-Right Can (Coral Peach) -->
+                  <div class="absolute right-11 top-9 w-28 sm:w-32 z-20">
+                    ${renderAuthenticCanSVG(PRODUCTS[4], 'w-full h-auto', 'cl4')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. EMBEDDED PRODUCT COPY, SPLIT BUY BAR & 7 DIETARY STAMPS (194108.jpg & 194112.jpg) -->
+        <section class="max-w-lg mx-auto px-4 pt-7 pb-8 space-y-4">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-ink">${featuredPack.name}</h2>
+            <p class="font-mono text-xs tracking-widest text-ink/80 mt-1">${featuredPack.packSpec}</p>
+          </div>
+
+          <!-- Editorial Serif Flavor Equation -->
+          <p class="font-serif text-lg sm:text-xl leading-snug text-ink">
+            ${featuredPack.serifBreakdown}
+          </p>
+
+          <!-- SIGNATURE SPLIT BUY BAR ([ -  1  + ] + [ Add to Cart    $48 ]) OR SOLD-OUT NOTIFY BAR -->
+          ${!featuredPack.soldOut ? `
+            <div class="space-y-2.5 pt-1">
+              <!-- Optional Subscribe & Save 15% Pill Toggle -->
+              <div class="inline-flex items-center gap-1.5 bg-white border border-ink/30 rounded-full p-1 text-xs font-bold">
+                <button
+                  onclick="setHomeSubMode('once')"
+                  class="px-3 py-1 rounded-full transition ${state.homeSubMode === 'once' ? 'bg-charcoal text-cream' : 'text-ink/70'}"
+                >
+                  One-time ${fmtPrice(featuredPack.price)}
+                </button>
+                <button
+                  onclick="setHomeSubMode('sub')"
+                  class="px-3 py-1 rounded-full transition ${state.homeSubMode === 'sub' ? 'bg-caramel text-ink' : 'text-ink/70'}"
+                >
+                  Subscribe &amp; Save 15% (${fmtPrice(featuredPack.price * 0.85)})
+                </button>
+              </div>
+
+              <!-- Exact Screenshot 194112.jpg Buy Row -->
+              <div class="flex items-center gap-2.5">
+                <!-- White Quantity Stepper Box -->
+                <div class="bg-white rounded-[12px] h-13 px-3.5 py-3 flex items-center justify-between w-32 shrink-0 shadow-2xs">
+                  <button onclick="adjustHomeQty(-1)" aria-label="Decrease quantity" class="text-xl leading-none font-normal px-1 hover:opacity-60">−</button>
+                  <span class="text-sm font-semibold">${state.homeBuyQty}</span>
+                  <button onclick="adjustHomeQty(1)" aria-label="Increase quantity" class="text-xl leading-none font-normal px-1 hover:opacity-60">+</button>
+                </div>
+
+                <!-- Dark Charcoal Add to Cart Bar with Price Right-Aligned -->
+                <button
+                  onclick="addToCart('${featuredPack.id}', '${state.homeSubMode}', 'Every 2 Weeks', ${state.homeBuyQty})"
+                  class="flex-1 bg-charcoal hover:bg-ink text-cream rounded-[12px] px-5 py-3.5 flex items-center justify-between text-sm font-bold transition shadow-xs"
+                >
+                  <span>Add to Cart</span>
+                  <span>${fmtPrice(buyUnitPrice * state.homeBuyQty)}</span>
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- Exact Sold-Out Email Notification Bar from Screenshot 194108.jpg -->
+            <form onsubmit="handleWaitlistSubmit(event)" class="pt-2 space-y-2.5">
+              <p class="text-xs font-bold text-ink">
+                Enter your email to get notified when this product becomes available again.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input
+                  type="email"
+                  required
+                  placeholder="Email"
+                  class="bg-cream border border-ink rounded-full px-4 py-3 text-xs placeholder-ink/50 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  class="bg-white hover:bg-skybtn border border-ink rounded-full px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
+                >
+                  GET NOTIFIED
+                </button>
+              </div>
+            </form>
+          `}
+
+          <!-- Editorial Body Copy -->
+          <p class="text-sm leading-relaxed text-ink/90 pt-1">
+            ${featuredPack.description}
+          </p>
+
+          <p class="text-sm leading-relaxed text-ink/90">
+            Each case includes 12 infinitely recyclable 12-ounce cans in the below variety:
+          </p>
+
+          <div class="text-xs font-semibold space-y-0.5 text-ink">
+            ${featuredPack.caseList.map((line) => `<p>${line}</p>`).join('')}
+          </div>
+
+          <p class="text-sm leading-relaxed text-ink/90">
+            We ship it to you in an eco-friendly recyclable cold package. Please keep refrigerated – booch is a drink best served cold.
+          </p>
+
+          <!-- 7 Circular Dietary Line-Art Stamps -->
+          ${renderDietaryIconsRow(featuredPack.isAlcoholic)}
+
+          <!-- Minimalist Expandable Accordions (INGREDIENTS + / BENEFITS +) -->
+          <div class="divide-y divide-ink/20 border-y border-ink/20 text-xs font-bold tracking-wider">
+            <details class="py-3.5 group">
+              <summary class="list-none flex items-center justify-between cursor-pointer uppercase">
+                <span>INGREDIENTS</span>
+                <span class="text-lg font-normal leading-none">+</span>
+              </summary>
+              <p class="font-normal normal-case text-ink/80 leading-relaxed pt-2.5">
+                ${featuredPack.ingredients} · ${featuredPack.calories} Calories · ${featuredPack.sugar} Organic Sugar per 12oz can.
+              </p>
+            </details>
+
+            <details class="py-3.5 group">
+              <summary class="list-none flex items-center justify-between cursor-pointer uppercase">
+                <span>BENEFITS &amp; SPECS</span>
+                <span class="text-lg font-normal leading-none">+</span>
+              </summary>
+              <p class="font-normal normal-case text-ink/80 leading-relaxed pt-2.5">
+                ${featuredPack.cultures} native pre, pro &amp; postbiotics from unpasteurized tea fermentation. ${
+                  featuredPack.isAlcoholic
+                    ? 'Infused with real small-batch botanical spirits (zero malt liquor, zero artificial sweeteners). 21+ ID required.'
+                    : 'Non-alcoholic (<0.5% ABV) all-day gut support.'
+                }
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <!-- 6. "TAKE THE CHALLENGE" WAVY PINK / SKY / ORANGE POP-ART BANNER (194112.jpg) -->
+        <section class="relative overflow-hidden border-y border-ink py-10 px-4">
+          <svg viewBox="0 0 600 320" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+            <!-- Pastel Sky Top -->
+            <rect width="600" height="320" fill="#CBEBF9"/>
+            <!-- Bubblegum Pink Wavy Band -->
+            <path d="M0 78 Q90 95 160 56 Q230 22 310 35 Q390 6 470 18 Q540 28 600 10 L600 205 L0 205 Z" fill="#F48FB8" stroke="#1E1E1C" stroke-width="1.8"/>
+            <!-- Rich Amber-Orange Lower Waves -->
+            <path d="M0 198 Q180 230 370 180 Q500 148 600 156 L600 320 L0 320 Z" fill="#E38217" stroke="#1E1E1C" stroke-width="1.8"/>
+            <path d="M90 320 Q240 265 400 250 Q520 238 600 195 L600 320 Z" fill="#F7A833" stroke="#1E1E1C" stroke-width="1.8"/>
+          </svg>
+
+          <div class="relative z-10 max-w-md mx-auto bg-cream border border-ink rounded-[18px] px-6 py-8 text-center shadow-xs">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+              Take the Challenge
+            </h2>
+            <p class="text-xs sm:text-sm font-medium text-ink/85 mt-3 leading-relaxed max-w-xs mx-auto">
+              Over 93% of people polled choose KOMbucha&amp;Spirits over other craft booch &amp; canned spirit brands.
+            </p>
+            <button
+              onclick="openTasteChallengeModal()"
+              class="mt-5 bg-skybtn hover:brightness-95 text-ink border border-ink rounded-[10px] px-7 py-3 text-base font-bold transition"
+            >
+              Take the Challenge
+            </button>
+          </div>
+        </section>
+
+        <!-- 7. SKY-BLUE SCULPTURAL CURVED RIM ARC SHOWCASE (194112.jpg MIDDLE) -->
+        <section
+          onclick="cycleArcFlavor()"
+          class="bg-skybg border-b border-ink py-12 px-4 text-center cursor-pointer select-none"
+          title="Tap to cycle cellar tasting notes"
+        >
+          <div class="max-w-md mx-auto">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink/60">Tap the rim to spin cellar notes</p>
+            <h3 class="font-serif text-xl font-bold mt-1">${currentArc.name}</h3>
+            <p class="text-xs text-ink/75 mt-0.5">${currentArc.note}</p>
+
+            <!-- Exact Sweeping Silver & Amber Kombucha Meniscus Arc SVG from 194112.jpg -->
+            <svg viewBox="0 0 420 175" class="w-full max-w-sm mx-auto mt-4">
+              <!-- Outer Brushed Silver Rim Arc -->
+              <path
+                d="M 14 24 A 200 142 0 0 0 406 24"
+                fill="none"
+                stroke="#B6C6D1"
+                stroke-width="5.5"
+                stroke-linecap="round"
+              />
+              <!-- Golden-Amber Kombucha Reflection Segment Along Lower Right Curve -->
+              <path
+                d="M 244 162 A 200 142 0 0 0 356 106"
+                fill="none"
+                stroke="#6E4715"
+                stroke-width="5.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 14 24 A 200 142 0 0 0 406 24"
+                fill="none"
+                stroke="#1E1E1C"
+                stroke-width="0.7"
+                opacity="0.45"
+              />
+            </svg>
+          </div>
+        </section>
+
+        <!-- 8. SAGE-MINT PRESS QUOTE CARD ("Irresistible" - Bon Appetit, 194112.jpg BOTTOM) -->
+        <section class="max-w-xl mx-auto px-2.5 sm:px-4 pt-6">
+          <div
+            onclick="cyclePressQuote()"
+            class="bg-mintcard border border-ink rounded-[22px] py-20 px-6 text-center cursor-pointer transition hover:brightness-98 select-none"
+            title="Tap for next press review"
+          >
+            <p class="text-xl sm:text-2xl font-semibold tracking-tight text-ink max-w-md mx-auto">
+              ${activeQuote.quote}
+            </p>
+            <p class="text-sm sm:text-base font-extrabold text-ink mt-3">
+              ${activeQuote.outlet}
+            </p>
+            <div class="flex justify-center gap-1.5 mt-5">
+              ${PRESS_QUOTES.map((_, idx) => `
+                <span class="w-2 h-2 rounded-full border border-ink ${idx === state.quoteIndex % PRESS_QUOTES.length ? 'bg-ink' : 'bg-cream'}"></span>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * =======================================================================
+     * COLLECTION SHOP PAGE (/collections/...)
+     * Inherits Better Booch's 1px black borders, capsule stages & split buy buttons
+     * =======================================================================
+     */
+    function renderShopPage() {
+      const filtered = PRODUCTS.filter((p) => state.shopCategory === 'all' || p.category === state.shopCategory);
+
+      return `
+        <section class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-6 space-y-6">
+          <!-- Wavy Header Banner -->
+          <div class="bg-skybg border border-ink rounded-[22px] p-6 sm:p-8 text-center">
+            <p class="font-mono text-[11px] uppercase tracking-widest">Eco-Friendly Cold-Pack Delivery</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Shop KOMbucha&amp;Spirits</h1>
+
+            <!-- Level-2 In-Page Collection Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mt-5">
+              ${[
+                { k: 'all', l: 'All (' + PRODUCTS.length + ')' },
+                { k: 'kombucha', l: 'Kombucha 0.0%' },
+                { k: 'spirits', l: '&Spirits (6% ABV)' },
+                { k: 'merch', l: 'Barware & Merch' }
+              ].map((t) => `
+                <button
+                  onclick="setShopCat('${t.k}')"
+                  class="px-4 py-2 rounded-[10px] border border-ink text-xs font-bold transition ${
+                    state.shopCategory === t.k ? 'bg-charcoal text-cream' : 'bg-cream hover:bg-skybtn text-ink'
+                  }"
+                >
+                  ${t.l}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map((p) => `
+              <div class="bg-cream border border-ink rounded-[22px] overflow-hidden flex flex-col justify-between">
+                <div>
+                  <!-- Split Color + Capsule Stage -->
+                  <div
+                    onclick="navigateTo('pdp', { productId: '${p.id}' })"
+                    class="p-5 cursor-pointer relative group"
+                    style="background-color: ${p.heroBg}"
+                  >
+                    <div class="bg-cream border border-ink rounded-[44px] py-5 px-3 flex flex-col items-center">
+                      <span class="border border-ink rounded-[8px] px-4 py-1 text-[11px] font-bold mb-3 bg-cream">
+                        ${p.statusBadge}
+                      </span>
+                      <div class="group-hover:-translate-y-1 transition-transform">
+                        ${renderAuthenticCanSVG(p, 'w-32 h-48', 'grid_' + p.id)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="px-5 pt-4">
+                    <h3
+                      onclick="navigateTo('pdp', { productId: '${p.id}' })"
+                      class="text-lg font-bold tracking-tight cursor-pointer hover:underline"
+                    >
+                      ${p.name}
+                    </h3>
+                    <p class="font-mono text-[11px] text-ink/70">${p.packSpec} · ${p.abv}</p>
+                    <p class="font-serif text-xs text-ink/85 mt-1.5 leading-snug">${p.serifBreakdown}</p>
+                  </div>
+                </div>
+
+                <div class="p-5 pt-4">
+                  ${!p.soldOut ? `
+                    <button
+                      onclick="addToCart('${p.id}', 'once', 'One-Time', 1)"
+                      class="w-full bg-charcoal hover:bg-ink text-cream rounded-[12px] px-4 py-3 flex items-center justify-between text-xs font-bold transition"
+                    >
+                      <span>Add to Cart</span>
+                      <span>${fmtPrice(p.price)}</span>
+                    </button>
+                  ` : `
+                    <button
+                      onclick="navigateTo('pdp', { productId: '${p.id}' })"
+                      class="w-full bg-cream hover:bg-skybtn border border-ink text-ink rounded-[12px] px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
+                    >
+                      Sold Out — Get Notified
+                    </button>
+                  `}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * =======================================================================
+     * PRODUCT DETAIL PAGE (/products/<slug>)
+     * Matches Screenshots 194106.jpg + 194108.jpg + 194112.jpg 1:1
+     * =======================================================================
+     */
+    function renderPDPPage() {
+      const p = PRODUCTS.find((item) => item.id === state.selectedProductId) || PRODUCTS[1];
+      const unit = getUnitPrice(p, state.pdpMode);
+
+      return `
+        <div>
+          <!-- Full-Bleed Color Stage + Giant Cream Capsule -->
+          <section class="border-b border-ink py-8 px-4" style="background-color: ${p.heroBg}">
+            <div class="max-w-lg mx-auto">
+              <button
+                onclick="navigateTo('shop', { category: 'all' })"
+                class="mb-4 bg-cream border border-ink rounded-full px-3.5 py-1 text-xs font-bold"
+              >
+                ← Back to Shop
+              </button>
+
+              <div class="bg-cream border border-ink rounded-[76px] px-6 pt-7 pb-10 flex flex-col items-center">
+                <span class="border border-ink rounded-[10px] px-10 py-2 text-xs font-bold mb-6">
+                  ${p.statusBadge}
+                </span>
+                ${renderAuthenticCanSVG(p, 'w-48 h-72', 'pdpMain')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Product Info, Split Buy Bar, 7 Dietary Icons & Accordions -->
+          <section class="max-w-lg mx-auto px-4 pt-7 space-y-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">${p.name}</h1>
+              <p class="font-mono text-xs tracking-widest text-ink/75 mt-1">${p.packSpec} · ${p.abv}</p>
+            </div>
+
+            <p class="font-serif text-lg leading-snug">${p.serifBreakdown}</p>
+
+            ${!p.soldOut ? `
+              ${p.category !== 'merch' ? `
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button
+                    onclick="setPDPMode('once')"
+                    class="p-3 rounded-[12px] border border-ink text-left transition ${
+                      state.pdpMode === 'once' ? 'bg-skybtn' : 'bg-white'
+                    }"
+                  >
+                    <div class="text-xs font-bold">One-time purchase</div>
+                    <div class="text-sm font-extrabold mt-0.5">${fmtPrice(p.price)}</div>
+                  </button>
+                  <button
+                    onclick="setPDPMode('sub')"
+                    class="p-3 rounded-[12px] border border-ink text-left transition ${
+                      state.pdpMode === 'sub' ? 'bg-skybtn' : 'bg-white'
+                    }"
+                  >
+                    <div class="text-xs font-bold">Subscribe &amp; Save 15%</div>
+                    <div class="text-sm font-extrabold mt-0.5">${fmtPrice(p.price * 0.85)}</div>
+                  </button>
+                </div>
+              ` : ''}
+
+              <!-- Signature Split [ - 1 + ] + [ Add to Cart   $48 ] Bar -->
+              <div class="flex items-center gap-2.5 pt-1">
+                <div class="bg-white rounded-[12px] px-3.5 py-3 flex items-center justify-between w-32 shrink-0">
+                  <button onclick="adjustPDPQty(-1)" class="text-xl leading-none px-1">−</button>
+                  <span class="text-sm font-semibold">${state.pdpQty}</span>
+                  <button onclick="adjustPDPQty(1)" class="text-xl leading-none px-1">+</button>
+                </div>
+                <button
+                  onclick="addToCart('${p.id}', '${state.pdpMode}', '${state.pdpFreq}', ${state.pdpQty})"
+                  class="flex-1 bg-charcoal hover:bg-ink text-cream rounded-[12px] px-5 py-3.5 flex items-center justify-between text-sm font-bold transition"
+                >
+                  <span>Add to Cart</span>
+                  <span>${fmtPrice(unit * state.pdpQty)}</span>
+                </button>
+              </div>
+            ` : `
+              <form onsubmit="handleWaitlistSubmit(event)" class="space-y-2.5 pt-2">
+                <p class="text-xs font-bold">Enter your email to get notified when this product becomes available again.</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input type="email" required placeholder="Email" class="bg-cream border border-ink rounded-full px-4 py-3 text-xs focus:outline-none" />
+                  <button type="submit" class="bg-white hover:bg-skybtn border border-ink rounded-full px-4 py-3 text-xs font-bold uppercase">GET NOTIFIED</button>
+                </div>
+              </form>
+            `}
+
+            <p class="text-sm leading-relaxed pt-2">${p.description}</p>
+            <div class="text-xs font-semibold space-y-0.5">
+              ${p.caseList.map((c) => `<p>${c}</p>`).join('')}
+            </div>
+            <p class="text-sm leading-relaxed">
+              We ship it to you in an eco-friendly recyclable cold package. Please keep refrigerated – booch is a drink best served cold.
+            </p>
+
+            ${renderDietaryIconsRow(p.isAlcoholic)}
+
+            <div class="divide-y divide-ink/20 border-y border-ink/20 text-xs font-bold tracking-wider">
+              <details class="py-3.5" open>
+                <summary class="list-none flex items-center justify-between cursor-pointer uppercase">
+                  <span>INGREDIENTS &amp; NUTRITION</span>
+                  <span class="text-lg font-normal">+</span>
+                </summary>
+                <p class="font-normal normal-case text-ink/80 leading-relaxed pt-2">
+                  ${p.ingredients} (${p.calories} Cal · ${p.sugar} Sugar · ${p.cultures}).
+                </p>
+              </details>
+              <details class="py-3.5">
+                <summary class="list-none flex items-center justify-between cursor-pointer uppercase">
+                  <span>BENEFITS</span>
+                  <span class="text-lg font-normal">+</span>
+                </summary>
+                <p class="font-normal normal-case text-ink/80 leading-relaxed pt-2">
+                  Small-batch brewed with organic loose-leaf tea for natural organic acids and living probiotics.
+                </p>
+              </details>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * SECONDARY PAGES (JOURNAL, LEARN, FAQ, FIND US, PARTNERSHIPS)
+     */
+    function renderJournalPage() {
+      const cats = ['All', 'Learn', 'Recipes', 'Features', 'Wellness'];
+      const list = state.journalCategory === 'All'
+        ? JOURNAL_POSTS
+        : JOURNAL_POSTS.filter((j) => j.category === state.journalCategory);
+
+      return `
+        <section class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+          <div class="bg-mintcard border border-ink rounded-[22px] p-7 text-center">
+            <p class="font-mono text-[11px] uppercase">Editorial Hub</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">The Journal</h1>
+            <div class="flex flex-wrap justify-center gap-2 mt-5">
+              ${cats.map((c) => `
+                <button
+                  onclick="state.journalCategory='${c}'; renderApp();"
+                  class="px-3.5 py-1.5 rounded-[10px] border border-ink text-xs font-bold ${
+                    state.journalCategory === c ? 'bg-charcoal text-cream' : 'bg-cream'
+                  }"
+                >
+                  ${c}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map((post) => `
+              <article
+                onclick="openJournalArticle('${post.id}')"
+                class="bg-white border border-ink rounded-[22px] p-6 cursor-pointer hover:bg-skybg/40 transition flex flex-col justify-between"
+              >
+                <div>
+                  <span class="bg-skybtn border border-ink rounded-md px-2.5 py-0.5 text-[11px] font-bold">${post.category}</span>
+                  <h2 class="font-serif text-xl font-bold mt-3 leading-snug">${post.title}</h2>
+                  <p class="text-xs text-ink/80 mt-2 leading-relaxed">${post.excerpt}</p>
+                </div>
+                <span class="text-xs font-bold underline mt-4 inline-block">Read Story →</span>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderOurKombuchaPage() {
+      return `
+        <section class="max-w-3xl mx-auto px-4 pt-6 space-y-5">
+          <div class="bg-skybg border border-ink rounded-[22px] p-8 text-center">
+            <p class="font-mono text-[11px] uppercase">Learn · Our Craft</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Living Tea Meets Craft Botanical Spirits</h1>
+            <p class="text-sm text-ink/80 mt-3 max-w-xl mx-auto leading-relaxed">
+              Every batch begins with organic loose-leaf tea fermented slowly with our heirloom SCOBY culture—served pure at 0.0% or infused with real small-batch gin, mezcal, bourbon, and yuzu vodka.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-ink rounded-[20px] p-6">
+              <h3 class="font-serif text-xl font-bold">Daytime Raw Kombucha</h3>
+              <p class="text-xs text-ink/80 mt-2 leading-relaxed">100% raw &amp; unpasteurized, 30–35 calories, 4–5g organic sugar, and billions of native pre, pro &amp; postbiotics.</p>
+            </div>
+            <div class="bg-mintcard border border-ink rounded-[20px] p-6">
+              <h3 class="font-serif text-xl font-bold">Golden-Hour &amp;Spirits (6% ABV)</h3>
+              <p class="text-xs text-ink/80 mt-2 leading-relaxed">Washed with real vapor-distilled spirits instead of neutral malt alcohol for clean, botanical cocktail depth.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWhoWeArePage() {
+      return `
+        <section class="max-w-3xl mx-auto px-4 pt-6 space-y-5">
+          <div class="bg-periwinkle text-cream border border-ink rounded-[22px] p-8 text-center">
+            <div class="bg-cream text-ink border border-ink rounded-[18px] p-7">
+              <p class="font-mono text-[11px] uppercase">Who We Are</p>
+              <h1 class="font-serif text-3xl font-bold mt-1">A Culture of Imagination</h1>
+              <p class="text-sm text-ink/85 mt-3 leading-relaxed">
+                Founded by tea fermenters, artists, and botanical distillers in California to create beverages worthy of both your morning ritual and your Friday dinner table.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFAQPage() {
+      const items = [
+        ['How do you ship raw kombucha & spirits cold?', 'Every order ships in an eco-friendly recyclable cold package with ice packs. Refrigerate immediately upon arrival.'],
+        ['What makes &Spirits different from hard seltzer?', 'We blend real distilled gin, Espadín mezcal, straight bourbon, and yuzu vodka into raw organic kombucha—zero malt alcohol or artificial flavors.'],
+        ['How do Subscriber Discounts work?', 'Subscribers save 15% on every 12-pack and can skip, swap between Kombucha and &Spirits, or cancel anytime.']
+      ];
+      return `
+        <section class="max-w-2xl mx-auto px-4 pt-6 space-y-3">
+          <h1 class="font-serif text-3xl font-bold text-center mb-4">Frequently Asked Questions</h1>
+          ${items.map(([q, a], i) => `
+            <details class="bg-white border border-ink rounded-[18px] p-5" ${i === 0 ? 'open' : ''}>
+              <summary class="list-none flex justify-between items-center font-bold text-sm cursor-pointer">
+                <span>${q}</span><span>+</span>
+              </summary>
+              <p class="text-xs text-ink/80 leading-relaxed mt-3 pt-3 border-t border-ink/15">${a}</p>
+            </details>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    function renderFindUsPage() {
+      const q = state.storeQuery.toLowerCase();
+      const hits = STOCKISTS.filter((s) => !q || s.name.toLowerCase().includes(q) || s.city.toLowerCase().includes(q));
+      return `
+        <section class="max-w-3xl mx-auto px-4 pt-6 space-y-5">
+          <div class="bg-mintcard border border-ink rounded-[22px] p-6 text-center space-y-3">
+            <h1 class="font-serif text-3xl font-bold">Find KOMbucha&amp;Spirits</h1>
+            <input
+              type="text"
+              value="${state.storeQuery}"
+              oninput="state.storeQuery=this.value; renderApp();"
+              placeholder="Search city or market (e.g. Los Angeles, Brooklyn, Austin)..."
+              class="w-full max-w-md bg-cream border border-ink rounded-full px-4 py-2.5 text-xs focus:outline-none"
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${hits.map((s) => `
+              <div class="bg-white border border-ink rounded-[18px] p-5">
+                <span class="bg-skybtn border border-ink rounded-md px-2 py-0.5 text-[10px] font-bold">${s.lines}</span>
+                <h3 class="font-bold text-sm mt-2">${s.name}</h3>
+                <p class="text-xs text-ink/70">${s.city}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPartnerPage(route) {
+      const titles = {
+        wholesale: 'Wholesale & Draft Kegs',
+        contact: 'Contact Our Cellar',
+        press: 'Press & Editorial Kit',
+        ambassador: 'Become An Ambassador'
+      };
+      return `
+        <section class="max-w-xl mx-auto px-4 pt-6">
+          <div class="bg-white border border-ink rounded-[22px] p-7 space-y-4">
+            <h1 class="font-serif text-3xl font-bold">${titles[route] || 'Get In Touch'}</h1>
+            <form onsubmit="event.preventDefault(); event.target.reset(); showToast('Inquiry received! We will reply within 1 business day.');" class="space-y-3">
+              <input required type="text" placeholder="Name" class="w-full bg-cream border border-ink rounded-xl px-4 py-3 text-xs" />
+              <input required type="email" placeholder="Email" class="w-full bg-cream border border-ink rounded-xl px-4 py-3 text-xs" />
+              <textarea required rows="3" placeholder="How can we collaborate?" class="w-full bg-cream border border-ink rounded-xl px-4 py-3 text-xs"></textarea>
+              <button type="submit" class="bg-skybtn border border-ink rounded-[10px] px-6 py-3 text-xs font-bold">Submit</button>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * INTERACTIVE ACTIONS & CAROUSEL SWIPE SUPPORT
+     */
+    let touchStartX = 0;
+    function handleCarouselTouchStart(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }
+    function handleCarouselTouchEnd(e) {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 36) stepCarousel(diff < 0 ? 1 : -1);
+    }
+
+    function stepCarousel(dir) {
+      const total = 5;
+      state.carouselIndex = (state.carouselIndex + dir + total) % total;
+      renderApp();
+    }
+
+    function selectShowcasePack(id) {
+      state.featuredShowcaseId = id;
+      state.homeBuyQty = 1;
+      renderApp();
+    }
+
+    function adjustHomeQty(delta) {
+      state.homeBuyQty = Math.max(1, state.homeBuyQty + delta);
+      renderApp();
+    }
+
+    function setHomeSubMode(mode) {
+      state.homeSubMode = mode;
+      renderApp();
+    }
+
+    function cyclePressQuote() {
+      state.quoteIndex = (state.quoteIndex + 1) % PRESS_QUOTES.length;
+      renderApp();
+    }
+
+    function cycleArcFlavor() {
+      state.arcFlavorIndex = (state.arcFlavorIndex + 1) % 4;
+      renderApp();
+    }
+
+    function setShopCat(cat) {
+      state.shopCategory = cat;
+      renderApp();
+    }
+
+    function setPDPMode(m) {
+      state.pdpMode = m;
+      renderApp();
+    }
+
+    function adjustPDPQty(d) {
+      state.pdpQty = Math.max(1, state.pdpQty + d);
+      renderApp();
+    }
+
+    /**
+     * INTERACTIVE "TAKE THE CHALLENGE" MODAL
+     */
+    function openTasteChallengeModal() {
+      document.getElementById('info-modal-badge').textContent = '93% Blind Taste Challenge';
+      document.getElementById('info-modal-body').innerHTML = `
+        <h3 class="font-serif text-2xl font-bold">Find Your 93% Winner</h3>
+        <p class="text-xs text-ink/80 leading-relaxed">
+          Pick your moment and we will match the 12-pack that beat leading kombuchas &amp; canned cocktails in blind tastings:
+        </p>
+        <div class="space-y-2.5 pt-2">
+          <button
+            onclick="closeInfoModal(); navigateTo('pdp', { productId: 'yuzu-ginger' });"
+            class="w-full bg-skybtn border border-ink rounded-[12px] p-4 text-left hover:brightness-95 transition"
+          >
+            <div class="font-bold text-sm">☀️ Crisp Morning &amp; Midday Zing (0.0% Non-Alc)</div>
+            <div class="text-xs text-ink/75 mt-0.5">Match: Yuzu Ginger Raw Kombucha — $48</div>
+          </button>
+          <button
+            onclick="closeInfoModal(); navigateTo('pdp', { productId: 'golden-hour-spirits-pack' });"
+            class="w-full bg-mintcard border border-ink rounded-[12px] p-4 text-left hover:brightness-95 transition"
+          >
+            <div class="font-bold text-sm">🍸 Golden-Hour Botanical Pour (6% ABV Real Spirits)</div>
+            <div class="text-xs text-ink/75 mt-0.5">Match: Golden Hour &amp;Spirits Variety 12-Pack — $56</div>
+          </button>
+          <button
+            onclick="closeInfoModal(); navigateTo('pdp', { productId: 'best-sellers-variety' });"
+            class="w-full bg-white border border-ink rounded-[12px] p-4 text-left hover:bg-cream transition"
+          >
+            <div class="font-bold text-sm">🎁 Crowd-Pleasing Fridge Stash (4 Best-Selling Flavors)</div>
+            <div class="text-xs text-ink/75 mt-0.5">Match: Best Sellers Variety 12-Pack — $48</div>
+          </button>
+        </div>
+      `;
+      document.getElementById('info-modal-overlay').classList.remove('hidden');
+    }
+
+    /**
+     * CART LOGIC & GLASS TUMBLER COUNTER
+     */
+    function addToCart(productId, mode, freq, qty) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod || prod.soldOut) return;
+
+      const key = `${productId}__${mode}`;
+      const found = state.cart.find((c) => c.key === key);
+      if (found) found.qty += qty;
+      else state.cart.push({ key, productId, mode, freq, qty });
+
+      updateFloatingCartCount();
+      renderCartDrawer();
+      toggleCartDrawer(true);
+      showToast(`Added ${prod.name} to your cold-pack!`);
+    }
+
+    function changeCartQty(key, delta) {
+      const idx = state.cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateFloatingCartCount();
+      renderCartDrawer();
+    }
+
+    function updateFloatingCartCount() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const badge = document.getElementById('floating-cart-count');
+      if (badge) badge.textContent = count;
+    }
+
+    function renderCartDrawer() {
+      const list = document.getElementById('cart-items-container');
+      const foot = document.getElementById('cart-footer-container');
+      const pText = document.getElementById('shipping-progress-text');
+      const pBar = document.getElementById('shipping-progress-bar');
+      if (!list || !foot) return;
+
+      let subtotal = 0;
+      let hasSpirits = false;
+      state.cart.forEach((item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
+        if (!prod) return;
+        subtotal += getUnitPrice(prod, item.mode) * item.qty;
+        if (prod.isAlcoholic) hasSpirits = true;
+      });
+
+      const pct = Math.min(100, Math.round((subtotal / 90) * 100));
+      if (pBar) pBar.style.width = pct + '%';
+      if (pText) {
+        pText.textContent = subtotal >= 90
+          ? 'Unlocked FREE Recyclable Cold-Pack Shipping!'
+          : `Add ${fmtPrice(90 - subtotal)} more for FREE Cold-Pack Shipping`;
+      }
+
+      if (state.cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <p class="font-serif text-xl font-bold">Your tumbler is empty</p>
+            <button
+              onclick="addToCart('best-sellers-variety', 'once', 'One-Time', 1)"
+              class="bg-skybtn border border-ink rounded-[10px] px-5 py-2.5 text-xs font-bold"
+            >
+              + Add Best Sellers 12-Pack ($48)
+            </button>
+          </div>
+        `;
+        foot.innerHTML = '';
+        return;
+      }
+
+      list.innerHTML = state.cart.map((item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
+        const unit = getUnitPrice(prod, item.mode);
+        return `
+          <div class="bg-white border border-ink rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-12 shrink-0">
+              ${renderAuthenticCanSVG(prod, 'w-12 h-18', 'cart_' + item.key)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between gap-2">
+                <h4 class="font-bold text-xs truncate">${prod.name}</h4>
+                <span class="font-bold text-xs">${fmtPrice(unit * item.qty)}</span>
+              </div>
+              <p class="text-[10px] text-ink/65">${item.mode === 'sub' ? 'Subscriber (-15%)' : 'One-time case'}</p>
+              <div class="inline-flex items-center gap-3 bg-cream border border-ink/40 rounded-lg px-2.5 py-0.5 mt-2 text-xs font-bold">
+                <button onclick="changeCartQty('${item.key}', -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="changeCartQty('${item.key}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      foot.innerHTML = `
+        ${hasSpirits ? `
+          <label class="flex items-start gap-2 bg-skybtn border border-ink rounded-xl p-2.5 text-[11px] font-semibold cursor-pointer">
+            <input type="checkbox" ${state.ageConfirmed ? 'checked' : ''} onchange="state.ageConfirmed=this.checked" class="mt-0.5 accent-ink" />
+            <span>I confirm I am 21+ with valid photo ID at cold-pack delivery.</span>
+          </label>
+        ` : ''}
+        <button
+          onclick="completeCheckout(${hasSpirits})"
+          class="w-full bg-charcoal hover:bg-ink text-cream rounded-[12px] px-5 py-3.5 flex items-center justify-between text-sm font-bold transition"
+        >
+          <span>Checkout Cold-Pack</span>
+          <span>${fmtPrice(subtotal)}</span>
+        </button>
+      `;
+    }
+
+    function completeCheckout(hasSpirits) {
+      if (hasSpirits && !state.ageConfirmed) {
+        showToast('Please confirm you are 21+ for &Spirits delivery.');
+        return;
+      }
+      state.cart = [];
+      state.ageConfirmed = false;
+      updateFloatingCartCount();
+      renderCartDrawer();
+      showToast('Cold-pack order confirmed! Packing with ice packs now.');
+    }
+
+    /**
+     * MODAL, FORM & CLIPBOARD HELPERS
+     */
+    function toggleMobileMenu(open) {
+      document.getElementById('mobile-menu-overlay').classList.toggle('hidden', !open);
+    }
+
+    function toggleCartDrawer(open) {
+      const el = document.getElementById('cart-drawer-overlay');
+      if (open) renderCartDrawer();
+      el.classList.toggle('hidden', !open);
+    }
+
+    function toggleAccountModal(open) {
+      document.getElementById('account-modal-overlay').classList.toggle('hidden', !open);
+    }
+
+    function cycleDemoSubCadence() {
+      const opts = ['Every 1 Week', 'Every 2 Weeks', 'Every 4 Weeks'];
+      state.demoSubIdx = (state.demoSubIdx + 1) % opts.length;
+      document.getElementById('demo-sub-freq').textContent = opts[state.demoSubIdx];
+      showToast('Updated cadence to ' + opts[state.demoSubIdx]);
+    }
+
+    function openJournalArticle(id) {
+      const post = JOURNAL_POSTS.find((j) => j.id === id);
+      if (!post) return;
+      document.getElementById('info-modal-badge').textContent = post.category;
+      document.getElementById('info-modal-body').innerHTML = `
+        <h3 class="font-serif text-2xl font-bold leading-snug">${post.title}</h3>
+        <p class="text-sm text-ink/85 leading-relaxed">${post.body}</p>
+      `;
+      document.getElementById('info-modal-overlay').classList.remove('hidden');
+    }
+
+    function openPolicyModal(key) {
+      const copy = {
+        terms: ['Terms & Conditions', 'Subscriptions save 15% and may be modified or cancelled anytime. &Spirits purchases require adult 21+ ID upon cold-pack delivery.'],
+        privacy: ['Privacy Policy', 'We use your shipping and preference info strictly to fulfill cold-pack deliveries and restock alerts.'],
+        ccpa: ['Do Not Sell My Info', 'We never sell personal data. Contact our cellar team anytime for instant opt-out or deletion.'],
+        accessibility: ['Accessibility', 'Built with high-contrast 1px ink borders, legible typography, and keyboard/touch accessible controls.']
+      }[key];
+      document.getElementById('info-modal-badge').textContent = 'Policy';
+      document.getElementById('info-modal-body').innerHTML = `
+        <h3 class="font-serif text-2xl font-bold">${copy[0]}</h3>
+        <p class="text-sm text-ink/85 leading-relaxed">${copy[1]}</p>
+      `;
+      document.getElementById('info-modal-overlay').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal-overlay').classList.add('hidden');
+    }
+
+    function handleWaitlistSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('You are on the restock list! We will email you first.');
+    }
+
+    function handleNewsletterSignup(e) {
+      e.preventDefault();
+      document.getElementById('footer-email-input').value = '';
+      showToast('Subscribed! Use code CLUB15 for 15% off.');
+    }
+
+    function copyPromoCode(code) {
+      try {
+        const t = document.createElement('textarea');
+        t.value = code;
+        t.style.position = 'fixed';
+        t.style.opacity = '0';
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+        showToast(`Subscriber code ${code} copied (15% off)!`);
+      } catch (_) {
+        showToast(`Subscriber code: ${code}`);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const item = document.createElement('div');
+      item.className = 'bg-cream text-ink border border-ink px-4 py-2.5 rounded-full text-xs font-bold shadow-md';
+      item.textContent = msg;
+      box.appendChild(item);
+      setTimeout(() => item.remove(), 2600);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.id === 'mobile-menu-overlay') toggleMobileMenu(false);
+      if (e.target.id === 'cart-drawer-overlay') toggleCartDrawer(false);
+      if (e.target.id === 'account-modal-overlay') toggleAccountModal(false);
+      if (e.target.id === 'info-modal-overlay') closeInfoModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderApp);
+  </script>
+</body>
+</html>

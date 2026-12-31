@@ -3,3 +3,7 @@ a_Companies/nexus
 a_Companies/stark
 a_Companies/Warehouse
 a_Companies/terrariumsai
+a_Companies/kombuchaspirits
+a_Companies/wellness-retreats
+a_Companies/creativelab-sauna
+a_Companies/education-sustainability
